@@ -1,0 +1,406 @@
+{
+  "scope": "Scientific claim-to-declaration map; current proof-check evidence is produced by scripts/verify.py.",
+  "compiler_contract": {
+    "states": "arbitrary Type; no finite-state premise",
+    "agents": "Fin a",
+    "local_actions": "positive finite Nat count at each agent/state pair"
+  },
+  "decision_contract": {
+    "states": "Fin n",
+    "agents": "Fin a",
+    "propositions": "Fin k",
+    "formula": "Input (Fin k) (Mask a)",
+    "representation": "TransitionDirectoryCGS.Represents C raw",
+    "labels": "forall s p, cells.read s p = true iff C.labeling s p",
+    "initial": "C.s0",
+    "input_sizes": {
+      "N": "inputNodeCount f",
+      "T": "TransitionDirectory.mass raw.rows",
+      "L": "cells.cells.length = n*k"
+    }
+  },
+  "uniform_counter": "cost <= K(a,c)*(1+L+N*T)",
+  "unit_bound": "851+64*a+14*a*a+5*L+(64539+13973*a+1540*a*a+(51+32*a)*2^a)*N*T",
+  "cost_model": "Instrumented source-operation counter, unit model preparation and explicit remaining primitive prices. No backend/heap/bit or peak-memory theorem.",
+  "claims": [
+    {
+      "id": "compiler_semantics",
+      "claim": "Arbitrary-state CGS compiler correctness with finite agents and finite positive local actions",
+      "evidence": [
+        {
+          "declaration": "Path2.MaskProgram.prepareTimed_program",
+          "path": "Lean/Path2/MaskProgram.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.MaskProgram.prepareTimed_accepts_iff",
+          "path": "Lean/Path2/MaskProgram.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.MaskProgram.prepareTimed_states",
+          "path": "Lean/Path2/MaskProgram.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.InputCompiler.compileTimed_value",
+          "path": "Lean/Path2/InputCompiler.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.InputCompiler.compileTimed_linear",
+          "path": "Lean/Path2/InputCompiler.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payload_agreement",
+      "claim": "Concrete-mask Program and semantic formula agree; erasure is a proof representation",
+      "evidence": [
+        {
+          "declaration": "Path2.MaskProgram.compiled_erasure",
+          "path": "Lean/Path2/MaskProgram.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.MaskInput.mapped_meaning",
+          "path": "Lean/Path2/MaskInput.lean",
+          "selected_axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.MaskInput.mapped_size",
+          "path": "Lean/Path2/MaskInput.lean",
+          "selected_axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "semantic_game_chain",
+      "claim": "Acceptance, origin Buchi, weak objective and indexed game winning agree under the finite decision contract",
+      "evidence": [
+        {
+          "declaration": "Path2.OriginGame.origin_shared_win_iff",
+          "path": "Lean/Path2/OriginGame.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.OriginWeakGame.origin_objective_iff_weak",
+          "path": "Lean/Path2/OriginWeakGame.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.SharedIndexedGame.shared_initial_win_iff_accepts",
+          "path": "Lean/Path2/SharedIndexedGame.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConstructedWeakGame.initial_win_iff_accepts",
+          "path": "Lean/Path2/ConstructedWeakGame.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConstructedWeakGame.compiled_initial_win_iff_models",
+          "path": "Lean/Path2/ConstructedWeakGame.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concrete_graph",
+      "claim": "Actual graph correspondence, endpoint bounds, totality through capped bundle, cap/size bounds and predecessor occurrence mass",
+      "evidence": [
+        {
+          "declaration": "Path2.ConcreteVertices.verticesTimed_nodup",
+          "path": "Lean/Path2/ConcreteVertices.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteEdges.prepareTimed_correspondence",
+          "path": "Lean/Path2/ConcreteEdges.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteEdges.prepareTimed_endpoints",
+          "path": "Lean/Path2/ConcreteEdges.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteEdges.compiled_prepareTimed_length",
+          "path": "Lean/Path2/ConcreteEdges.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteMetadata.prepareTimed_nondecreasing",
+          "path": "Lean/Path2/ConcreteMetadata.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteCapped.compiled_cap_bound",
+          "path": "Lean/Path2/ConcreteCapped.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteCapped.compiled_vertexCount_bound",
+          "path": "Lean/Path2/ConcreteCapped.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteSolverData.prepared_pred_mass",
+          "path": "Lean/Path2/ConcreteSolverData.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solver_classification",
+      "claim": "Every native vertex is assigned its exact winning player; native/reference Boolean and counter agree",
+      "evidence": [
+        {
+          "declaration": "Path2.ConcreteDecision.labelledTimed_all_assigned",
+          "path": "Lean/Path2/ConcreteDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteDecision.label_true_iff_wins",
+          "path": "Lean/Path2/ConcreteDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteDecision.label_false_iff_wins",
+          "path": "Lean/Path2/ConcreteDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteDecision.runTimed_refines",
+          "path": "Lean/Path2/ConcreteDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "input_semantics",
+      "claim": "Both Boolean answers characterize original ATL input meaning with representation/label agreement",
+      "evidence": [
+        {
+          "declaration": "Path2.ConcreteInputDecision.runTimed_true_iff_models",
+          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteInputDecision.runTimed_false_iff_not_models",
+          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteInputDecision.correct_cost",
+          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "input_counter",
+      "claim": "Actual stage composition, supplied cell sizes, uniform fixed-parameter source bound and unit same-result bound",
+      "evidence": [
+        {
+          "declaration": "Path2.ConcreteInputDecision.runTimed_cost",
+          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteInputDecision.runTimed_cost_separated",
+          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteInputDecision.volume_eq_input_mass",
+          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteInputDecision.runTimed_input_linear",
+          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteInputDecision.runTimed_uniform",
+          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteInputDecision.unit_correct_cost",
+          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit_coefficients",
+      "claim": "Explicit polynomial/exponential coefficient identities in the unit convention",
+      "evidence": [
+        {
+          "declaration": "Path2.ConcreteInputPrices.unit_labelCoefficient",
+          "path": "Lean/Path2/ConcreteInputPrices.lean",
+          "selected_axioms": []
+        },
+        {
+          "declaration": "Path2.ConcreteInputPrices.unit_constant",
+          "path": "Lean/Path2/ConcreteInputPrices.lean",
+          "selected_axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Path2.ConcreteInputPrices.unit_coefficient",
+          "path": "Lean/Path2/ConcreteInputPrices.lean",
+          "selected_axioms": [
+            "propext"
+          ]
+        }
+      ]
+    }
+  ],
+  "excluded_claims": [
+    "Infinite-state decision procedure",
+    "Uniform linear bound when agent count varies",
+    "Compact/factored transition input bound",
+    "Physical CPU/allocator/COW/bit cost",
+    "Runtime strategy extraction",
+    "Python equivalence or benchmarks",
+    "Manuscript reconciliation",
+    "Novelty or optimality against literature"
+  ]
+}

@@ -1,0 +1,17 @@
+# Documentation
+
+[Home](../README.md)
+
+| Question | Guide |
+| --- | --- |
+| What does the construction mean? | [Reading guide](READING_GUIDE.md) |
+| What exactly is proved and counted? | [Results and assumptions](MAIN_RESULT.md) |
+| How are the modules connected? | [Architecture](ARCHITECTURE.md) |
+| Where is each source file? | [Module index](MODULE_MAP.md) |
+| How can I reproduce the verification? | [Verification](VERIFY.md) |
+
+The package contains the current mathematical sources and reader guides.
+The [source provenance](../PROVENANCE.md) identifies their origin and integrity
+checks. The formal statements and their hypotheses determine the verified scope.
+
+The accompanying manuscript is in preparation and is not included in this package.

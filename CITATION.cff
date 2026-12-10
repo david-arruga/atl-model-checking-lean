@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this Lean development and include the exact Git commit used."
+type: software
+title: "ATL Model Checking via Weak Games: A Lean Formalization"
+authors:
+  - family-names: Arruga
+    given-names: David
+abstract: >-
+  Lean formalization of ATL-to-ACG compilation and finite model checking
+  through a constructed weak game, with correctness and source-operation
+  bounds for the complete typed-input decision procedure.
+keywords:
+  - Lean
+  - formal verification
+  - alternating-time temporal logic
+  - automata
+  - model checking
+license: Apache-2.0
+repository-code: "https://github.com/david-arruga/atl-model-checking-lean"

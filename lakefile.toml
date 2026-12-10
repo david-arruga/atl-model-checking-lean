@@ -1,0 +1,14 @@
+name = "PATH2"
+version = "0.0.2"
+srcDir = "Lean"
+defaultTargets = ["Path2"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "ATL_LEAN"
+path = "vendor/ATL_LEAN"
+
+[[lean_lib]]
+name = "Path2"

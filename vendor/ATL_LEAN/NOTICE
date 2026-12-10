@@ -1,0 +1,6 @@
+ATL-to-ACG compiler library
+Copyright 2026 David Arruga
+
+The bundled Lean sources and build configuration are licensed under
+the Apache License 2.0. Third-party dependencies retain their own
+copyright notices and licenses.
