@@ -3,12 +3,31 @@
 [Home](../README.md) · [Exact contract](MAIN_RESULT.md) ·
 [Verification](VERIFY.md) · [Module map](MODULE_MAP.md)
 
-The central question is whether a system satisfies a strategic requirement.
-For example, `⟨⟨A⟩⟩(safe U done)` requires a strategy for coalition A that
-reaches `done` on every compatible outcome, with `safe` holding beforehand.
-Choosing one favourable path would not establish this property. The compiler
-represents such obligations by an ACG; the finite decision procedure then turns
-acceptance on a supplied system into a game-solving problem.
+The problem is to compile an ATL requirement into an ACG and, given a finite
+concurrent game structure (CGS), decide whether that system satisfies the
+requirement. A CGS records states, proposition labels and the effect of agents'
+simultaneous action choices. ATL expresses what a coalition can guarantee
+against all compatible choices of the remaining agents.
+
+For example, `⟨⟨A⟩⟩(safe U done)` requires one strategy for coalition A that
+reaches `done` on every compatible outcome, with `safe` holding at every earlier
+state. The time of reaching `done` may depend on the outcome. Strategies use
+histories of system states under perfect information; choosing one favourable
+path would not establish the requirement.
+
+The compiler represents the formula's obligations by an ACG independently of
+the particular system. An automaton state is a logical obligation; a CGS state
+is a situation of the system; a game vertex records a check or intermediate
+choice needed to test an obligation on that system. The acceptance game turns
+these checks into choices by Accept and Reject. A winning Accept strategy must
+withstand every legal challenge.
+
+The development proves that solving the resulting weak game yields the answer
+to C, s₀ ⊨ φ and bounds the complete source counter. The
+[complexity summary](../README.md#complexity-at-a-glance) separates object sizes,
+solver work and the full input-to-answer bound. Acceptance of a supplied CGS
+is a model-checking question; it does not decide whether some satisfying CGS
+exists.
 
 To understand the mathematics, follow the sections below. To inspect the final
 API first, open [`ConcreteInputDecision.lean`](../Lean/Path2/ConcreteInputDecision.lean),

@@ -135,6 +135,28 @@ the graph size by the number of priority levels.
 These constants are conservative source-counter bounds; they are not
 benchmarks or claims of optimal constants.
 
+### Size and cost evidence
+
+The [README summary](../README.md#complexity-at-a-glance) abbreviates these
+existing inequalities and representation results. Object sizes and operation
+counts are separate claims, even when both simplify to the same O-bound.
+
+| Summary | Existing evidence | Interpretation |
+| --- | --- | --- |
+| Program compilation costs at most 1 + 4N | `InputCompiler.compileTimed_linear` in [InputCompiler](../Lean/Path2/InputCompiler.lean) | The compiler actually called by the complete input entry. |
+| At most 4N signed program states | `MaskProgram.prepareTimed_states` in [MaskProgram](../Lean/Path2/MaskProgram.lean) | Counts obligation identifiers in the returned compiled Program. |
+| V ≤ 92NT + 2 | `ConcreteCapped.compiled_vertexCount_bound` in [ConcreteCapped](../Lean/Path2/ConcreteCapped.lean) | Size of the constructed indexed game. |
+| M ≤ 440NT + 4 | `ConcreteEdges.compiled_prepareTimed_length` in [ConcreteEdges](../Lean/Path2/ConcreteEdges.lean) | Stored edge occurrences, retaining multiplicities. |
+| B ≤ 2N + 6 | `ConcreteCapped.compiled_cap_bound`, the `ConcreteDecision.bucketCount` definition and its use in `compiled_runTimed_bound` in [ConcreteDecision](../Lean/Path2/ConcreteDecision.lean) | The number of generated buckets is bounded from the computed cap. |
+| Unit solver and answer counter ≤ 31 + 53V + 27M + 25B | `OriginDecision.runTimed_unit_cost` in [OriginDecision](../Lean/Path2/OriginDecision.lean); `ConcreteDecision.runTimed_refines` in [ConcreteDecision](../Lean/Path2/ConcreteDecision.lean) | Exact result/counter refinement transports the reference bound; predecessor mass counts the stored edge occurrences. |
+| Complete counter ≤ K(a,c)(1 + L + NT) | `ConcreteInputDecision.runTimed_uniform`, alongside `correct_cost`, in [ConcreteInputDecision](../Lean/Path2/ConcreteInputDecision.lean) | Includes preparation, construction and solving for the same returned answer. |
+
+For fixed a and prices c, the last row gives O(L + NT). The solver row alone
+starts from prepared game data; the last row is what justifies including all
+construction work. Re-running verification checks these formal statements. It
+does not infer an asymptotic law from example timings or prescribe the elapsed
+time of the Lean build.
+
 ## Proof chain and traceability
 
 | Link | Selected Lean evidence | Role |

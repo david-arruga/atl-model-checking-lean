@@ -2,21 +2,34 @@
 
 **David Arruga**
 
-This Lean development compiles alternating-time temporal logic (ATL) formulas
-into automata over concurrent game structures (ACGs), constructs a finite weak
-game for a supplied finite system, and solves it to decide ATL satisfaction.
-The proofs connect the returned Boolean to the original formula and bound the
-source-operation counter of the same execution.
+Given a strategic requirement and a system of interacting agents, does the
+system satisfy the requirement? This project formalizes a complete route from
+an alternating-time temporal logic (ATL) formula to a model-checking answer:
+compile the formula into an automaton over concurrent game structures (ACG),
+construct an acceptance game on the supplied finite system, and solve it by
+exploiting its proved weak structure.
+
+The semantic foundation is a compiler that preserves **exactly** the meaning
+of the formula:
+
+$$
+\mathcal C\in\mathcal L(\mathcal A_\varphi)
+\quad\Longleftrightarrow\quad
+\mathcal C,s_0\models\varphi.
+$$
+
+**Soundness** says that an accepted system satisfies the requirement.
+**Completeness** says that every system satisfying it is accepted. The automaton
+depends on the formula, independently of the system later checked.
 
 The development reuses the ATL-to-ACG compiler, its correctness theorems and
 supporting definitions from
 [atl-to-acg-lean](https://github.com/david-arruga/atl-to-acg-lean).
 The [compiler library is bundled](vendor/ATL_LEAN/README.md) at a fixed source
 version, so building this development does not require that repository.
-Building on that foundation, it constructs an indexed acceptance game and
-solves it using its proved weak structure. The complete procedure has a verified
-source-operation bound of **O(L + NT)** for a fixed number of agents and fixed
-primitive prices, under the explicit input representation specified below.
+The construction and solver developed here give the complete procedure a
+verified source-operation bound of **O(L + NT)** for a fixed number of agents
+and fixed primitive prices, under the explicit input representation below.
 
 [**Reading guide**](docs/READING_GUIDE.md) ·
 [**Exact results and assumptions**](docs/MAIN_RESULT.md) ·
@@ -26,7 +39,71 @@ primitive prices, under the explicit input representation specified below.
 **Accompanying manuscript:** In preparation. The reading and verification guides
 linked above are available with the Lean sources in this repository.
 
-## Results
+## The model-checking problem
+
+A **concurrent game structure (CGS)** describes a system by its states, initial
+state, proposition labels, available actions and transition function. At each
+step the agents choose actions simultaneously; their joint choice determines
+the next state. Labels record facts such as whether the system is safe or a
+task has finished.
+
+**ATL** describes what a coalition of agents can guarantee, regardless of the
+compatible choices of the other agents. For example,
+
+$$
+\langle\langle A\rangle\rangle(\mathrm{safe}\ U\ \mathrm{done})
+$$
+
+requires one strategy for coalition A that reaches `done` on every compatible
+outcome, with `safe` true at every earlier state. A strategy chooses actions
+from the history of system states. A single favourable path is not enough.
+
+**Model checking** asks whether a given formula holds at the initial state of a
+given system: does C, s₀ satisfy φ? For finite systems, the procedure returns a
+Boolean answer, with the proved guarantee
+
+$$
+\operatorname{decide}(\varphi,\mathcal C)=\mathrm{true}
+\quad\Longleftrightarrow\quad
+\mathcal C,s_0\models\varphi.
+$$
+
+Here `decide` denotes the Boolean component of the formal decision entry. The
+actual entry returns both the answer and an operation counter.
+
+## From a formula to the verdict
+
+The ACG represents the formula as a finite collection of **obligations**. Its
+transitions specify what must hold now and what must be checked after the
+agents move. A Büchi condition distinguishes legitimate infinite persistence
+from endlessly postponing an obligation that must eventually be fulfilled.
+
+1. **Compile the formula.** Normalize its syntax and allocate the obligations
+   and symbolic transition descriptions of Aφ. This stage is independent of C.
+2. **Construct the acceptance game on C.** A configuration checks one automaton
+   obligation at one system state. Intermediate vertices expose Boolean
+   challenges and strategic choices between the players Accept and Reject.
+   Directories and consecutive identifiers make those positions available to
+   the stored graph and its predecessor arrays.
+3. **Use the game's weak structure.** Priorities are bounded and nondecreasing
+   along edges, so they eventually stabilize on every infinite play. A proved
+   equivalence identifies Büchi acceptance with an eventual even priority.
+   The solver processes priorities in descending order, sharing its queue and
+   counters across phases to control the total work.
+4. **Read the initial answer.** Return the initial vertex's winning label and
+   the composed counter, including formula, model and label preparation,
+   game construction and solving.
+
+The central challenges are to preserve the acceptance meaning through these
+representations, prove the winning labels correct for both players, and bound
+the work of the entire execution. A small graph alone would not prove efficient
+construction, and a linear solver bound here relies on the proved weak
+structure. It is not a bound for arbitrary Büchi games.
+
+The [reading guide](docs/READING_GUIDE.md) follows these connections and points
+to the supporting definitions and proofs.
+
+## Main results and scope
 
 | Result | Scope | Entry point |
 | --- | --- | --- |
@@ -40,20 +117,56 @@ solves the game, and queries its initial vertex. No precomputed graph, winning
 region or strategy is supplied. The representation certificates relate the
 input tables to the mathematical CGS; they do not supply the answer.
 
-The construction exploits a proved weak-game structure. Priorities are bounded
-and nondecreasing along edges, and acceptance corresponds to eventual even
-priority. The solver processes a descending priority schedule with a shared
-queue and counters. The [reading guide](docs/READING_GUIDE.md) explains how these
-steps connect to ACG Büchi acceptance and where each connection is proved.
+The semantic compilation bridge uses perfect-information state-history
+strategies, finite agents, finite nonempty local action sets and a total
+deterministic transition. It can apply to an infinite CGS state space. The
+concrete decision entry uses finite indexed propositions and states; finiteness
+of the system is required for its terminating computation and complexity
+guarantee.
 
-These are source-counter bounds under an explicit cost model. Agent dependence,
-including coalition-cache preparation with a factor 2^a, remains visible in the
-[full inequalities](docs/MAIN_RESULT.md#parameters-and-explicit-bound). The
-results do not certify a parser, backend running time, peak memory or
-independent implementations. Winning strategies occur as proof witnesses;
-the decision entry does not return them.
+## Complexity at a glance
 
-## Verify this development
+The table concerns the supplied symbolic representation, explicit joint-action
+transition rows, dense Boolean labels and instrumented **source-operation
+counters**. The simplified O-bounds fix the number of agents and the declared
+primitive prices. Numerical solver coefficients use the established unit-price
+convention.
+
+| Stage or quantity | Bound | What is counted |
+| --- | --- | --- |
+| Formula compilation used by the decision entry | At most 4N + 1; O(N) | Normalization and construction of the retained symbolic `Program`. |
+| Signed program states | At most 4N | Automaton-obligation identifiers; this is a size bound. |
+| Generated game and priority schedule | V ≤ 92NT + 2; M ≤ 440NT + 4; B ≤ 2N + 6 | Vertices, stored edge occurrences and priority buckets; V and M are O(NT). |
+| Weak-game solver and initial answer after preparation | At most 31 + 53V + 27M + 25B; O(V + M + B) | The checked reference bound, transferred to the concrete solver by exact value/counter refinement. |
+| Complete decision entry | O(L + NT) | Formula, model and label preparation, game and solver-data construction, solving and the initial answer. |
+
+**Parameters:** N counts nodes in the coded input formula; T counts all complete
+joint-action profiles over model states, including profiles with the same
+successor; L counts dense Boolean label cells (states × indexed propositions).
+V and M count game vertices and stored edge occurrences; B counts generated
+priority buckets; a denotes the number of agents.
+
+The complete statement is a uniform inequality
+
+$$
+\operatorname{cost}\le K(a,c)\bigl(1+L+NT\bigr),
+$$
+
+where c denotes the declared primitive prices and K is independent of formula
+and model sizes. The [result inventory](docs/MAIN_RESULT.md#size-and-cost-evidence)
+links the stages to their formal evidence. The
+[explicit inequalities](docs/MAIN_RESULT.md#parameters-and-explicit-bound)
+retain the dependence on a, including 2ᵃ in model preparation. The guarantee
+uses the explicit input size T; it does not transfer directly to a compact
+transition representation.
+
+Reproducing the verification checks these same formal inequalities. It does not
+measure an asymptotic class from examples or guarantee identical elapsed time
+on different computers. The results do not certify a parser, backend running
+time, peak memory or independent implementations. Winning strategies occur as
+proof witnesses; the decision entry does not return them.
+
+## Reproduce the verification
 
 The source package includes the compiler library it uses. With Git, Lean's
 toolchain manager and Python 3.11 or later installed, run from its root:
