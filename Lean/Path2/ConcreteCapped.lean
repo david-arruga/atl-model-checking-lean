@@ -1,10 +1,12 @@
 import Path2.ConcreteMetadata
 import Path2.CappedOrigin
 
-/-! Compute a sufficient cap from the native rank table, then reuse that table
-for concrete metadata assembly. No cap, graph or rank table is supplied.
-The semantic bundle view is proof-only. Program compilation, model preparation
-and label preparation are still outside this constructor's source counter. -/
+/-!
+# Bounding priorities from the program
+
+A scan of the rank table computes a sufficient cap. The same table supplies the ranks used
+to construct the game metadata.
+-/
 namespace Path2.ConcreteCapped
 open ATLExecutable CoalitionProfile ConcreteVertices ProgramRank
 
@@ -21,7 +23,7 @@ structure Bundle (letter : Fin n → P → Bool) where
   total_ok : ∀ i : Fin values.graph.vertexCount,
     ∃ j : Fin values.graph.vertexCount, j.val ∈ IndexedAdjacency.read values.graph.rows i
 
-/-- Proof-only view; actual metadata, rows and directory are shared. -/
+/-- The semantic view shares metadata, rows and the state directory. -/
 def erasedBundle {letter : Fin n → P → Bool} (b : Bundle C p letter) :
     CappedOrigin.Bundle C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter :=
   ⟨b.cap, ConcreteMetadata.erasedBundle C p b.values, b.cap_ok, by

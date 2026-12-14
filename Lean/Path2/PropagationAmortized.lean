@@ -1,7 +1,11 @@
 import Path2.PropagationMembership
 
-/-! A retained potential pays for actual processed vertices and predecessor
-occurrences. Unlike a fresh O(V+M) bound, this inequality telescopes across runs. -/
+/-!
+# Amortized work across phases
+
+A potential accounts for processed vertices and predecessor occurrences. Its decreases
+telescope across successive phases, avoiding a separate graph-size charge for each priority.
+-/
 namespace Path2.PropagationAmortized
 
 open CounterPropagation PropagationMembership
@@ -39,6 +43,7 @@ theorem stepTimed_potential {n : Nat} (c : Prices) (owner : Fin n → Bool) (pla
   simp only [vertexUnit, Nat.mul_add, Nat.mul_one] at *
   nlinarith
 
+/-- The drop in potential pays for propagation up to a fixed overhead per call. -/
 theorem runTimed_potential {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (pred : IndexedAdjacency.Rows n) (hp : Bounded pred) (fuel : Nat) (s : State n) :
     (runTimed c owner player pred hp fuel s).2 +

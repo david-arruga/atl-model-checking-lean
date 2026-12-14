@@ -1,11 +1,12 @@
 import Path2.ConcreteAdjacency
 import Path2.OriginMetadata
 
-/-! Native owner/priority arrays. Rank cells are computed from the actual mask
-Program rows, once; payload erasure occurs only in rank-table proof fields.
-Metadata pattern-matches concrete vertices and queries those rank cells.
-List-to-array copying is charged explicitly per cached vertex count. The cap,
-Program, prepared model and counted label reader are still supplied inputs. -/
+/-!
+# Owners and priorities
+
+The program rows determine ranks and acceptance bits. A single rank table supplies the
+metadata for the numbered game positions.
+-/
 namespace Path2.ConcreteMetadata
 open ATLExecutable ACGExecutableTransition ACGFiniteListCost CoalitionProfile
 open ConcreteVertices ProgramRank CompilerColouring
@@ -110,7 +111,7 @@ structure Bundle (letter : Fin n → P → Bool) (cap : Nat) where
   lookup_ok : ∀ i : Nat, metadata[i]? = (graph.states.vertices[i]?).map
     (fun v => OriginMetadata.spec C (MaskProgram.erased p) cap (erase C p v))
 
-/-- Proof-only semantic view shares actual rows, directory and metadata array. -/
+/-- The semantic view shares the rows, directory and metadata array. -/
 def erasedBundle {letter : Fin n → P → Bool} {cap : Nat} (b : Bundle C p letter cap) :
     OriginMetadata.Bundle C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter cap :=
   ⟨ConcreteAdjacency.erasedBundle C p b.graph, b.metadata, b.size_ok, by

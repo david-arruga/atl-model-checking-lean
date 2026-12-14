@@ -2,14 +2,10 @@ import Path2.OriginGame
 import ACGFiniteInitialIndex
 
 /-!
-Positional winning transport between PATH1's raw shared arena and its indexed
-closed arena. The numbering is inverted only on enumerated vertices; every
-legal successor is enumerated. Strategies outside that closed set use a legal
-default move. No equality of the two vertex types is assumed.
+# Winning regions under finite indexing
 
-The semantic bridge reuses PATH1's checked indexed correctness theorems.
-Their solver bit is eliminated propositionally; this module neither runs that
-solver nor establishes an efficient PATH2 constructor or execution bound.
+The vertex enumeration identifies the indexed arena with the closed part of the shared
+arena. The inverse numbering is needed only on enumerated vertices.
 -/
 namespace Path2.SharedIndexedGame
 
@@ -208,8 +204,7 @@ theorem indexed_shared_win_iff (E : Listing C) (letter : S → P → Bool)
   ⟨indexed_win_implies_shared_win C p E letter i,
     shared_win_implies_indexed_win C p E letter i⟩
 
-/-- This is a propositional reuse of PATH1's proved solver characterization;
-no solver execution or complexity bound is asserted. -/
+/-- The solver characterization identifies winning positions in the shared and indexed games. -/
 theorem indexed_win_iff_semantic (E : Listing C) (letter : S → P → Bool)
     (hletter : ∀ s a, letter s a = true ↔ C.labeling s a)
     (i : VertexIndex C p E letter) :

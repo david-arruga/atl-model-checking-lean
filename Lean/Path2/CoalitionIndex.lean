@@ -1,8 +1,11 @@
 import Path2.CoalitionEnumeration
 
-/-! The mask key is computed directly from binary digits. No binary radix tuple
-or exponent is reconstructed by a query. The capacity computation is separately
-instrumented for preparation. Descending enumeration order is proved explicitly. -/
+/-!
+# Binary indices for masks
+
+The mask digits determine the cache key directly. The capacity of the cache depends on the
+number of agents.
+-/
 namespace Path2.CoalitionIndex
 open MixedRadix MixedRadixEnumeration CoalitionProfile CoalitionEnumeration
 

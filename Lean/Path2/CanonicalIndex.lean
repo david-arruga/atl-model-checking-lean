@@ -1,10 +1,10 @@
 import Path2.CanonicalConstruction
 
 /-!
-Unique semantic meaning of canonical positions, and arithmetic keys for the
-future state-block directory. The decoder below is a list-based SPECIFICATION;
-no constant-time decoder or vertex-to-position search is claimed. Directory
-allocation/filling and indexed successor rows remain separate obligations.
+# Keys for canonical positions
+
+Arithmetic keys identify state blocks. A list-based decoder specifies their meaning
+independently of the array used for lookup.
 -/
 namespace Path2.CanonicalIndex
 

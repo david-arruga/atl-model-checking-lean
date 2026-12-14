@@ -1,11 +1,10 @@
 import Path2.JointProfile
 
 /-!
-One state row of an explicit transition input, in mixed-radix index order.
-The prepared array is actually read after encoding the supplied concrete tuple.
-This is a row component, not yet the global state directory or a replacement
-of the CGS callback in InputDecision. Input shape and correspondence erase;
-no runtime validator or cost for functional-to-tuple conversion is claimed.
+# One row of the transition table
+
+A joint tuple determines a mixed-radix index. Reading that cell of the prepared row yields
+the successor for the corresponding joint action.
 -/
 namespace Path2.TransitionRow
 open MixedRadix ATLExecutable ACGFiniteMoves
@@ -27,7 +26,7 @@ theorem Table.size_eq {raw : Raw X r} (t : Table raw) : t.data.size = volume r :
   have h := congrArg List.length t.data_ok
   simpa only [Array.length_toList, raw.length_ok] using h
 
-/-- Compute the actual reservation size once; retain and charge that result. -/
+/-- Compute and charge the array reservation size once. -/
 def prepareTimed (m : Prices) (c : IndexedProgram.ArrayPrices) (raw : Raw X r) :
     Table raw × Nat :=
   let size := volumeTimed m r

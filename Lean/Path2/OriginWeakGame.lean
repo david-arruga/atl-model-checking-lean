@@ -1,15 +1,10 @@
 import Path2.OriginGame
 
 /-!
-The weak objective on the SAME valid origin arena as its Buchi game.
+# From Büchi acceptance to a weak objective
 
-Priorities are those already proved in Colouring/OriginArena. Under a rank
-cap they are bounded and nondecreasing on legal plays, so the weak objective
-is eventual constancy at an even priority. All strategy transfers below keep
-the strategy itself: no determinacy or change of graph is needed.
-
-This layer is semantic. It supplies neither an enumerated weak-game solver
-nor output-cardinality/construction-cost bounds for the concrete vertex type.
+Both objectives use the same legal plays. A rank cap bounds their nondecreasing priorities,
+so each play has a limiting priority. Its parity characterizes the Büchi objective.
 -/
 namespace Path2
 namespace OriginWeakGame
@@ -43,8 +38,7 @@ theorem origin_priority_nondecreasing (letter : S → P → Bool) (cap : Nat)
   priority_nondecreasing (programRank p) (programFlag p) cap hbound _ _
     (edge_ranked C p letter he)
 
-/-- Every legal play has a limiting priority; this is what licenses the
-eventually-constant presentation of the weak parity objective. -/
+/-- Every legal play has an eventually constant priority. -/
 theorem legal_play_priority_stabilizes (letter : S → P → Bool) (cap : Nat)
     (hbound : ∀ q : ProgramState p, programRank p q ≤ cap)
     (rho : GamePlay (OVertex C p letter))
@@ -54,6 +48,8 @@ theorem legal_play_priority_stabilizes (letter : S → P → Bool) (cap : Nat)
     (fun n => origin_priority_bound C p letter cap (rho n))
     (fun n => origin_priority_nondecreasing C p letter cap hbound (hrho n))
 
+/-- For a valid play and a sufficient rank cap, Büchi acceptance is equivalent to
+stabilization at an even priority. -/
 theorem origin_objective_iff_weak (letter : S → P → Bool) (cap : Nat)
     (hbound : ∀ q : ProgramState p, programRank p q ≤ cap)
     (rho : GamePlay (OVertex C p letter))
@@ -62,8 +58,8 @@ theorem origin_objective_iff_weak (letter : S → P → Bool) (cap : Nat)
   exact playwise_recolouring_origin C p letter cap hbound
     (fun n => (rho n).val) hrho
 
-/-- A fixed positional Accept strategy is winning for one objective iff it
-is winning for the other. The identical strategy is retained. -/
+/-- The same positional strategy for Accept wins for one objective exactly when it wins for
+the other. -/
 theorem winningStrategyAcc_iff (letter : S → P → Bool) (cap : Nat)
     (hbound : ∀ q : ProgramState p, programRank p q ≤ cap)
     (sigma : MemorylessStrategy (OVertex C p letter)) (v : OVertex C p letter) :
@@ -146,8 +142,7 @@ theorem origin_buchi_rej_iff_weak_rej (letter : S → P → Bool) (cap : Nat)
       WinningRegionRej (weakGame C p letter cap) v := by
   exact exists_congr (fun tau => winningStrategyRej_iff C p letter cap hbound tau v)
 
-/-- Coded-input specialization: the required cap is proved by ProgramRank,
-not supplied as an assumption about the result of model checking. -/
+/-- The rank bound for compiled programs supplies a sufficient cap. -/
 theorem compiled_origin_buchi_win_iff_weak_win
     (f : Input P (CoalitionCode Agt)) (letter : S → P → Bool)
     (v : OVertex C (compileInput f) letter) :
@@ -183,8 +178,8 @@ theorem compiled_priority_nondecreasing
   origin_priority_nondecreasing C (compileInput f) letter (inputNodeCount f + 1)
     (compiled_program_rank_bound f) he
 
-/-- Composition with the already checked global origin/shared correspondence.
-This ends at PATH1's shared raw-vertex Buchi game, not yet at ATL satisfaction. -/
+/-- The shared Büchi game and the origin-tagged weak game have corresponding winning
+positions. -/
 theorem compiled_shared_buchi_win_iff_weak_win
     (f : Input P (CoalitionCode Agt)) (letter : S → P → Bool)
     (v : OVertex C (compileInput f) letter) :

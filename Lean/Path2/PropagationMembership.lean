@@ -1,7 +1,11 @@
 import Path2.CounterPropagation
 
-/-! Membership and predecessor effects of the existing executable loop.
-All statements are proof-only; the checked propagation code is unchanged. -/
+/-!
+# Queue membership and predecessor updates
+
+The propagation loop preserves the relation between the processed vertices, the queue marks
+and the changes to residual counters.
+-/
 namespace Path2.PropagationMembership
 
 open CounterPropagation

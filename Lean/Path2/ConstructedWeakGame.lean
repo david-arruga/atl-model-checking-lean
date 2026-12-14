@@ -2,11 +2,12 @@ import Path2.CappedOrigin
 import Path2.GameTransport
 import Path2.WeakAcceptance
 
-/-! The weak game over the ACTUAL constructed arrays and cached vertex count.
-Owner, colour, edges and initial index use stored data. Only the semantic
-decoder/bijection and strategy transport use list interpretation or choice.
-This is a constructed game and an initial winning characterization, not a
-weak-game solving algorithm or its total cost certificate. -/
+/-!
+# The weak game on the stored graph
+
+The arrays determine ownership, priority and edges. The initial winning condition is
+equivalent to acceptance by the compiled automaton.
+-/
 namespace Path2.ConstructedWeakGame
 
 open ATLExecutable ACGFiniteEnumeration OriginArena OriginGame OriginWeakGame
@@ -132,6 +133,8 @@ def initialTimed (d : PositionDirectory.Prices) (b : CappedOrigin.Bundle C p E l
 theorem initialTimed_cost (d : PositionDirectory.Prices) (b : CappedOrigin.Bundle C p E letter) :
     (initialTimed C p d b).2 = d.key + d.read + 9 := rfl
 
+/-- Accept wins from the initial index exactly when the program automaton accepts the
+represented CGS. -/
 theorem initial_win_iff_accepts (b : CappedOrigin.Bundle C p E letter)
     (hletter : ∀ s a, letter s a = true ↔ C.labeling s a) :
     WinningRegionAcc (game C p b) (initial C p b) ↔
@@ -148,8 +151,8 @@ theorem compiled_initial_win_iff_models (f : Input P (CoalitionCode Agt))
       models C C.s0 (inputMeaning decodeCoal f) :=
   (initial_win_iff_accepts C (compileInput f) b hletter).trans (boolean_input_accepts_iff f C)
 
-/-- Actual constructor result: no supplied cap, rank table, graph or winning
-certificate appears as a hypothesis. Input representation/labeling is explicit. -/
+/-- The game constructed from the input has an initial winning position exactly when the
+formula holds at the initial CGS state. -/
 theorem prepared_initial_win_iff_models (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (f : Input P (CoalitionCode Agt))
     (E : Listing C) (letter : Fin n → P → Bool)

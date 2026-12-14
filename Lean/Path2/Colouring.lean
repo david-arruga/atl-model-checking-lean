@@ -1,8 +1,11 @@
 import Path2.Sequences
 
-/-! Candidate M1 arithmetic/sequence layer. All premises below remain visible.
-This module alone does NOT establish that the origin-tagged CGS arena meets
-those premises. In particular, bounded-past witnesses are not an axiom. -/
+/-!
+# Priorities along infinite plays
+
+Bounded nondecreasing priorities stabilize. The rank and acceptance hypotheses relate the
+parity of the limiting priority to repeated Büchi visits.
+-/
 namespace Path2
 
 inductive OriginTag (Q : Type)
@@ -86,9 +89,8 @@ theorem priority_nondecreasing {Q : Type} (rank : Q → Nat) (flag : Q → Bool)
           · simpa only [priority, hrank, hflag] using
               (Nat.le_refl (2 * (cap - rank q) + rejectionBit (flag q)))
 
-/-- Replacing the maximum rank by ANY dominating cap shifts every priority
-by the same even number. This is a representation change, not an equality
-between the two unshifted priority arrays. -/
+/-- Increasing the rank cap shifts all priorities by the same even number and preserves their
+parity. -/
 theorem priority_cap_shift {Q : Type} (rank : Q → Nat) (flag : Q → Bool)
     (D H : Nat) (hDH : D ≤ H) (hbound : ∀ q, rank q ≤ D)
     (t : OriginTag Q) :
@@ -101,9 +103,8 @@ theorem priority_cap_shift {Q : Type} (rank : Q → Nat) (flag : Q → Bool)
   | win => simp only [priority]; omega
   | lose => simp only [priority]; omega
 
-/-- This is the general recolouring interface. The concrete arena must still
-supply `edgeRank`, `original_lifted`, and `past`. The latter includes plays
-starting at auxiliaries; it may not be inferred just from rank descent. -/
+/-- The recolouring hypotheses include a bounded-past condition for plays starting at
+auxiliary vertices. Rank descent alone does not provide these witnesses. -/
 theorem playwise_recolouring
     {Q V : Type} (rank : Q → Nat) (flag : Q → Bool)
     (cap : Nat) (hbound : ∀ q, rank q ≤ cap)

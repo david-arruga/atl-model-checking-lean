@@ -2,15 +2,12 @@ import Path2.IndexedRank
 import Path2.OriginAdjacency
 import Path2.OriginWeakGame
 
-/-! Construct owner/priority records for the actual returned canonical vertices.
-The rank/acceptance table and adjacency preparation each run once. A timed map
-uses direct rank-table reads, then List.toArray packs its output in order.
-copyCell is the explicit per-cell price of that list-to-array primitive,
-including allocation/copying; its machine implementation is not verified here.
-The cached vertex count prices this conversion without a runtime length scan.
-Program and cap are inputs: compilation and producing a sufficient cap are
-not hidden inside this counter. Rank-cap conditions occur only in weak-order
-theorems, not in metadata correspondence or construction-cost statements. -/
+/-!
+# Ownership and priority metadata
+
+The rank and acceptance table provides the priorities of the numbered vertices. The owner
+and priority records follow the order used by the adjacency array.
+-/
 namespace Path2.OriginMetadata
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume ACGFiniteListCost

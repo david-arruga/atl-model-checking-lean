@@ -1,8 +1,12 @@
 import Path2.RelativeAttractorRanks
 import Path2.PhaseRegionSafety
 
-/-! A positional extension agrees with an old strategy on its inactive region
-and decreases the relative rank elsewhere until it reaches a seed. -/
+/-!
+# Extending a positional strategy
+
+The extension agrees with the given strategy on its inactive region. In the relative
+attractor it decreases the rank until reaching a seed.
+-/
 namespace Path2.RelativeProgress
 
 open RelativeAttractor RelativeAttractorRanks

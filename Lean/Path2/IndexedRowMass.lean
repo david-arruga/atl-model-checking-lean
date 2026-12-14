@@ -1,7 +1,11 @@
 import Path2.IndexedAdjacency
 
-/-! Proof-only occurrence mass of actual adjacency rows. Repeated targets count
-separately. None of these finite sums is executed by the solver-data builder. -/
+/-!
+# Counting edge occurrences
+
+The mass of an adjacency array is the sum of its row lengths. Repeated targets count
+separately.
+-/
 namespace Path2.IndexedRowMass
 
 open IndexedAdjacency

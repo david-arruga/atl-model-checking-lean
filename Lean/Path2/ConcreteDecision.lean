@@ -1,11 +1,13 @@
 import Path2.ConcreteSolverData
 import Path2.OriginDecision
 
-/-! Native solve-and-answer installation. Runtime uses only concrete stored
-metadata, rows, degrees, cap, state-position directory and the generic counted
-queue/schedule primitives. Exact result/counter refinement to the checked solver
-is proved through a semantic bundle view, which the executable never calls.
-Model/label preparation and formula compilation remain supplied boundaries. -/
+/-!
+# Solving the indexed game
+
+The solver processes the prepared rows, predecessor lists and degrees under a descending
+priority schedule. It reads the winner at the initial position from the resulting label
+table.
+-/
 namespace Path2.ConcreteDecision
 open ATLExecutable CoalitionProfile ConcreteVertices
 
@@ -54,12 +56,14 @@ theorem labelledTimed_refines (g : PriorityBuckets.Prices) (r : CounterPropagati
     labelledTimed C p g r l b =
       OriginLabelledSchedule.runTimed C (MaskProgram.erased p) g r l (ConcreteSolverData.erasedBundle C p b) := rfl
 
+/-- Every vertex receives a player label by the end of the schedule. -/
 theorem labelledTimed_all_assigned (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
     (l : IndexedAdjacency.Prices) (b : ConcreteSolverData.Bundle C p letter)
     (i : Fin b.game.values.graph.vertexCount) :
     ∃ player, PhaseLabels.read (labelledTimed C p g r l b).1.labels i = some player :=
   OriginLabelledSchedule.runTimed_all_assigned C (MaskProgram.erased p) g r l (ConcreteSolverData.erasedBundle C p b) i
 
+/-- The vertices labelled true form the winning region of Accept. -/
 theorem label_true_iff_wins (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
     (l : IndexedAdjacency.Prices) (b : ConcreteSolverData.Bundle C p letter)
     (i : Fin b.game.values.graph.vertexCount) :
@@ -68,6 +72,7 @@ theorem label_true_iff_wins (g : PriorityBuckets.Prices) (r : CounterPropagation
         (ConcreteCapped.erasedBundle C p b.game)) i :=
   OriginWinning.label_true_iff_wins C (MaskProgram.erased p) g r l (ConcreteSolverData.erasedBundle C p b) i
 
+/-- The vertices labelled false form the winning region of Reject. -/
 theorem label_false_iff_wins (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
     (l : IndexedAdjacency.Prices) (b : ConcreteSolverData.Bundle C p letter)
     (i : Fin b.game.values.graph.vertexCount) :
@@ -88,6 +93,7 @@ theorem initial_refines (b : ConcreteSolverData.Bundle C p letter) :
 def initialTimed (d : PositionDirectory.Prices) (b : ConcreteSolverData.Bundle C p letter) :
     Fin b.game.values.graph.vertexCount × Nat := (initial C p b, d.key + d.read + 9)
 
+/-- Solve the prepared game and query the label of its initial vertex. -/
 def runTimed (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
     (l : IndexedAdjacency.Prices) (d : PositionDirectory.Prices)
     (b : ConcreteSolverData.Bundle C p letter) : Bool × Nat :=
@@ -96,6 +102,7 @@ def runTimed (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
   let q := PhaseLabels.queryTimed l s.1.labels i.1
   (q.1.getD false, s.2 + i.2 + q.2 + 4)
 
+/-- The concrete and reference solvers return equal answers and equal operation counts. -/
 theorem runTimed_refines (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
     (l : IndexedAdjacency.Prices) (d : PositionDirectory.Prices)
     (b : ConcreteSolverData.Bundle C p letter) :

@@ -2,11 +2,10 @@ import Path2.TransitionRow
 import Mathlib.Tactic.Ring
 
 /-!
-Explicit state-ordered transition input and its prepared array of row descriptors.
-Each descriptor retains the concrete radix tuple and actual successor array.
-Raw lists and profile casts occur only in specifications/types/proof fields after
-preparation. Query execution fetches one descriptor and indexes its stored row.
-The source counters retain arithmetic/array prices and agent-count dependence.
+# State-indexed transition rows
+
+Each row descriptor stores the local action counts and the successor array. One directory
+lookup supplies both for a transition query.
 -/
 namespace Path2.TransitionDirectory
 open MixedRadix
@@ -179,8 +178,8 @@ theorem Entry.queryTimed_cost (m : Prices) (c : IndexedProgram.ArrayPrices)
   simp only [Entry.queryTimed, encodeTimed_cost]
   omega
 
-/-- The shape cast erases. Both runtime radix values and successors come from
-one actual directory lookup; no raw-row list lookup is executed here. -/
+/-- One directory lookup supplies both the radices and the successors. The cast identifying
+the shapes is erased. -/
 def queryTimed {raw : Raw X a n} (m : Prices) (c : IndexedProgram.ArrayPrices)
     (t : Table raw) (s : Fin n) (p : Profile (raw.row s).shape) : X × Nat :=
   let row := lookupTimed c t s

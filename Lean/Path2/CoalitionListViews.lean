@@ -1,8 +1,11 @@
 import Path2.CoalitionAdapters
 
-/-! Retained ordinary function views, built from actual concrete tuples. View
-formation and evaluation have separate counters. Radix-coordinate functions
-below are type/specification data; the runtime reader traverses the tuple. -/
+/-!
+# Function views of move tuples
+
+Creating a view retains its tuple. Reading a coordinate is a separate operation with its own
+cost.
+-/
 namespace Path2.CoalitionListViews
 open MixedRadix JointProfile CoalitionProfile ATLExecutable
 
@@ -49,7 +52,8 @@ theorem evalTimed_cost {a : Nat} (r : Radices a) (m : Mask a)
   simp only [evalTimed, CoalitionAdapters.selectedTimed_cost]
   omega
 
-/-- Actual ordinary closure, retaining p; no coordinate is evaluated now. -/
+/-- Form a closure over the tuple `p`. The coordinates are read only when the closure is
+applied. -/
 def viewTimed {a : Nat} (r : Radices a) (m : Mask a) (p : Profile (CoalitionProfile.shape r m)) :
     Move r m × Nat := (fun i => (evalTimed r m p i).1, 1)
 

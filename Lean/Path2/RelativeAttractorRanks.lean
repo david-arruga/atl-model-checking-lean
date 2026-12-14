@@ -1,7 +1,11 @@
 import Path2.RelativeAttractor
 
-/-! Finite proof-only layers and least ranks for the active-subarena attractor.
-Inactive vertices are excluded even at layer zero. -/
+/-!
+# Ranks in the active region
+
+The first attractor layer containing a vertex defines its relative rank. Inactive vertices
+are excluded from every layer, including the seed layer.
+-/
 namespace Path2.RelativeAttractorRanks
 
 open Classical RelativeAttractor

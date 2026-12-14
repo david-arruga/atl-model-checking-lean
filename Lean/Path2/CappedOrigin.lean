@@ -1,9 +1,11 @@
 import Path2.RankCap
 
-/-! One construction supplies its own sufficient cap, adjacency and metadata.
-The rank table is prepared once and reused by the maximum scan and metadata
-assembly. All certificates below are proved from these actual computations.
-Program compilation, dense input conversion and backend prices stay separate. -/
+/-!
+# Computing a sufficient priority cap
+
+The maximum scan and the owner and priority metadata share the same rank table. The
+construction returns the cap together with the indexed game.
+-/
 namespace Path2.CappedOrigin
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume ProgramRank

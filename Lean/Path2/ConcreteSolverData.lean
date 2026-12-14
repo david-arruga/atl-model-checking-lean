@@ -2,10 +2,12 @@ import Path2.ConcreteCapped
 import Path2.OriginSolverData
 import Path2.PredecessorMass
 
-/-! Transpose the actual concrete outgoing rows and cache their lengths once.
-The returned native capped game and predecessor/degree arrays feed the solver.
-All edge occurrences, including duplicates, are preserved. Semantic conversion
-is a proof-only view and is not called by prepareTimed. -/
+/-!
+# Predecessors and degrees for the solver
+
+Transpose the outgoing rows and cache their lengths. Each repeated edge contributes
+separately to both the predecessor lists and the corresponding degree.
+-/
 namespace Path2.ConcreteSolverData
 open ATLExecutable CoalitionProfile ConcreteVertices IndexedSolverData
 
@@ -67,6 +69,7 @@ theorem constructed_mass :
       (ConcreteEdges.prepareTimed C p h model c keyPrices equal d tagPrice labels).1.2.length :=
   IndexedRowMass.prepareTimed_mass adj _ _ _
 
+/-- The predecessor lists have one entry per emitted edge occurrence, including repetitions. -/
 theorem prepared_pred_mass :
     IndexedRowMass.mass (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell pred deg labels).1.data.predecessors =
       (ConcreteEdges.prepareTimed C p h model c keyPrices equal d tagPrice labels).1.2.length := by

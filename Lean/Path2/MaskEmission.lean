@@ -1,12 +1,12 @@
 import Path2.MaskProgram
 import Path2.ConcreteChoices
 
-/-! Actual indexed node read, concrete complement and reference resolution.
-Each returned cost is composed from the operations that produce its value.
-Nat comparisons and bounded-size records use the inherited unit source model;
-array primitives retain explicit prices. No machine/bit/heap bound is asserted.
-Erasure is proof-only. The resulting concrete atoms can feed ConcreteChoices;
-minimal-support construction and full origin installation remain separate. -/
+/-!
+# Emitting transitions with coalition masks
+
+Emission reads the indexed node, computes any required mask complement and resolves the
+destination references.
+-/
 namespace Path2.MaskEmission
 open ATLExecutable CoalitionProfile ACGExecutableTransition ACGFiniteUsedAtoms
 open ACGFiniteListCost

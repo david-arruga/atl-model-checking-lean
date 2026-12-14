@@ -1,9 +1,12 @@
 import Path2.PhaseLabels
 import Path2.PropagationMembership
 
-/-! Label each vertex on its unique successful pop. Erasing the label table
-returns exactly the previous propagation state. The extra counter is paid
-by the cursor increase, not by a fresh scan of the whole vertex set. -/
+/-!
+# Recording the player on dequeue
+
+A vertex receives its label when it is processed. Erasing the labels recovers the underlying
+propagation state, and the cursor bounds the number of writes.
+-/
 namespace Path2.LabelledPropagation
 
 open CounterPropagation

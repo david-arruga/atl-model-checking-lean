@@ -1,7 +1,11 @@
 import Path2.IndexedSolverData
 
-/-! The actual transposition preserves total occurrence mass. This connects
-the queue loop's predecessor work to the already priced outgoing edge volume. -/
+/-!
+# Edge counts under transposition
+
+The sum of predecessor-list lengths equals the outgoing edge count, including
+multiplicities. This identity bounds propagation work in terms of the constructed graph.
+-/
 namespace Path2.PredecessorMass
 
 open IndexedAdjacency IndexedSolverData IndexedRowMass

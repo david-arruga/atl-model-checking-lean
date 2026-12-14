@@ -1,9 +1,12 @@
 import Path2.CoalitionViewCache
 import Path2.CoalitionDirectoryCGS
 
-/-! State-ordered view caches from actual raw rows. Each concrete cache is built
-once, then its actual lists are converted once. Original tuples and ordinary
-function lists are both retained. CGS correspondence and casts are proof-only. -/
+/-!
+# State-indexed move views
+
+Each state's tuple cache supplies its list of move views. Retaining the cache also permits
+direct access to the underlying tuples.
+-/
 namespace Path2.CoalitionViewDirectory
 open MixedRadix CoalitionProfile
 
@@ -35,7 +38,7 @@ theorem fillTimed_shapes (m : Prices) (c : IndexedProgram.ArrayPrices) (subtract
   | nil => simp [fillTimed]
   | cons r rs ih => simp [fillTimed, ih, prepareEntryTimed, List.append_assoc]
 
-/-- Specification only; runtime accumulates costs of the actual calls. -/
+/-- The aggregate cost sums the charges of the individual cache operations. -/
 def work (m : Prices) (c : IndexedProgram.ArrayPrices) (subtract : Nat)
     (rows : List (TransitionDirectory.Row X a)) : Nat :=
   (rows.map (fun r =>

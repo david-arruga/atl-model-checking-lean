@@ -1,8 +1,12 @@
 import Path2.LabelledPropagation
 import Path2.PersistentAttractor
 
-/-! Persistent phase assignments. An assigned value records the player of the
-phase that first processed the vertex. Eventual-parity correctness is separate. -/
+/-!
+# Player assignments across phases
+
+A vertex retains the player of the phase that first processed it. This records more
+information than the cumulative set of removed vertices.
+-/
 namespace Path2.LabelledAttractor
 
 open LabelledPropagation

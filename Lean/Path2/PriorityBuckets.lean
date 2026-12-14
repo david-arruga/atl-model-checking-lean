@@ -1,7 +1,11 @@
 import Path2.IndexedRowMass
 
-/-! One metadata lookup and bucket insertion per vertex. Bucket entries are
-vertex identifiers, so their bound is independent of the number of buckets. -/
+/-!
+# Grouping vertices by priority
+
+One metadata lookup determines each vertex's bucket. The total number of entries is
+independent of the number of empty levels.
+-/
 namespace Path2.PriorityBuckets
 
 open IndexedAdjacency

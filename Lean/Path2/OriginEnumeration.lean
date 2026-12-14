@@ -2,11 +2,10 @@ import Path2.OriginGame
 import ACGFiniteUsedAtoms
 
 /-!
-Native list enumeration of the actual valid origin arena. Only supports of
-the source transition and atoms in those supports generate auxiliary vertices.
-Move choices use the supplied complete CGS listing. Lists may contain repeated
-entries; their lengths are output-volume bounds, not construction-time bounds.
-No equality oracle or enumeration of the whole origin-vertex type is used.
+# Enumerating the origin-tagged arena
+
+The local supports of a transition and their atoms determine which auxiliary positions are
+generated. Successor lists describe the legal edges of these positions.
 -/
 namespace Path2.OriginEnumeration
 

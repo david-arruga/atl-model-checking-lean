@@ -3,15 +3,10 @@ import Path2.OriginSize
 import ACGFiniteAtomPreparationCost
 
 /-!
-The actual origin vertex enumeration, now built through one prepared Program
-table with explicit counters for local supports, atoms, moves and list work.
-Output equality preserves ordering and multiplicity. No global atom/coalition
-universe, vertex search or deduplication is executed by this constructor.
+# Generating positions from an indexed program
 
-The supplied Listing, label callbacks and compiled Program are inputs. Prices
-for primitive operations remain abstract; the result is not a backend runtime
-or a complete graph/solver cost certificate. Successor correspondence below
-is extensional; successor-row construction costs remain a separate obligation.
+A shared program table supplies the transitions used to construct the local support, atom
+and move lists. The output preserves their order and multiplicity.
 -/
 namespace Path2.PreparedOrigin
 
@@ -340,8 +335,8 @@ theorem mem_verticesTimed_iff_valid (c : Prices) (E : Listing C) (letter : S →
   rw [verticesTimed_value]
   exact OriginEnumeration.mem_vertices_iff_valid C p E letter v
 
-/-- Only the state/support rows access the Program. Other rows reuse the
-unchanged reference move/response code. No row-cost claim is made here. -/
+/-- Only configuration and support rows access the program. Other rows use the move and
+response operations directly. -/
 def successorPrepared (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) : Vertex C p → List (Vertex C p)
   | .state q s =>

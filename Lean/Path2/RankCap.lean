@@ -1,9 +1,11 @@
 import Path2.OriginMetadata
 
-/-! One counted scan of the actual rank array. The cached Program row count
-is the loop bound. Formula reconstruction and a supplied rank maximum are
-absent from the computation. Array reads and fixed-word max use explicit
-prices. Arbitrary Programs may have large ranks; bit costs remain separate. -/
+/-!
+# Computing a rank bound
+
+A scan of the rank array uses the cached number of program rows as its limit. The resulting
+maximum suffices for the priority construction.
+-/
 namespace Path2.RankCap
 
 open ATLExecutable IndexedRank ProgramRank

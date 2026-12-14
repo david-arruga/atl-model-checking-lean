@@ -1,9 +1,10 @@
 import Path2.OriginEdgeTargets
 
-/-! Complete indexed edge-list emission. Structural links come from the actual
-parent scan; all other destinations use the constructed direct state directory
-or counted terminal offsets. No runtime vertex search/decoder is used. The list
-is not yet grouped into adjacency rows. All prices count source operations.
+/-!
+# Numbering the edges of the origin-tagged arena
+
+The parent scan supplies structural links. State destinations use direct lookup, and
+terminal destinations use their offsets.
 -/
 namespace Path2.OriginIndexedEdges
 

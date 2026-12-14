@@ -2,11 +2,10 @@ import Path2.CanonicalIndex
 import Init.Data.Array.Lemmas
 
 /-!
-One pass over an actual list records selected positions in an array. Keys are
-bounded array slots, not vertex searches. The counter charges initialization,
-key computation, position increments and a conservative write charge per item.
-Primitive prices are abstract; backend copy-on-write/allocator costs are not
-proved here. Proof-only list indexing never runs inside the scan or lookup.
+# Indexing selected list positions
+
+A traversal records positions at bounded array keys. Uniqueness of the relevant keys ensures
+that a later entry cannot overwrite an earlier one.
 -/
 namespace Path2.PositionDirectory
 

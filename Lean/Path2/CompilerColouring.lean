@@ -1,8 +1,12 @@
 import Path2.CompilerRank
 import Path2.Colouring
 
-/-! Candidate adapter connecting the generic priorities to actual finiteAutomaton
-transitions. It does not claim that the concrete origin arena is implemented. -/
+/-!
+# Priorities for compiled transitions
+
+The rank and acceptance properties of formula transitions supply the hypotheses of the
+priority construction.
+-/
 namespace Path2
 namespace CompilerColouring
 
@@ -33,8 +37,7 @@ theorem indexedFlag_spec {P Agt : Type} (root : Form P Agt)
     (i : CandidateIndex root) : indexedFlag root i = true ↔ (finiteAutomaton root).B i := by
   exact acceptingFlag_spec (candidateLabel root i)
 
-/-- A transition has the rank/mark property required by RankedStep.
-This uses actual atom occurrence; there is no hypothesis of ATL satisfaction. -/
+/-- Every occurring transition atom satisfies the rank and mark conditions of `RankedStep`. -/
 theorem finite_rankedStep {P Agt : Type} (root : Form P Agt)
     (i : CandidateIndex root) (sigma : P → Prop)
     (a : StrategicAtom (CandidateIndex root) Agt)
@@ -50,8 +53,7 @@ theorem finite_rankedStep {P Agt : Type} (root : Form P Agt)
         acceptingFlag (candidateLabel root i)
       rw [heq]
 
-/-- A coarse cap is used rather than a free supplied maximum. Producing N and
-rank metadata in an executable compiler still needs its own cost theorem. -/
+/-- The syntactic bound supplies a sufficient cap without requiring the exact maximum rank. -/
 def compiledPriority {P Agt : Type} (f : ATLForm P Agt) :
     OriginTag (CandidateIndex (normalize f false)) → Nat :=
   priority (indexedRank (normalize f false)) (indexedFlag (normalize f false))

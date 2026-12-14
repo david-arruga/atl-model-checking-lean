@@ -2,9 +2,12 @@ import Path2.PhaseRegionSafety
 import Path2.LabelledAttractor
 import Path2.ScheduledPropagation
 
-/-! Safety invariants for the actual stored phase regions. The induction uses
-the real phase result, its exact relative attractor, and descending priorities.
-No algorithm, executable array operation or source counter is changed. -/
+/-!
+# Safety of the stored regions
+
+Induction over descending phases relates each newly assigned region to its relative
+attractor and controls exits into previously assigned regions.
+-/
 namespace Path2.LabelledRegionSafety
 
 open LabelledPropagation

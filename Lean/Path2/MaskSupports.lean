@@ -1,13 +1,12 @@
 import Path2.MaskAtom
 import Path2.ListSupports
 
-/-! Actual candidate generation and pruning from the indexed concrete Program.
-Conjunction shares each computed child list and uses counted list append for
-raw supports. Internal atom duplicates are intentional; only proof erasure
-forms finite sets. Filtering retains the reference candidate order/multiplicity.
-The counted label callback is evaluated only at a test node. The same returned
-supports carry both exact semantic correspondence and the local source bound.
-Canonical vertex/edge/decision installation remains a separate stage. -/
+/-!
+# Generating and pruning mask supports
+
+The indexed transition supplies the candidate lists. Conjunction combines candidates from
+the two children before minimality pruning.
+-/
 namespace Path2.MaskSupports
 open ATLExecutable ACGExecutableTransition ACGFiniteEnumeration
 open ACGMinimalSupports ACGFiniteListCost ACGFinitePreparationPrimitives
@@ -92,7 +91,7 @@ theorem candidateTimed_erasure (p : Program P (Mask a)) (read : P → Bool × Na
       simp only [candidateTimed, appendTimed_value, List.map_append,
         PayloadMap.schema, evaluate, candidateList, ihf, ihg]
 
-/-- These shape bounds apply to the actual raw lists, before proof erasure. -/
+/-- The bounds count the entries of the raw lists before erasure. -/
 theorem candidateTimed_emit_shape (p : Program P (Mask a)) (read : P → Bool × Nat)
     (self : Ref) (n : Node P (Mask a) Ref) :
     let xs := (candidateTimed p read (emit MaskAdapters.flip negRef self n)).1

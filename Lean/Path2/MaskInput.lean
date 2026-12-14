@@ -1,10 +1,12 @@
 import Path2.CoalitionListViews
 import Path2.InputDecision
 
-/-! Concrete-mask formula payloads become retained ordinary Boolean functions
-once per strategic occurrence. The actual returned formula feeds InputDecision.
-This entry still has InputDecision's supplied model-interface price contract;
-it does not install the new state/mask directories in the origin consumers. -/
+/-!
+# From masks to coalition predicates
+
+Each strategic occurrence supplies a Boolean function view of its mask. Decoding the
+transformed formula preserves its ATL meaning.
+-/
 namespace Path2.MaskInput
 open ATLExecutable CoalitionProfile ACGFiniteEnumeration ACGFiniteMoveVolume
 

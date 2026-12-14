@@ -1,10 +1,12 @@
 import Path2.InputCompiler
 import Path2.OriginPipeline
 
-/-! Coded input to ATL Boolean: normalize and compile once, then build and solve
-the actual returned Program once. All these source counters are summed.
-The supplied finite CGS listing, Boolean labels, payload preparation and
-backend realization of primitive prices remain an explicit input contract. -/
+/-!
+# Decision with supplied model operations
+
+Compile the formula and pass the resulting program to game construction and solving. The
+counter combines the costs of these stages at the supplied operation prices.
+-/
 namespace Path2.InputDecision
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume

@@ -1,11 +1,12 @@
 import Path2.ConcreteDirectories
 import Path2.ConcreteResponses
 
-/-! Concrete destinations consume the actual state directory and tuple caches.
-The erased bundle below is a proof-only view; executable definitions never
-construct it. Terminal offsets come from one counted traversal of the actual
-vertices. Choice responses refine ConcreteResponses with the same returned
-indices and counter. No semantic move/transition callback is executed. -/
+/-!
+# Resolving edge destinations
+
+The state directory identifies destination configurations. Tuple caches and the prepared
+transition table determine the target states for strategic replies.
+-/
 namespace Path2.ConcreteEdgeTargets
 open ATLExecutable ACGExecutableTransition ACGFiniteEnumeration ACGFiniteListCost
 open CoalitionProfile ConcreteVertices ConcreteDirectories

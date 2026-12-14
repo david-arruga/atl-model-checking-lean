@@ -1,9 +1,11 @@
 import Path2.MaskAdapters
 
-/-! Counted evaluation of inherited selected-move views and packing of a
-coalition/complement pair. Actual tuple reads feed the actual packed profile.
-The generic bridge is quadratic in agent count, explicitly charged; it is
-constant only under the fixed-agent contract. Proof casts erase. -/
+/-!
+# Packing complementary moves
+
+Evaluating the selected coordinates of two complementary moves yields a joint tuple. The
+counter includes the reads used to assemble that tuple.
+-/
 namespace Path2.CoalitionAdapters
 open MixedRadix JointProfile CoalitionProfile ATLExecutable ACGFiniteMoves
 open ACGFiniteMoveVolume

@@ -1,8 +1,11 @@
 import Path2.AttractorClosure
 
-/-! Counted seed insertion and an actual complete attractor call. The degree
-array is reused from preparation; no semantic fixed point is evaluated.
-Duplicate supplied seeds are allowed and their requests are all charged. -/
+/-!
+# Starting propagation from seeds
+
+Insert the seed vertices and propagate using the degree array supplied by preparation. The
+counter includes queue initialization and seed insertion.
+-/
 namespace Path2.SeededPropagation
 
 open IndexedSolverData (Degrees degree Bounded)

@@ -1,9 +1,12 @@
 import Path2.LabelledRegionSafety
 import Path2.OriginLabelledSchedule
 
-/-! Safety of the regions returned by the actual generated labelled entry.
-The strategies below are proof-only witnesses of staying within a region,
-not extracted executable strategies and not yet eventual-parity winners. -/
+/-!
+# Closure of the assigned regions
+
+The player assigned to a region has a strategy to stay in it. The eventual-priority
+condition additionally requires a progress argument.
+-/
 namespace Path2.OriginRegionSafety
 
 open ATLExecutable ACGFiniteEnumeration

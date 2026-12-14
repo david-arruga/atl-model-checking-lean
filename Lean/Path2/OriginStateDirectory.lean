@@ -1,15 +1,10 @@
 import Path2.PositionDirectory
 
 /-!
-An actual state-block directory for CGSs whose states are represented as Fin n.
-The Listing may use any complete no-duplicate order: arithmetic keys identify
-cells, while the scan records the true positions in the canonical output.
+# Direct lookup of state configurations
 
-Construction calls the counted canonical constructor, initializes the array
-and scans its returned vertex list exactly once. A query computes one key and
-reads one array cell. Option.get is justified by stored proof fields; neither
-choice, list search nor a completed-position oracle supplies runtime indices.
-Dense-state conversion, auxiliary child offsets and edge rows remain separate.
+For states indexed by `Fin n`, arithmetic keys locate state blocks independently of the
+order of the supplied complete listing.
 -/
 namespace Path2.OriginStateDirectory
 

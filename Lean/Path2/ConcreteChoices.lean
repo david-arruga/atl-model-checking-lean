@@ -1,10 +1,11 @@
 import Path2.ConcreteModel
 import Path2.PreparedOrigin
 
-/-! Local choice construction retains the actual mask and actual cached tuple.
-Semantic function conversion is only the erasure used by refinement theorems.
-The input is a concrete-mask atom, not an arbitrary inherited function atom.
-Producing these atoms/supports from the compiled Program remains separate.
+/-!
+# Strategic choices with concrete moves
+
+Each choice keeps its mask and cached tuple. Erasure relates this representation to moves in
+the semantic arena.
 -/
 namespace Path2.ConcreteChoices
 open ATLExecutable ACGExecutableTransition ACGFiniteEnumeration ACGFiniteMoves

@@ -1,8 +1,12 @@
 import Path2.PhaseWinning
 import Path2.LabelledRegionSafety
 
-/-! Winning induction on the actual labelled phase-list execution. The old
-winning invariant starts vacuously and is strengthened using relative ranks. -/
+/-!
+# Correctness of the player labels
+
+The initial winning invariant holds on empty regions. Relative ranks extend it to each
+phase, yielding winning strategies for the assigned vertices.
+-/
 namespace Path2.LabelledWinning
 
 open LabelledPropagation LabelledRegionSafety

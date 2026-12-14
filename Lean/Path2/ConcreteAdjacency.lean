@@ -1,10 +1,12 @@
 import Path2.ConcreteEdges
 import Path2.OriginAdjacency
 
-/-! Outgoing arrays built from the actual concrete edge preparation, once.
-The retained vertices, state directory and rows are native runtime data.
-The semantic bundle is a proof-only view, never called by prepareTimed.
-Array prices are source-operation prices, not a backend allocation theorem. -/
+/-!
+# Outgoing rows of the indexed game
+
+The edge list determines an array of outgoing rows. The construction retains the vertex
+numbering and state directory used to interpret their endpoints.
+-/
 namespace Path2.ConcreteAdjacency
 open ATLExecutable ACGFiniteListCost CoalitionProfile ConcreteVertices
 
@@ -17,7 +19,8 @@ structure Bundle (letter : Fin n → P → Bool) where
   count_ok : vertexCount = states.vertices.length
   rows : IndexedAdjacency.Rows vertexCount
 
-/-- Only used in specifications/proofs; rows and directory are shared. -/
+/-- The specification shares the outgoing rows and state directory with the concrete
+representation. -/
 def erasedBundle {letter : Fin n → P → Bool} (b : Bundle C p letter) :
     OriginAdjacency.Bundle C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter :=
   ⟨ConcreteEdgeTargets.erasedBundle C p b.states, b.vertexCount,

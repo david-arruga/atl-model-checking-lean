@@ -1,11 +1,11 @@
 import Path2.ConcreteChoices
 import Path2.OriginEdgeTargets
 
-/-! Actual response traversal: retained tuple-cache lookup, actual counted
-combination/transition, then the actual prepared state-index lookup.
-No supplied semantic transition or move callback is executed. The state-index
-bundle and terminals are inputs whose earlier preparation is not charged again.
-This is a local consumer refinement, not yet the complete origin constructor.
+/-!
+# Computing strategic replies
+
+For each compatible tuple, combine the moves, look up the resulting state and use the state
+directory to locate its game position.
 -/
 namespace Path2.ConcreteResponses
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoves ACGFiniteListCost

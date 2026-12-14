@@ -1,12 +1,11 @@
 import Path2.CoalitionViewDirectory
 import Path2.CoalitionTransition
 
-/-! Prepared model operations for consumers retaining concrete masks/profiles.
-The view directory already retains the original tuple caches. Reuse those
-actual caches; do not rebuild tuples from arbitrary semantic functions.
-All model primitives below use the established unit source-price convention.
-The reference Listing is specification only and is never a runtime argument
-of these operations. Its unpriced functional packing is not an implementation.
+/-!
+# Preparing an explicit concurrent game structure
+
+Transition rows and the directory of coalition moves supply the model operations used by the
+game constructor. The view directory retains the underlying tuple caches.
 -/
 namespace Path2.ConcreteModel
 open MixedRadix CoalitionProfile ATLExecutable ACGFiniteMoves
@@ -122,7 +121,7 @@ private theorem cast_nodup {X Y : Type} (h : X = Y) (xs : List X) (hn : xs.Nodup
 private theorem cast_complete {X Y : Type} (h : X = Y) (xs : List X)
     (hc : ∀ x, x ∈ xs) : ∀ y, y ∈ cast (congrArg List h) xs := by cases h; exact hc
 
-/-- Specification witness only. Consumers below never execute this Listing. -/
+/-- A reference listing for the correspondence proofs. -/
 def referenceListing : Listing C where
   states := List.finRange n
   states_nodup := List.nodup_finRange n

@@ -1,8 +1,11 @@
 import Path2.OriginWinning
 
-/-! Executable initial-state Boolean after labelled solving. The source counter
-includes initial lookup, label query and four wrapper/default operations.
-Constructing the supplied bundle and preparing the input are separate. -/
+/-!
+# The initial winning label
+
+The initial position is located in the state directory and its label is read from the
+completed table. Both lookups contribute to the answer cost.
+-/
 namespace Path2.OriginDecision
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume

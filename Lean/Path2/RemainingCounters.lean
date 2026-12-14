@@ -1,7 +1,11 @@
 import Path2.IndexedSolverData
 
-/-! Proof-only residual occurrence count and executable point decrements.
-The residual list specification is never called by a runtime counter update. -/
+/-!
+# Residual edge counts
+
+A list specification counts the successor occurrences that remain. The implementation
+maintains these counts by individual decrements.
+-/
 namespace Path2.RemainingCounters
 
 open IndexedSolverData

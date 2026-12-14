@@ -1,11 +1,12 @@
 import Path2.ConcreteVertices
 import Path2.OriginParentOffsets
 
-/-! Actual state-position and structural-parent directories over the concrete
-vertex list. The constructor builds the vertices once, fills an array of state
-offsets, and scans the same list for parent references. Semantic erasure and
-reference scans occur only in proofs. Prices are abstract source-operation
-prices; the prepared model and counted label reader are supplied. -/
+/-!
+# Directories for state and auxiliary positions
+
+One numbering of the vertices underlies two kinds of lookup: state positions use direct keys
+and intermediate choices use structural parent offsets.
+-/
 namespace Path2.ConcreteDirectories
 open ATLExecutable ACGExecutableTransition ACGFiniteEnumeration CoalitionProfile
 open ConcreteVertices ParentOffsets

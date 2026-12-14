@@ -1,13 +1,10 @@
 import Path2.LocalUnique
 
 /-!
-Canonical origin vertices obtained by deduplicating only local support and
-atom lists. No global vertex equality or search is used. Move and CGS-state
-lists already have the supplied Listing's no-duplicate guarantees.
+# Canonical origin-tagged positions
 
-The semantic vertex type and edge relation do not change. The generated list
-is duplicate-free and covers exactly the old valid arena. The old ordered
-enumeration is preserved as a separate reference, not redefined here.
+Only the local support and atom lists require deduplication. The supplied state and move
+listings already contain no repetitions.
 -/
 namespace Path2.OriginCanonical
 

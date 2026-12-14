@@ -1,10 +1,12 @@
 import Path2.LocalUnique
 import Path2.ListSupports
 
-/-! First-occurrence deduplication using an actual timed equality callback.
-The erasure may identify different concrete representations. All filtering and
-callback work is counted; no semantic equality is executed by the algorithm.
-The quadratic generic bound is used only on compiler-local bounded lists. -/
+/-!
+# Deduplication by a counted comparison
+
+Keep the first representative of each equivalence class. The equality test may identify
+concrete values with the same semantic interpretation.
+-/
 namespace Path2.CountedUnique
 open ACGFinitePreparationPrimitives ACGFiniteListCost
 

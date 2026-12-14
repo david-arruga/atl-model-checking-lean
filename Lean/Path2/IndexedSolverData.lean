@@ -1,10 +1,11 @@
 import Path2.IndexedRowMass
 
-/-! One scan of each outgoing row constructs predecessor occurrence lists and
-caches its length. Every edge occurrence causes one predecessor insertion;
-every vertex causes one degree write. Repeated edges are retained consistently.
-The array mutation/allocation prices are explicit; backend costs stay separate.
-This prepares solver data and does not decide a winning region. -/
+/-!
+# Transposing the adjacency array
+
+Scanning the outgoing rows yields predecessor lists and initial degrees. Each edge
+occurrence contributes one predecessor entry.
+-/
 namespace Path2.IndexedSolverData
 
 open IndexedAdjacency

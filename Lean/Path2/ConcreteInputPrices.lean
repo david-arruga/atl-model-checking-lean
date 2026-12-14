@@ -1,10 +1,12 @@
 import Path2.ConcreteDecision
 import Path2.OriginPipeline
 
-/-! Prices and explicit coefficients for the complete concrete input entry.
-Model preparation retains ConcreteModel's unit primitive convention. All other
-array/arithmetic prices are explicit. These are source counters, not backend
-allocation, copy-on-write or bit-complexity bounds. -/
+/-!
+# Operation prices for the finite decision procedure
+
+The coefficients separate fixed overhead, label preparation and work proportional to formula
+size and transition volume. Model preparation uses the unit prices of `ConcreteModel`.
+-/
 namespace Path2.ConcreteInputPrices
 
 structure Prices where

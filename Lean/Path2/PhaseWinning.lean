@@ -1,8 +1,12 @@
 import Path2.RelativeProgress
 import Path2.Sequences
 
-/-! Uniform positional victory for one descending weak-game phase. Both
-players use the parity of the eventual constant colour, never a past minimum. -/
+/-!
+# Winning strategies for one priority phase
+
+Relative attraction and region safety extend positional strategies to the new layer. The
+winning objective uses the parity of the eventual constant priority.
+-/
 namespace Path2.PhaseWinning
 
 variable {X : Type} (E : X → X → Prop) (owner : X → Bool)

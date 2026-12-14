@@ -6,7 +6,7 @@
 All 120 proof modules are listed below. The source root is `Lean/`, the library
 is `Path2`, and `Lean/Path2.lean` imports every module. The separate inspection
 entry `Lean/Verification/M1.lean` checks signatures and 1,356 selected reports.
-The six areas organize reading; the imports describe the actual dependencies.
+The six areas organize reading; the imports describe the direct dependencies.
 
 | Area | Modules |
 | --- | --- |
@@ -65,7 +65,7 @@ Import names outside `Path2` belong to the bundled compiler library, Lean or mat
 | [`Path2.ConstructedWeakGame`](../Lean/Path2/ConstructedWeakGame.lean) | `Path2.CappedOrigin`, `Path2.GameTransport`, `Path2.WeakAcceptance` | Actual array weak game, semantic bijection, direct initial index and winning iff ACG acceptance / ATL satisfaction |
 | [`Path2.IndexedRowMass`](../Lean/Path2/IndexedRowMass.lean) | `Path2.IndexedAdjacency` | Proof-only stored occurrence mass, prefix sums and equality with emitted edge-list length |
 | [`Path2.IndexedSolverData`](../Lean/Path2/IndexedSolverData.lean) | `Path2.IndexedRowMass` | Actual predecessor/degree arrays, exact multiplicities, boundedness and linear scan counter |
-| [`Path2.OriginSolverData`](../Lean/Path2/OriginSolverData.lean) | `Path2.IndexedSolverData`, `Path2.ConstructedWeakGame` | Preparation from the constructed game's actual rows, inherited initial ATL theorem and composed linear counter |
+| [`Path2.OriginSolverData`](../Lean/Path2/OriginSolverData.lean) | `Path2.IndexedSolverData`, `Path2.ConstructedWeakGame` | Preparation from the constructed game's outgoing rows, inherited initial ATL theorem and composed linear counter |
 
 ## Attractors and solving
 
@@ -95,14 +95,14 @@ Import names outside `Path2` belong to the bundled compiler library, Lean or mat
 | [`Path2.PhaseLabels`](../Lean/Path2/PhaseLabels.lean) | `Path2.IndexedSolverData` | Actual optional-player array, exact reads/writes and direct query counter |
 | [`Path2.LabelledPropagation`](../Lean/Path2/LabelledPropagation.lean) | `Path2.PhaseLabels`, `Path2.PropagationMembership` | Label on unique pop, exact core erasure, assignment invariant and cursor-based extra counter |
 | [`Path2.LabelledAttractor`](../Lean/Path2/LabelledAttractor.lean) | `Path2.LabelledPropagation`, `Path2.PersistentAttractor` | Persistent relative phase attribution, old-label preservation and telescoping schedule cost |
-| [`Path2.OriginLabelledSchedule`](../Lean/Path2/OriginLabelledSchedule.lean) | `Path2.LabelledAttractor`, `Path2.OriginPrioritySchedule` | Complete actual generated phase-player table, coverage and compiled O(NT) source counter |
+| [`Path2.OriginLabelledSchedule`](../Lean/Path2/OriginLabelledSchedule.lean) | `Path2.LabelledAttractor`, `Path2.OriginPrioritySchedule` | Phase labels for the generated schedule, coverage and compiled O(NT) source counter |
 | [`Path2.PhaseRegionSafety`](../Lean/Path2/PhaseRegionSafety.lean) | `Path2.RelativeAttractor`, `Path2.AttractorStrategies` | Exit guard, top-seed stability, cumulative closure, staying strategies and preservation under strategy extension |
-| [`Path2.LabelledRegionSafety`](../Lean/Path2/LabelledRegionSafety.lean) | `Path2.PhaseRegionSafety`, `Path2.LabelledAttractor`, `Path2.ScheduledPropagation` | Exact stored-region updates and safety induction through actual descending labelled phases |
+| [`Path2.LabelledRegionSafety`](../Lean/Path2/LabelledRegionSafety.lean) | `Path2.PhaseRegionSafety`, `Path2.LabelledAttractor`, `Path2.ScheduledPropagation` | Exact stored-region updates and safety induction over descending phases |
 | [`Path2.OriginRegionSafety`](../Lean/Path2/OriginRegionSafety.lean) | `Path2.LabelledRegionSafety`, `Path2.OriginLabelledSchedule` | Actual generated-game region safety, unique partition and uniform positional permanence |
 | [`Path2.RelativeAttractorRanks`](../Lean/Path2/RelativeAttractorRanks.lean) | `Path2.RelativeAttractor` | Active finite layers, least proof ranks and strict relative descent |
 | [`Path2.RelativeProgress`](../Lean/Path2/RelativeProgress.lean) | `Path2.RelativeAttractorRanks`, `Path2.PhaseRegionSafety` | Extend old strategies, force seed reachability on active plays and stabilize top seeds |
 | [`Path2.PhaseWinning`](../Lean/Path2/PhaseWinning.lean) | `Path2.RelativeProgress`, `Path2.Sequences` | Both eventual-parity objectives and positional winning composition for a descending phase |
-| [`Path2.LabelledWinning`](../Lean/Path2/LabelledWinning.lean) | `Path2.PhaseWinning`, `Path2.LabelledRegionSafety` | Winning invariant through the actual labelled phase-list execution |
+| [`Path2.LabelledWinning`](../Lean/Path2/LabelledWinning.lean) | `Path2.PhaseWinning`, `Path2.LabelledRegionSafety` | Winning invariant for the sequence of labelled phases |
 | [`Path2.OriginWinning`](../Lean/Path2/OriginWinning.lean) | `Path2.LabelledWinning`, `Path2.OriginRegionSafety`, `Path2.OriginAttractorStrategies` | Exact stored-label/winning-region equivalences and initial ATL truth |
 | [`Path2.OriginDecision`](../Lean/Path2/OriginDecision.lean) | `Path2.OriginWinning` | Executable initial Boolean, ATL correctness and solve-and-query source counter |
 | [`Path2.OriginPipeline`](../Lean/Path2/OriginPipeline.lean) | `Path2.OriginDecision` | Shared construction and Boolean decision, exact summed counter, symbolic and unit bounds, correctness and cost of one result |
@@ -111,21 +111,21 @@ Import names outside `Path2` belong to the bundled compiler library, Lean or mat
 
 | Module | Direct imports | Role |
 | --- | --- | --- |
-| [`Path2.InputCompiler`](../Lean/Path2/InputCompiler.lean) | `ATLExecutable` | Counted normalization and build returning the actual Program; exact value/cost and linear compiler bound |
+| [`Path2.InputCompiler`](../Lean/Path2/InputCompiler.lean) | `ATLExecutable` | Counted normalization and build returning the symbolic program; exact value/cost and linear compiler bound |
 | [`Path2.InputDecision`](../Lean/Path2/InputDecision.lean) | `Path2.InputCompiler`, `Path2.OriginPipeline` | Compile once and reuse the result in counted construction/decision; both Boolean outcomes and accumulated source cost |
-| [`Path2.DenseInputTable`](../Lean/Path2/DenseInputTable.lean) | `Path2.IndexedProgram` | Row-major input list to actual array; complete cell preservation, valid queries and exact preparation/access counters |
-| [`Path2.LabelInputDecision`](../Lean/Path2/LabelInputDecision.lean) | `Path2.DenseInputTable`, `Path2.InputDecision` | Reuse the actual prepared Boolean label reader, install its query price, and prove both Boolean outcomes and same-result total counter |
+| [`Path2.DenseInputTable`](../Lean/Path2/DenseInputTable.lean) | `Path2.IndexedProgram` | Array construction from row-major input; complete cell preservation, valid queries and exact preparation/access counters |
+| [`Path2.LabelInputDecision`](../Lean/Path2/LabelInputDecision.lean) | `Path2.DenseInputTable`, `Path2.InputDecision` | Reuse the prepared Boolean label reader, install its query price, and prove both Boolean outcomes and same-result total counter |
 
 ## Explicit model representation
 
 | Module | Direct imports | Role |
 | --- | --- | --- |
 | [`Path2.MixedRadix`](../Lean/Path2/MixedRadix.lean) | `Path2.DenseInputTable`, `Mathlib.Logic.Equiv.Fin.Basic`, `Mathlib.Data.List.FinRange` | Concrete radix/digit tuples; inverse arithmetic indexing, exact source counters, complete no-duplicate joint enumeration (uncounted) |
-| [`Path2.JointProfile`](../Lean/Path2/JointProfile.lean) | `Path2.MixedRadix`, `ACGFiniteMoveVolume` | Functional-code equivalence, unchanged CGS/combineCodes semantics, exact jointMoveCount cardinality |
+| [`Path2.JointProfile`](../Lean/Path2/JointProfile.lean) | `Path2.MixedRadix`, `ACGFiniteMoveVolume` | Functional-code equivalence, agreement with CGS move combination, exact jointMoveCount cardinality |
 | [`Path2.TransitionRow`](../Lean/Path2/TransitionRow.lean) | `Path2.JointProfile` | Actual per-state successor-array preparation and query with computed index, semantic correspondence and same-result source cost |
 | [`Path2.TransitionDirectory`](../Lean/Path2/TransitionDirectory.lean) | `Path2.TransitionRow`, `Mathlib.Tactic.Ring` | Actual global descriptor/successor arrays, ordered row preservation, direct state/profile queries and exact aggregate source counters |
-| [`Path2.TransitionDirectoryCGS`](../Lean/Path2/TransitionDirectoryCGS.lean) | `Path2.TransitionDirectory` | Exact moveVolume mass, unchanged CGS/combineCodes semantics, same-result prepare/query correctness and aggregate bounds |
-| [`Path2.MixedRadixEnumeration`](../Lean/Path2/MixedRadixEnumeration.lean) | `Path2.MixedRadix`, `Mathlib.Tactic.Ring` | Counted actual descending profile generation; length, exact membership, nodup and completeness |
+| [`Path2.TransitionDirectoryCGS`](../Lean/Path2/TransitionDirectoryCGS.lean) | `Path2.TransitionDirectory` | Exact moveVolume mass, agreement with CGS move combination, same-result prepare/query correctness and aggregate bounds |
+| [`Path2.MixedRadixEnumeration`](../Lean/Path2/MixedRadixEnumeration.lean) | `Path2.MixedRadix`, `Mathlib.Tactic.Ring` | Descending profile enumeration; length, exact membership, nodup and completeness |
 | [`Path2.CoalitionProfile`](../Lean/Path2/CoalitionProfile.lean) | `Path2.MixedRadixEnumeration`, `Path2.JointProfile` | Counted binary/masked radix construction; mask and coalition-code equivalences; positive-volume bounds |
 | [`Path2.CoalitionEnumeration`](../Lean/Path2/CoalitionEnumeration.lean) | `Path2.CoalitionProfile` | Actual all-mask/all-move generation, stored-list invariants, exact counters and storage/generation bounds; inherited CGS semantic views |
 | [`Path2.CoalitionIndex`](../Lean/Path2/CoalitionIndex.lean) | `Path2.CoalitionEnumeration` | Exact descending enumeration positions, separately counted capacity and direct binary mask encoding |
@@ -134,26 +134,26 @@ Import names outside `Path2` belong to the bundled compiler library, Lean or mat
 | [`Path2.CoalitionDirectoryCGS`](../Lean/Path2/CoalitionDirectoryCGS.lean) | `Path2.CoalitionDirectory`, `Path2.TransitionDirectoryCGS` | CGS move-list correspondence, exact coalition counts, preparation bound against T and same-result prepare/query bound |
 | [`Path2.ProfileAdapters`](../Lean/Path2/ProfileAdapters.lean) | `Path2.JointProfile`, `Mathlib.Tactic.Ring` | Counted tuple access, timed view formation, packing with explicit reader costs and round trip |
 | [`Path2.MaskAdapters`](../Lean/Path2/MaskAdapters.lean) | `Path2.ProfileAdapters`, `Path2.CoalitionIndex` | Counted mask access/packing, concrete complement/involution and direct-key equality |
-| [`Path2.CoalitionAdapters`](../Lean/Path2/CoalitionAdapters.lean) | `Path2.MaskAdapters` | Selected-move timed views, actual coordinate merge/packing, explicit quadratic bound and CGS combination correspondence |
+| [`Path2.CoalitionAdapters`](../Lean/Path2/CoalitionAdapters.lean) | `Path2.MaskAdapters` | Selected-move timed views, coordinate merging and packing, explicit quadratic bound and CGS combination correspondence |
 | [`Path2.CoalitionTransition`](../Lean/Path2/CoalitionTransition.lean) | `Path2.CoalitionAdapters`, `Path2.TransitionDirectoryCGS` | Actual combined tuple through prepared transition query; same-result semantic and source-counter bound |
-| [`Path2.CoalitionListViews`](../Lean/Path2/CoalitionListViews.lean) | `Path2.CoalitionAdapters` | Ordinary retained view creation/evaluation, actual list mapping and dependent CGS cast correspondence |
-| [`Path2.CoalitionViewCache`](../Lean/Path2/CoalitionViewCache.lean) | `Path2.CoalitionListViews`, `Path2.CoalitionCache` | Build and retain ordinary coalition/move lists from actual source-cache queries; direct stored-list access |
-| [`Path2.CoalitionViewDirectory`](../Lean/Path2/CoalitionViewDirectory.lean) | `Path2.CoalitionViewCache`, `Path2.CoalitionDirectoryCGS` | Global concrete/view cache preparation, direct state/mask access, actual inherited CGS move lists and aggregate costs |
-| [`Path2.MaskInput`](../Lean/Path2/MaskInput.lean) | `Path2.CoalitionListViews`, `Path2.InputDecision` | Counted concrete-mask formula conversion, preserved meaning/size and actual supplied-interface decision composition |
+| [`Path2.CoalitionListViews`](../Lean/Path2/CoalitionListViews.lean) | `Path2.CoalitionAdapters` | Ordinary retained view creation/evaluation, list mapping and dependent CGS cast correspondence |
+| [`Path2.CoalitionViewCache`](../Lean/Path2/CoalitionViewCache.lean) | `Path2.CoalitionListViews`, `Path2.CoalitionCache` | Build and retain ordinary coalition/move lists from cached tuples; direct stored-list access |
+| [`Path2.CoalitionViewDirectory`](../Lean/Path2/CoalitionViewDirectory.lean) | `Path2.CoalitionViewCache`, `Path2.CoalitionDirectoryCGS` | Global concrete/view cache preparation, direct state/mask access, correspondence with CGS move lists and aggregate costs |
+| [`Path2.MaskInput`](../Lean/Path2/MaskInput.lean) | `Path2.CoalitionListViews`, `Path2.InputDecision` | Counted concrete-mask formula conversion, preserved meaning/size and composition with the supplied-interface decision procedure |
 
 ## Concrete construction and final composition
 
 | Module | Direct imports | Role |
 | --- | --- | --- |
-| [`Path2.ConcreteModel`](../Lean/Path2/ConcreteModel.lean) | `Path2.CoalitionViewDirectory`, `Path2.CoalitionTransition` | Joint prepared model, retained tuple backing queries, actual transitions and explicit reference-list alignment |
-| [`Path2.ConcreteChoices`](../Lean/Path2/ConcreteChoices.lean) | `Path2.ConcreteModel`, `Path2.PreparedOrigin` | Actual concrete-mask atom choices retaining tuples, ordered legacy refinement and local counters |
+| [`Path2.ConcreteModel`](../Lean/Path2/ConcreteModel.lean) | `Path2.CoalitionViewDirectory`, `Path2.CoalitionTransition` | Joint prepared model, retained tuple backing queries, transition queries and explicit reference-list alignment |
+| [`Path2.ConcreteChoices`](../Lean/Path2/ConcreteChoices.lean) | `Path2.ConcreteModel`, `Path2.PreparedOrigin` | Move tuples for mask atoms, agreement with the reference ordering and local costs |
 | [`Path2.ConcreteResponses`](../Lean/Path2/ConcreteResponses.lean) | `Path2.ConcreteChoices`, `Path2.OriginEdgeTargets` | Actual tuple responses, timed transition/state-index composition, exact decoded rows and local costs |
 | [`Path2.PayloadMap`](../Lean/Path2/PayloadMap.lean) | `Path2.PreparedOrigin` | Proof-only payload maps preserving compiler allocation, references, acceptance and ordered atom emission |
 | [`Path2.MaskProgram`](../Lean/Path2/MaskProgram.lean) | `Path2.PayloadMap`, `Path2.MaskInput` | Actual concrete-mask Program compilation and indexed table preparation, erasure, semantics and counters |
 | [`Path2.MaskEmission`](../Lean/Path2/MaskEmission.lean) | `Path2.MaskProgram`, `Path2.ConcreteChoices` | Actual counted indexed schema/atom emission, complement and reference resolution with exact erasure |
-| [`Path2.MaskAtom`](../Lean/Path2/MaskAtom.lean) | `Path2.MaskEmission` | Concrete state/mask atom equality, erasure injectivity and actual comparison counter |
+| [`Path2.MaskAtom`](../Lean/Path2/MaskAtom.lean) | `Path2.MaskEmission` | Concrete state/mask atom equality, erasure injectivity and comparison cost |
 | [`Path2.ListSupports`](../Lean/Path2/ListSupports.lean) | `ACGFiniteSupportPreparationCost` | Counted callback membership/subset/minimality scans, ordered pruning and proof-only finite-set erasure |
-| [`Path2.MaskSupports`](../Lean/Path2/MaskSupports.lean) | `Path2.MaskAtom`, `Path2.ListSupports` | Actual indexed candidate/support preparation, exact ordered erasure and same-result local counter |
+| [`Path2.MaskSupports`](../Lean/Path2/MaskSupports.lean) | `Path2.MaskAtom`, `Path2.ListSupports` | Indexed support preparation, exact ordered erasure and same-result local counter |
 | [`Path2.CountedUnique`](../Lean/Path2/CountedUnique.lean) | `Path2.LocalUnique`, `Path2.ListSupports` | Counted first-occurrence deduplication and concrete support equality |
 | [`Path2.MaskCanonical`](../Lean/Path2/MaskCanonical.lean) | `Path2.CountedUnique`, `Path2.MaskSupports`, `Path2.OriginCanonical` | Actual canonical concrete support/atom rows and exact ordered erasure |
 | [`Path2.ConcreteCanonical`](../Lean/Path2/ConcreteCanonical.lean) | `Path2.MaskCanonical` | Concrete local vertex blocks with tuple choices, exact canonical erasure and source bound |

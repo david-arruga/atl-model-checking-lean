@@ -1,10 +1,10 @@
 import Path2.TransitionDirectory
 
 /-!
-Semantic and aggregate-size connection to the unchanged finite CGS contract.
-States and agents are already Fin n / Fin a. The input supplies concrete rows,
-not a transition callback. Correspondence certificates erase. The CGS-facing
-query uses the prepared directory; global InputDecision wiring is still separate.
+# Agreement of the transition table with the CGS
+
+The representation predicate identifies the shape and successors of each row. Summing row
+lengths gives the joint-move volume of the represented system.
 -/
 namespace Path2.TransitionDirectoryCGS
 open MixedRadix TransitionDirectory ATLExecutable ACGFiniteMoves

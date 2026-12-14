@@ -1,9 +1,12 @@
 import Path2.RelativeAttractor
 import Path2.AttractorStrategies
 
-/-! Proof-only control of exits between cumulative phase regions. Closure here
-means that a player can keep a play in its region; it does not assert that the
-play satisfies an eventual-priority objective. -/
+/-!
+# Exits from a phase region
+
+A strategy may stay in its current region or enter an earlier region of the same player.
+Controlling such exits gives the cumulative safety invariant.
+-/
 namespace Path2.PhaseRegionSafety
 
 variable {X : Type} (E : X → X → Prop) (owner : X → Bool)

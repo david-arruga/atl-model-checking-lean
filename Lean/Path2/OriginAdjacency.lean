@@ -1,11 +1,11 @@
 import Path2.IndexedAdjacency
 import Path2.OriginIndexedEdges
 
-/-! Constructed origin adjacency, consuming the actual indexed edge-list
-preparation exactly once. A counted vertex-length pass provides the array size.
-The returned bundle retains that size, the state directory and outgoing rows.
-Semantic vertex lookups in the specification are erased; row access is an
-array read. Owner/priority metadata, weak solving and backend costs are separate.
+/-!
+# Adjacency of the origin-tagged game
+
+The length of the canonical vertex list determines the array size. The indexed edges
+populate its outgoing rows.
 -/
 namespace Path2.OriginAdjacency
 
