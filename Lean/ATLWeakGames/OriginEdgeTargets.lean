@@ -29,7 +29,8 @@ theorem append_two_at {X : Type} (xs : List X) (x y : X) :
       (xs ++ [x, y])[xs.length + 1]? = some y := by
   induction xs with
   | nil => simp
-  | cons z xs ih => simpa only [List.cons_append, List.length_cons, List.getElem?_cons_succ] using ih
+  | cons z xs ih => simpa only [List.cons_append, List.length_cons,
+      List.getElem?_cons_succ] using ih
 
 theorem lookup_unique {X : Type} (xs : List X) (hn : xs.Nodup) (i j : Nat) (x : X)
     (hi : xs[i]? = some x) (hj : xs[j]? = some x) : i = j := by
@@ -164,7 +165,8 @@ theorem responseTimed_cost (c : Prices) {E : Listing C} {letter : Fin n â†’ P â†
     (responseTimed C p c b ms target outcome sink).2 =
       5 + (lookupPrice c + c.combine + c.transition + 8) * ms.length := by
   change (mapSinkTimed (lookupPrice c + c.combine + c.transition + 2)
-    (fun m => (OriginStateDirectory.queryTimed C p c.preparation.directory b target (outcome m)).1.val)
+    (fun m => (OriginStateDirectory.queryTimed C p c.preparation.directory b target
+      (outcome m)).1.val)
     ms sink).2 = _
   rw [mapSinkTimed_cost]
 

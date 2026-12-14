@@ -68,7 +68,7 @@ theorem capTimed_le (m : IndexedProgram.ArrayPrices) (t : IndexedRank.Table deco
 theorem capTimed_cost (m : IndexedProgram.ArrayPrices) (t : IndexedRank.Table decodeCoal p) :
     (capTimed m t).2 = 1 + scanUnit m * p.store.next := scanTimed_cost _ _ _
 
-theorem compiled_capTimed_bound [Fintype Agt] [DecidableEq Agt] (m : IndexedProgram.ArrayPrices)
+theorem compiled_capTimed_bound (m : IndexedProgram.ArrayPrices)
     (f : Input P (CoalitionCode Agt)) (t : IndexedRank.Table decodeCoal (compileInput f)) :
     (capTimed m t).1 ≤ inputNodeCount f + 1 :=
   capTimed_le m t _ (compiled_program_rank_bound f)

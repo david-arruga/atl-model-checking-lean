@@ -34,7 +34,8 @@ theorem compileTimed_value (f : Input P CC) :
 theorem compileTimed_cost (f : Input P CC) :
     (compileTimed f).2 = inputNodeCount f +
       2 * syntaxSize (normalizeInput f false) + temporalCount (normalizeInput f false) + 1 := by
-  simp only [compileTimed, normalizeTimed_cost, buildTimed_cost, normalizeTimed_value, Nat.add_assoc]
+  simp only [compileTimed, normalizeTimed_cost, buildTimed_cost, normalizeTimed_value,
+    Nat.add_assoc]
 
 /-- The compiler charges at most four units per input node and one fixed unit. -/
 theorem compileTimed_linear (f : Input P CC) :

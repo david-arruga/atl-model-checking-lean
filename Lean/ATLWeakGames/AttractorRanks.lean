@@ -8,7 +8,7 @@ the proof and need not be stored by the solver.
 -/
 namespace ATLWeakGames.AttractorRanks
 
-open Classical AttractorClosure
+open AttractorClosure
 
 variable {X : Type} (E : X → X → Prop) (owner : X → Bool) (player : Bool)
 variable (seeds : List X)
@@ -89,8 +89,9 @@ theorem region_iff_layer (vertices : List X) (hv : ∀ i, i ∈ vertices) (i : X
         exact ⟨k + 1, Or.inr (Or.inr ⟨ho, fun t ht => hk t (hv t) ht⟩)⟩
   · rintro ⟨k, hk⟩; exact layer_region E owner player seeds k i hk
 
-noncomputable def rank (i : X) : Nat :=
-  if h : ∃ k, Layer E owner player seeds k i then Nat.find h else 0
+noncomputable def rank (i : X) : Nat := by
+  classical
+  exact if h : ∃ k, Layer E owner player seeds k i then Nat.find h else 0
 
 theorem rank_layer (i : X) (h : ∃ k, Layer E owner player seeds k i) :
     Layer E owner player seeds (rank E owner player seeds i) i := by

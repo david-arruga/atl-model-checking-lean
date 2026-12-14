@@ -14,13 +14,13 @@ open ACGFinitePipeline OriginGame OriginWeakGame SharedIndexedGame
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S)
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
 
 def initialOrigin (p : Program P (CoalitionCode Agt)) (letter : S → P → Bool) :
     OVertex C p letter :=
   ⟨OriginArena.Vertex.state (initialState p) C.s0, trivial⟩
 
-omit [Fintype S] [DecidableEq S] in
+omit [DecidableEq S] in
 theorem erase_initialOrigin (p : Program P (CoalitionCode Agt))
     (letter : S → P → Bool) :
     eraseValid C p letter (initialOrigin C p letter) = initialVertex C p := rfl
@@ -32,6 +32,7 @@ theorem compiled_weak_initial_iff_accepts
       (weakGame C (compileInput f) letter (inputNodeCount f + 1))
       (initialOrigin C (compileInput f) letter) ↔
         AcceptsCGS C (programACG decodeCoal flipCoal (compileInput f)) := by
+  let : Fintype S := ⟨E.states.toFinset, fun s => List.mem_toFinset.mpr (E.states_complete s)⟩
   have h := compiled_shared_buchi_win_iff_weak_win C f letter
     (initialOrigin C (compileInput f) letter)
   rw [erase_initialOrigin] at h

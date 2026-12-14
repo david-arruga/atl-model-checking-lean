@@ -89,7 +89,8 @@ theorem choiceTimed_length_le {raw : TransitionDirectory.Raw (Fin n) a n}
   cases x with
   | silent target => simp [choiceTimed]
   | box target mask =>
-      simpa only [choiceTimed, mapTimed_value, List.length_map] using movesTimed_length_le C h t s mask
+      simpa only [choiceTimed, mapTimed_value, List.length_map] using
+        movesTimed_length_le C h t s mask
   | diamond target mask =>
       have hv := mapTimed_value 1
         (fun nu : Move C s (MaskAdapters.flip mask) =>

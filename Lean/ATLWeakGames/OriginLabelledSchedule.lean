@@ -20,7 +20,8 @@ theorem initial_assigned (r : CounterPropagation.Prices) (l : IndexedAdjacency.P
     (b : OriginSolverData.Bundle C p E letter) :
     LabelledPropagation.Assigned
       (⟨(OriginPropagation.initTimed C p r.queue b).1.state,
-        (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1⟩ : LabelledPropagation.State _) := by
+        (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1⟩ :
+          LabelledPropagation.State _) := by
   intro i
   simp [PhaseLabels.read_empty, OriginPropagation.initTimed, WorkQueue.emptyTimed, WorkQueue.done]
 
@@ -60,7 +61,8 @@ theorem runTimed_all_assigned (g : PriorityBuckets.Prices) (r : CounterPropagati
     ∃ player, PhaseLabels.read (runTimed C p g r l b).1.labels i = some player := by
   apply (runTimed_assigned C p g r l b i).mpr
   rw [PropagationMembership.done_eq_items _ (runTimed_boundary C p g r l b).2.1, runTimed_core]
-  exact (SeededPropagation.markedTimed_iff _ _ _).mp (OriginPrioritySchedule.runTimed_all_marked C p g r b i)
+  exact (SeededPropagation.markedTimed_iff _ _ _).mp
+    (OriginPrioritySchedule.runTimed_all_marked C p g r b i)
 
 theorem query_after_run_some (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
     (l : IndexedAdjacency.Prices) (b : OriginSolverData.Bundle C p E letter)
@@ -120,17 +122,22 @@ theorem compiled_runTimed_linear (c : OriginEdgeTargets.Prices) (a : IndexedAdja
           2 * OriginPrioritySchedule.bucketUnit g r) * inputNodeCount f * moveVolume C E := by
   have h := runTimed_additional C (compileInput f) g r l
     (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1
-  have hb := OriginPrioritySchedule.compiled_runTimed_linear C c a m copyCell pred deg g r f E letter
-  have hv := CanonicalConstruction.verticesTimed_length C (compileInput f) c.preparation.vertices E letter
-  rw [CanonicalConstruction.verticesTimed_value, ACGFiniteEnumerationSize.programStateList_length] at hv
+  have hb := OriginPrioritySchedule.compiled_runTimed_linear C c a m copyCell
+    pred deg g r f E letter
+  have hv := CanonicalConstruction.verticesTimed_length C (compileInput f)
+    c.preparation.vertices E letter
+  rw [CanonicalConstruction.verticesTimed_value,
+    ACGFiniteEnumerationSize.programStateList_length] at hv
   have hq := compileInput_linear_states f
   have hvq := Nat.mul_le_mul_right (moveVolume C E) (Nat.mul_le_mul_left 23 hq)
   have hv' : (OriginCanonical.vertices C (compileInput f) E letter).length ≤
       92 * inputNodeCount f * moveVolume C E + 2 := by nlinarith
-  have hvc : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount =
+  have hvc : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell
+    pred deg E letter).1.game.values.graph.vertexCount =
       (OriginCanonical.vertices C (compileInput f) E letter).length :=
     OriginAdjacency.prepareTimed_vertexCount C (compileInput f) c a E letter
-  have hvb : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount ≤
+  have hvb : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell
+    pred deg E letter).1.game.values.graph.vertexCount ≤
       92 * inputNodeCount f * moveVolume C E + 2 := by
     rw [hvc]
     exact hv'

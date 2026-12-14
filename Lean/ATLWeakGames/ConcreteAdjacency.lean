@@ -39,7 +39,8 @@ theorem prepared_edges_fit :
       (ConcreteEdges.prepareTimed C p h model c keyPrices equal d tagPrice read).1.2 := by
   intro e he
   rw [OriginEdgeTargets.countTimed_value]
-  exact (ConcreteEdges.prepareTimed_endpoints C p h model c keyPrices equal d tagPrice read e.1 e.2 he).1
+  exact (ConcreteEdges.prepareTimed_endpoints C p h model c keyPrices equal d
+    tagPrice read e.1 e.2 he).1
 
 def prepareTimed : Bundle C p (fun s x => (read s x).1) × Nat :=
   let x := ConcreteEdges.prepareTimed C p h model c keyPrices equal d tagPrice read
@@ -53,7 +54,8 @@ theorem prepareTimed_vertices :
       (ConcreteEdges.prepareTimed C p h model c keyPrices equal d tagPrice read).1.1.vertices := rfl
 
 theorem prepareTimed_erasure :
-    (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.states.vertices.map (erase C p) =
+    (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.states.vertices.map
+      (erase C p) =
       OriginCanonical.vertices C (MaskProgram.erased p) (ConcreteModel.referenceListing C)
         (fun s x => (read s x).1) :=
   (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.states.vertices_ok
@@ -78,16 +80,22 @@ theorem prepareTimed_rows_size :
     (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.count_ok
 
 theorem prepareTimed_correspondence
-    (i : Fin (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.vertexCount) (j : Nat) :
-    j ∈ IndexedAdjacency.read (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.rows i ↔
-      ConcreteEdges.AtEdge C p (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.states i.val j :=
+    (i : Fin (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.vertexCount)
+      (j : Nat) :
+    j ∈ IndexedAdjacency.read (prepareTimed C p h model c keyPrices equal d
+      tagPrice adj read).1.rows i ↔
+      ConcreteEdges.AtEdge C p (prepareTimed C p h model c keyPrices equal d
+        tagPrice adj read).1.states i.val j :=
   (IndexedAdjacency.prepareTimed_mem adj _ _
     (prepared_edges_fit C p h model c keyPrices equal d tagPrice read) i j).trans
-    (ConcreteEdges.prepareTimed_correspondence C p h model c keyPrices equal d tagPrice read i.val j)
+    (ConcreteEdges.prepareTimed_correspondence C p h model c keyPrices equal
+      d tagPrice read i.val j)
 
 theorem prepareTimed_targets_bounded
-    (i : Fin (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.vertexCount) (j : Nat)
-    (hj : j ∈ IndexedAdjacency.read (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.rows i) :
+    (i : Fin (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.vertexCount)
+      (j : Nat)
+    (hj : j ∈ IndexedAdjacency.read (prepareTimed C p h model c keyPrices equal
+      d tagPrice adj read).1.rows i) :
     j < (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.vertexCount := by
   obtain ⟨v, w, _, hw, _⟩ :=
     (prepareTimed_correspondence C p h model c keyPrices equal d tagPrice adj read i j).mp hj
@@ -98,7 +106,8 @@ theorem prepareTimed_targets_bounded
 
 theorem prepareTimed_total
     (i : Fin (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.vertexCount) :
-    ∃ j, j ∈ IndexedAdjacency.read (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.rows i := by
+    ∃ j, j ∈ IndexedAdjacency.read (prepareTimed C p h model c keyPrices equal
+      d tagPrice adj read).1.rows i := by
   let b := (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1
   let vs := b.states.vertices.map (erase C p)
   have hi : i.val < vs.length := by
@@ -117,17 +126,20 @@ theorem prepareTimed_total
       (ConcreteModel.referenceListing C) _ w).mpr
         (OriginArena.edge_target_valid C (MaskProgram.erased p) _ hw)
   obtain ⟨j, hj, hjw⟩ := List.mem_iff_getElem.mp hm
-  refine ⟨j, (prepareTimed_correspondence C p h model c keyPrices equal d tagPrice adj read i j).mpr ?_⟩
+  refine ⟨j, (prepareTimed_correspondence C p h model c keyPrices equal d
+    tagPrice adj read i j).mpr ?_⟩
   refine ⟨v, w, ?_, ?_, hw⟩
   · simpa only [vs, List.getElem?_map] using (List.getElem?_eq_getElem hi)
   · have hh : vs[j]? = some w := by rw [List.getElem?_eq_getElem hj, hjw]
     simpa only [vs, List.getElem?_map] using hh
 
 theorem prepareTimed_query_correspondence
-    (i : Fin (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.vertexCount) (j : Nat) :
+    (i : Fin (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.vertexCount)
+      (j : Nat) :
     j ∈ (IndexedAdjacency.queryTimed adj
       (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.rows i).1 ↔
-      ConcreteEdges.AtEdge C p (prepareTimed C p h model c keyPrices equal d tagPrice adj read).1.states i.val j :=
+      ConcreteEdges.AtEdge C p (prepareTimed C p h model c keyPrices equal d
+        tagPrice adj read).1.states i.val j :=
   prepareTimed_correspondence C p h model c keyPrices equal d tagPrice adj read i j
 
 def blockBudget (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
@@ -141,9 +153,11 @@ theorem prepareTimed_bound (k : Nat) (hk : ∀ s x, (read s x).2 ≤ k) :
       48 + 2 * (PositionDirectory.scanUnit d + ParentOffsets.scanUnit tagPrice) +
         2 * ConcreteEdges.edgeBudget a d + 2 * adj.initCell + 4 * IndexedAdjacency.edgeUnit adj +
         (c.reserveCell + c.push + 19) * p.store.next +
-        (10 + blockBudget c keyPrices equal a k d tagPrice adj * (2 * p.store.next)) * volume C := by
+        (10 + blockBudget c keyPrices equal a k d tagPrice
+          adj * (2 * p.store.next)) * volume C := by
   have hp := ConcreteEdges.prepareTimed_bound C p h model c keyPrices equal d tagPrice read k hk
-  have hl : (ConcreteEdges.prepareTimed C p h model c keyPrices equal d tagPrice read).1.1.vertices.length ≤
+  have hl : (ConcreteEdges.prepareTimed C p h model c keyPrices equal d tagPrice
+    read).1.1.vertices.length ≤
       46 * p.store.next * volume C + 2 :=
     ConcreteVertices.verticesTimed_length C p h model c keyPrices equal read
   have hv := Nat.mul_le_mul_left (adj.initCell + 3) hl
@@ -160,13 +174,16 @@ theorem compiled_prepareTimed_bound (f : Input P (Mask a))
         2 * ConcreteEdges.edgeBudget a d + 2 * adj.initCell + 4 * IndexedAdjacency.edgeUnit adj +
         (2 * (c.reserveCell + c.push + 19) + 10 +
           4 * blockBudget c keyPrices equal a k d tagPrice adj) * inputNodeCount f * volume C := by
-  have hc := prepareTimed_bound C (compileInput f) h model c keyPrices equal d tagPrice adj read k hk
+  have hc := prepareTimed_bound C (compileInput f) h model c keyPrices equal
+    d tagPrice adj read k hk
   have hs := compileInput_linear_states f
   have hr : (compileInput f).store.next ≤ 2 * inputNodeCount f := by omega
   have hmr := Nat.mul_le_mul_left (c.reserveCell + c.push + 19) hr
   have hmq := Nat.mul_le_mul_right (volume C)
-    (Nat.add_le_add_left (Nat.mul_le_mul_left (blockBudget c keyPrices equal a k d tagPrice adj) hs) 10)
-  have hpp := Nat.mul_le_mul_left ((c.reserveCell + c.push + 19) * (2 * inputNodeCount f)) (one_le_volume C)
+    (Nat.add_le_add_left (Nat.mul_le_mul_left (blockBudget c keyPrices equal
+      a k d tagPrice adj) hs) 10)
+  have hpp := Nat.mul_le_mul_left ((c.reserveCell + c.push + 19) * (2 * inputNodeCount f))
+    (one_le_volume C)
   have ht := Nat.mul_le_mul_right (volume C) (Nat.mul_le_mul_left 10 (inputNodeCount_pos f))
   simp only [Nat.mul_one] at hpp ht
   nlinarith

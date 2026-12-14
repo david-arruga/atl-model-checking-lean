@@ -101,13 +101,15 @@ theorem scanTimed_read_at {X : Type} {n : Nat} (c : Prices) (key : X → Option 
             intro y hy he
             have hxy := hr x y i hx he
             exact hnot (hxy.symm ▸ hy)
-          change read (scanTimed c key (writeOption d (key x) base) (base + 1) xs).1 i = some (base + 0)
+          change read (scanTimed c key (writeOption d (key x) base) (base + 1) xs).1 i =
+            some (base + 0)
           rw [scanTimed_read_absent c key _ _ xs i ha, read_writeOption, if_pos hx]
           simp
       | succ j =>
           have hj : key xs[j.val] = some i := by simpa using hk
           have h := ih (writeOption d (key x) base) (base + 1) htail j hj
-          simpa only [scanTimed, Fin.val_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using h
+          simpa only [scanTimed, Fin.val_succ, Nat.add_assoc, Nat.add_comm,
+            Nat.add_left_comm] using h
 
 def prepareTimed {X : Type} (c : Prices) (n : Nat)
     (key : X → Option (Fin n)) (xs : List X) : Directory n × Nat :=

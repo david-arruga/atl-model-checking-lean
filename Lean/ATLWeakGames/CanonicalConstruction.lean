@@ -46,36 +46,45 @@ theorem supportBlockTimed_value (c : Prices) (E : Listing C) (q : ProgramState p
     OriginEnumeration.supportAtoms, ha]
 
 theorem supportBlockTimed_length (c : Prices) (E : Listing C) (q : ProgramState p) (s : S)
-    (ats : List (OriginArena.ExecAtom p)) (H : Finset (OriginArena.ExecAtom p)) (ha : ats.length ≤ 5) :
+    (ats : List (OriginArena.ExecAtom p)) (H : Finset (OriginArena.ExecAtom p))
+      (ha : ats.length ≤ 5) :
     (supportBlockTimed C p c E q s ats H).1.length ≤ 11 * jointMoveCount C s := by
-  have hf : (uniqueTimed c.atomEq (filterTimed c.base.member (fun x => decide (x ∈ H)) ats).1).1.length ≤ 5 := by
+  have hf : (uniqueTimed c.atomEq (filterTimed c.base.member (fun x => decide
+    (x ∈ H)) ats).1).1.length ≤ 5 := by
     rw [uniqueTimed_value, filterTimed_value]
     exact (unique_length_le _).trans ((List.length_filter_le _ _).trans ha)
   have hr := OriginSize.flatMap_length_le
     (uniqueTimed c.atomEq (filterTimed c.base.member (fun x => decide (x ∈ H)) ats).1).1
     (fun a => (PreparedOrigin.atomBlockTimed C p c.base E q s H a).1)
     (1 + jointMoveCount C s)
-    (fun a _ => by rw [PreparedOrigin.atomBlockTimed_value]; exact OriginSize.atomBlock_length_le C p E q s H a)
+    (fun a _ => by
+      rw [PreparedOrigin.atomBlockTimed_value];
+      exact OriginSize.atomBlock_length_le C p E q s H a)
   have hm := Nat.mul_le_mul_right (1 + jointMoveCount C s) hf
   have hd := one_le_jointMoveCount C s
   simp only [supportBlockTimed, flatMapTimed_value, List.length_cons]
   nlinarith
 
 theorem supportBlockTimed_bound (c : Prices) (E : Listing C) (q : ProgramState p) (s : S)
-    (ats : List (OriginArena.ExecAtom p)) (H : Finset (OriginArena.ExecAtom p)) (ha : ats.length ≤ 5) :
+    (ats : List (OriginArena.ExecAtom p)) (H : Finset (OriginArena.ExecAtom p))
+      (ha : ats.length ≤ 5) :
     (supportBlockTimed C p c E q s ats H).2 ≤ supportBudget c * jointMoveCount C s := by
   have hf : (filterTimed c.base.member (fun x => decide (x ∈ H)) ats).1.length ≤ 5 := by
     rw [filterTimed_value]; exact (List.length_filter_le _ _).trans ha
   have hu := uniqueTimed_bounded_length c.atomEq 5 _ hf
-  have hl : (uniqueTimed c.atomEq (filterTimed c.base.member (fun x => decide (x ∈ H)) ats).1).1.length ≤ 5 := by
+  have hl : (uniqueTimed c.atomEq (filterTimed c.base.member (fun x => decide
+    (x ∈ H)) ats).1).1.length ≤ 5 := by
     rw [uniqueTimed_value]; exact (unique_length_le _).trans hf
   have hr := flatMapTimed_bound (PreparedOrigin.atomBlockTimed C p c.base E q s H)
     ((PreparedOrigin.choiceBudget c.base + 2) * jointMoveCount C s) (1 + jointMoveCount C s)
     (uniqueTimed c.atomEq (filterTimed c.base.member (fun x => decide (x ∈ H)) ats).1).1
     (fun a _ => PreparedOrigin.atomBlockTimed_bound C p c.base E q s H a)
-    (fun a _ => by rw [PreparedOrigin.atomBlockTimed_value]; exact OriginSize.atomBlock_length_le C p E q s H a)
+    (fun a _ => by
+      rw [PreparedOrigin.atomBlockTimed_value];
+      exact OriginSize.atomBlock_length_le C p E q s H a)
   have hm := Nat.mul_le_mul_left
-    ((PreparedOrigin.choiceBudget c.base + 2) * jointMoveCount C s + 3 * (1 + jointMoveCount C s) + 4) hl
+    ((PreparedOrigin.choiceBudget c.base + 2) * jointMoveCount C
+      s + 3 * (1 + jointMoveCount C s) + 4) hl
   have hp := Nat.mul_le_mul_left (c.base.member + 4) ha
   have hab := PreparedOrigin.absorb_constant (61 + 5 * c.base.member + 25 * (c.atomEq + 8))
     (5 * PreparedOrigin.choiceBudget c.base + 25) (jointMoveCount C s) (one_le_jointMoveCount C s)
@@ -93,7 +102,8 @@ def stateBlockTimed (c : Prices) (E : Listing C) (t : Table p)
 theorem stateBlockTimed_value (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) (q : ProgramState p) (s : S) :
     (stateBlockTimed C p c E t letter q s).1 = OriginCanonical.stateBlock C p E letter q s := by
-  simp only [stateBlockTimed, flatMapTimed_value, uniqueTimed_value, IndexedSupports.supportTimed_value,
+  simp only [stateBlockTimed, flatMapTimed_value, uniqueTimed_value,
+    IndexedSupports.supportTimed_value,
     supportBlockTimed_value C p c E q s _ _ (PreparedOrigin.atomsTimed_value p c.base t q),
     OriginCanonical.stateBlock, OriginCanonical.supports]
 
@@ -101,14 +111,17 @@ theorem stateBlockTimed_length (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) (q : ProgramState p) (s : S) :
     (stateBlockTimed C p c E t letter q s).1.length ≤ 23 * jointMoveCount C s := by
   have hh : (uniqueTimed c.supportEq
-      (IndexedSupports.supportTimed c.base.arrays c.base.support t q (letter s)).1).1.length ≤ 2 := by
+      (IndexedSupports.supportTimed c.base.arrays c.base.support t q
+        (letter s)).1).1.length ≤ 2 := by
     rw [uniqueTimed_value, IndexedSupports.supportTimed_value]
     exact OriginCanonical.supports_length_le p q (letter s)
   have hr := OriginSize.flatMap_length_le
-    (uniqueTimed c.supportEq (IndexedSupports.supportTimed c.base.arrays c.base.support t q (letter s)).1).1
+    (uniqueTimed c.supportEq (IndexedSupports.supportTimed c.base.arrays c.base.support t q
+      (letter s)).1).1
     (fun H => (supportBlockTimed C p c E q s (PreparedOrigin.atomsTimed p c.base t q).1 H).1)
     (11 * jointMoveCount C s)
-    (fun H _ => supportBlockTimed_length C p c E q s _ H (PreparedOrigin.atomsTimed_length p c.base t q))
+    (fun H _ => supportBlockTimed_length C p c E q s _ H
+      (PreparedOrigin.atomsTimed_length p c.base t q))
   have hm := Nat.mul_le_mul_right (11 * jointMoveCount C s) hh
   have hd := one_le_jointMoveCount C s
   simp only [stateBlockTimed, flatMapTimed_value, List.length_cons]
@@ -119,22 +132,29 @@ theorem stateBlockTimed_bound (c : Prices) (E : Listing C) (t : Table p)
     (stateBlockTimed C p c E t letter q s).2 ≤ stateBudget c * jointMoveCount C s := by
   have hs := IndexedSupports.supportTimed_bound c.base.arrays c.base.support t q (letter s)
   have ha := PreparedOrigin.atomsTimed_bound p c.base t q
-  have hh : (IndexedSupports.supportTimed c.base.arrays c.base.support t q (letter s)).1.length ≤ 2 := by
+  have hh : (IndexedSupports.supportTimed c.base.arrays c.base.support t q
+    (letter s)).1.length ≤ 2 := by
     rw [IndexedSupports.supportTimed_value]
     exact ACGFiniteEnumerationSize.programSupportList_length_le_two p q (letter s)
   have hu := uniqueTimed_bounded_length c.supportEq 2 _ hh
   have hl : (uniqueTimed c.supportEq
-      (IndexedSupports.supportTimed c.base.arrays c.base.support t q (letter s)).1).1.length ≤ 2 := by
+      (IndexedSupports.supportTimed c.base.arrays c.base.support t q
+        (letter s)).1).1.length ≤ 2 := by
     rw [uniqueTimed_value]; exact (unique_length_le _).trans hh
-  have hr := flatMapTimed_bound (supportBlockTimed C p c E q s (PreparedOrigin.atomsTimed p c.base t q).1)
+  have hr := flatMapTimed_bound (supportBlockTimed C p c E q s
+    (PreparedOrigin.atomsTimed p c.base t q).1)
     (supportBudget c * jointMoveCount C s) (11 * jointMoveCount C s)
-    (uniqueTimed c.supportEq (IndexedSupports.supportTimed c.base.arrays c.base.support t q (letter s)).1).1
-    (fun H _ => supportBlockTimed_bound C p c E q s _ H (PreparedOrigin.atomsTimed_length p c.base t q))
-    (fun H _ => supportBlockTimed_length C p c E q s _ H (PreparedOrigin.atomsTimed_length p c.base t q))
+    (uniqueTimed c.supportEq (IndexedSupports.supportTimed c.base.arrays c.base.support t q
+      (letter s)).1).1
+    (fun H _ => supportBlockTimed_bound C p c E q s _ H
+      (PreparedOrigin.atomsTimed_length p c.base t q))
+    (fun H _ => supportBlockTimed_length C p c E q s _ H
+      (PreparedOrigin.atomsTimed_length p c.base t q))
   have hm := Nat.mul_le_mul_left
     (supportBudget c * jointMoveCount C s + 3 * (11 * jointMoveCount C s) + 4) hl
   have hab := PreparedOrigin.absorb_constant
-    (IndexedSupports.supportBudget c.base.arrays c.base.support + PreparedOrigin.atomsBudget c.base +
+    (IndexedSupports.supportBudget c.base.arrays c.base.support + PreparedOrigin.atomsBudget
+      c.base +
       14 + 4 * (c.supportEq + 8))
     (2 * supportBudget c + 66) (jointMoveCount C s) (one_le_jointMoveCount C s)
   simp only [stateBlockTimed, stateBudget]
@@ -154,7 +174,8 @@ theorem familyTimed_length (c : Prices) (E : Listing C) (t : Table p)
 
 theorem familyTimed_bound (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) (qs : List (ProgramState p)) (s : S) :
-    (familyTimed C p c E t letter qs s).2 ≤ 1 + (stateBudget c + 73) * qs.length * jointMoveCount C s := by
+    (familyTimed C p c E t letter qs s).2 ≤
+      1 + (stateBudget c + 73) * qs.length * jointMoveCount C s := by
   have h := flatMapTimed_bound (fun q => stateBlockTimed C p c E t letter q s)
     (stateBudget c * jointMoveCount C s) (23 * jointMoveCount C s) qs
     (fun q _ => stateBlockTimed_bound C p c E t letter q s)
@@ -179,7 +200,8 @@ theorem familiesTimed_length (c : Prices) (E : Listing C) (t : Table p)
 
 theorem familiesTimed_bound (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) (qs : List (ProgramState p)) :
-    (familiesTimed C p c E t letter qs).2 ≤ 1 + (5 + (stateBudget c + 142) * qs.length) * moveVolume C E := by
+    (familiesTimed C p c E t letter qs).2 ≤
+      1 + (5 + (stateBudget c + 142) * qs.length) * moveVolume C E := by
   apply PreparedOrigin.flatMap_weighted_cost _ E.states (jointMoveCount C)
   intro s _
   have hc := familyTimed_bound C p c E t letter qs s
@@ -198,7 +220,8 @@ omit [DecidableEq S] in
 theorem verticesTimed_value (c : Prices) (E : Listing C) (letter : S → P → Bool) :
     (verticesTimed C p c E letter).1 = OriginCanonical.vertices C p E letter := by
   simp only [verticesTimed, appendTimed_value, familiesTimed, familyTimed,
-    flatMapTimed_value, stateBlockTimed_value, ACGFiniteAtomPreparationCost.programStatesTimed_value,
+    flatMapTimed_value, stateBlockTimed_value,
+      ACGFiniteAtomPreparationCost.programStatesTimed_value,
     OriginCanonical.vertices]
 
 theorem verticesTimed_length (c : Prices) (E : Listing C) (letter : S → P → Bool) :

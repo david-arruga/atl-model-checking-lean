@@ -16,7 +16,8 @@ variable (p : Program P (Mask a))
 
 /-- Semantic interpretation of the stored data for the correspondence proofs. -/
 def erasedBundle {letter : Fin n → P → Bool} (b : Bundle C p letter) :
-    OriginStateDirectory.Bundle C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter where
+    OriginStateDirectory.Bundle C (MaskProgram.erased p)
+      (ConcreteModel.referenceListing C) letter where
   vertices := b.vertices.map (erase C p)
   directory := b.directory
   vertices_ok := b.vertices_ok
@@ -31,7 +32,8 @@ theorem query_refines (d : PositionDirectory.Prices) {letter : Fin n → P → B
     ((ConcreteDirectories.queryTimed C p d b q s).1.val,
       (ConcreteDirectories.queryTimed C p d b q s).2) =
     ((OriginStateDirectory.queryTimed C (MaskProgram.erased p) d (erasedBundle C p b) q s).1.val,
-      (OriginStateDirectory.queryTimed C (MaskProgram.erased p) d (erasedBundle C p b) q s).2) := rfl
+      (OriginStateDirectory.queryTimed C (MaskProgram.erased p) d
+        (erasedBundle C p b) q s).2) := rfl
 
 theorem query_lookup (d : PositionDirectory.Prices) {letter : Fin n → P → Bool}
     (b : Bundle C p letter) (q : ProgramState p) (s : Fin n) :
@@ -152,7 +154,8 @@ theorem remainingTimed_decode (d : PositionDirectory.Prices) {letter : Fin n →
       | support H => exact congrArg (fun x => [x]) t.top_ok
       | atom H x =>
           cases x <;> simp only [remainingTimed, erase, ConcreteCanonical.erase,
-            MaskCanonical.atomErase, PayloadMap.atom, OriginEdgeTargets.remaining, List.map_cons, List.map_nil,
+            MaskCanonical.atomErase, PayloadMap.atom, OriginEdgeTargets.remaining,
+              List.map_cons, List.map_nil,
             query_lookup, t.top_ok, t.bot_ok]
       | choice H v =>
           simp only [remainingTimed, erase, ConcreteCanonical.erase, choiceTimed_refines]
@@ -183,8 +186,10 @@ theorem remainingTimed_bound (d : PositionDirectory.Prices) {letter : Fin n → 
             (erasedTerminals C p t) q s (MaskSupports.supportErase p H) v).2
       | atom H x =>
           cases x <;> simp only [remainingTimed, erase, ConcreteCanonical.erase,
-            MaskCanonical.atomErase, PayloadMap.atom, OriginEdgeTargets.remaining, ConcreteDirectories.queryTimed_cost,
-            List.length_cons, List.length_nil, ConcreteResponses.rowBudget, ConcreteResponses.lookupPrice] <;> omega
+            MaskCanonical.atomErase, PayloadMap.atom, OriginEdgeTargets.remaining,
+              ConcreteDirectories.queryTimed_cost,
+            List.length_cons, List.length_nil, ConcreteResponses.rowBudget,
+              ConcreteResponses.lookupPrice] <;> omega
       | state | support =>
           simp only [remainingTimed, erase, ConcreteCanonical.erase, OriginEdgeTargets.remaining,
             List.length_cons, List.length_nil, ConcreteResponses.rowBudget]
@@ -232,7 +237,8 @@ theorem remainingTimed_refines (d : PositionDirectory.Prices) (c : OriginEdgeTar
         (erasedBundle C p b) (erasedTerminals C p t) (erase C p v)).1 := by
   apply indices_eq_of_decode (erasedBundle C p b).vertices
     (by rw [(erasedBundle C p b).vertices_ok]; exact OriginCanonical.vertices_nodup _ _ _ _)
-    _ _ (OriginEdgeTargets.remaining C (MaskProgram.erased p) (ConcreteModel.referenceListing C) (erase C p v))
+    _ _ (OriginEdgeTargets.remaining C (MaskProgram.erased p)
+      (ConcreteModel.referenceListing C) (erase C p v))
   · exact remainingTimed_decode C p h model d b t v
   · exact OriginEdgeTargets.remainingTimed_decode C (MaskProgram.erased p) c
       (erasedBundle C p b) (erasedTerminals C p t) (erase C p v)

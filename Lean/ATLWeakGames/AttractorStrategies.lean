@@ -31,7 +31,8 @@ theorem decreasing_strategy (vertices : List X) (hv : ∀ i, i ∈ vertices)
   classical
   have hex : ∀ i, ∃ j, E i j ∧
       (Region E owner player seeds i → i ∉ seeds → owner i = player →
-        Region E owner player seeds j ∧ rank E owner player seeds j < rank E owner player seeds i) := by
+        Region E owner player seeds j ∧ rank E owner player seeds j <
+          rank E owner player seeds i) := by
     intro i
     by_cases h : Region E owner player seeds i ∧ i ∉ seeds ∧ owner i = player
     · have hp := rank_descent E owner player seeds vertices hv i h.1 h.2.1

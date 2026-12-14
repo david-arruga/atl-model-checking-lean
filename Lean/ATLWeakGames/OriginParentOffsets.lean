@@ -245,13 +245,15 @@ theorem compiled_prepareTimed_linear (c : OriginStateDirectory.Prices) (tagPrice
   rw [ACGFiniteEnumerationSize.programStateList_length] at h
   have hq := compileInput_linear_states f
   have hr : (compileInput f).store.next ≤ 2 * inputNodeCount f := by omega
-  have hmr := Nat.mul_le_mul_left (c.vertices.base.arrays.reserveCell + c.vertices.base.arrays.push + 19) hr
+  have hmr := Nat.mul_le_mul_left
+    (c.vertices.base.arrays.reserveCell + c.vertices.base.arrays.push + 19) hr
   have hmq := Nat.mul_le_mul_right (moveVolume C E)
     (Nat.add_le_add_left (Nat.mul_le_mul_left (blockBudget c tagPrice) hq) 5)
   have hN := inputNodeCount_pos f
   have hT := OriginOccurrenceIndex.one_le_moveVolume C E
   have hp := Nat.mul_le_mul_left
-    ((c.vertices.base.arrays.reserveCell + c.vertices.base.arrays.push + 19) * (2 * inputNodeCount f)) hT
+    ((c.vertices.base.arrays.reserveCell + c.vertices.base.arrays.push +
+      19) * (2 * inputNodeCount f)) hT
   have ht := Nat.mul_le_mul_right (moveVolume C E) (Nat.mul_le_mul_left 5 hN)
   simp only [Nat.mul_one] at hp ht
   nlinarith

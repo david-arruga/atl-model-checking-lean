@@ -47,7 +47,8 @@ theorem region_closed {X : Type} (E : X → X → Prop) (owner : X → Bool) (pl
 
 theorem region_unfold {X : Type} (E : X → X → Prop) (owner : X → Bool) (player : Bool)
     (seeds : List X) (i : X) :
-    Region E owner player seeds i ↔ i ∈ seeds ∨ Pre E owner player (Region E owner player seeds) i := by
+    Region E owner player seeds i ↔ i ∈ seeds ∨ Pre E owner player
+      (Region E owner player seeds) i := by
   constructor
   · intro hi
     let S : X → Prop := fun j => j ∈ seeds ∨ Pre E owner player (Region E owner player seeds) j
@@ -195,7 +196,8 @@ theorem runTimed_region_iff {n : Nat} (c : Prices) (owner : Fin n → Bool) (pla
   let t := (runTimed c owner player pred hp fuel s).1
   have hit : Invariant out t := runTimed_invariant c owner player out pred hp hm fuel s hi
   have hst : Settled out owner player t := runTimed_settled c owner player out pred hp hm fuel s hs
-  have het : t.queue.cursor = t.queue.items.size := runTimed_exhausted c owner player pred hp fuel s hf
+  have het : t.queue.cursor = t.queue.items.size :=
+    runTimed_exhausted c owner player pred hp fuel s hf
   constructor
   · exact runTimed_sound c owner player out pred hp hm fuel s hi _
       (region_closed (edge out) owner player seeds) hsound i

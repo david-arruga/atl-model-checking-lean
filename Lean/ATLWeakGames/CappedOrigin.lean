@@ -66,10 +66,12 @@ theorem compiled_prepareTimed_linear (c : OriginEdgeTargets.Prices) (a : Indexed
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (f : Input P (CoalitionCode Agt))
     (E : Listing C) (letter : Fin n → P → Bool) :
     (prepareTimed C (compileInput f) c a m copyCell E letter).2 ≤
-      50 + 2 * PositionDirectory.scanUnit c.preparation.directory + 2 * ParentOffsets.scanUnit c.tag +
+      50 + 2 * PositionDirectory.scanUnit
+        c.preparation.directory + 2 * ParentOffsets.scanUnit c.tag +
         2 * OriginIndexedEdges.edgeBudget c + 2 * a.initCell + 4 * IndexedAdjacency.edgeUnit a +
         OriginMetadata.extraConstant m copyCell +
-        (2 * (c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) +
+        (2 * (c.preparation.vertices.base.arrays.reserveCell +
+          c.preparation.vertices.base.arrays.push + 19) +
           5 + 4 * OriginAdjacency.blockBudget c a + OriginMetadata.extraCoefficient m copyCell +
           2 * RankCap.scanUnit m) * inputNodeCount f * moveVolume C E := by
   have hm := OriginMetadata.compiled_prepareTimed_linear C c a m copyCell f E letter

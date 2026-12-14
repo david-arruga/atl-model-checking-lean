@@ -180,12 +180,15 @@ theorem runTimed_region_iff {n : Nat} (c : Prices) (owner : Fin n → Bool) (pla
   let t := (runTimed c owner player pred hp fuel s).1
   have hit : Invariant out t := runTimed_invariant c owner player out pred hp hm fuel s hi
   have hct : Covered old t := runTimed_covered c owner player pred hp old fuel s hcov
-  have hst : Settled out owner player old t := runTimed_settled c owner player out pred hp hm old fuel s hs
-  have het : t.queue.cursor = t.queue.items.size := runTimed_exhausted c owner player pred hp fuel s hf
+  have hst : Settled out owner player old t := runTimed_settled c owner player
+    out pred hp hm old fuel s hs
+  have het : t.queue.cursor = t.queue.items.size :=
+    runTimed_exhausted c owner player pred hp fuel s hf
   constructor
   · rintro ⟨ha, hq⟩
     exact runTimed_sound c owner player out pred hp hm old fuel s hi hcov _
-      (RelativeAttractor.region_closed (edge out) owner player (fun j => ¬ old j) seeds) hsound i ha hq
+      (RelativeAttractor.region_closed (edge out) owner player (fun j => ¬ old
+        j) seeds) hsound i ha hq
   · intro h
     exact h (fun j => ¬ old j ∧ j ∈ t.queue.items.toList)
       (fun j hj ha => ⟨ha, runTimed_mono c owner player pred hp fuel s j (hin j hj ha)⟩)

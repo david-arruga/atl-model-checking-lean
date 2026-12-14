@@ -52,7 +52,7 @@ theorem programFlag_spec {P Agt : Type}
 
 /-- Every atom in a selected minimal support occurs in the evaluated transition. -/
 theorem support_atom_occurs {P Agt : Type}
-    [Fintype Agt] [DecidableEq Agt]
+    [Fintype Agt]
     (p : Program P (CoalitionCode Agt)) (q : ProgramState p)
     (letter : P → Bool) (H : Finset (Atom (CoalitionCode Agt) (ProgramState p)))
     (a : Atom (CoalitionCode Agt) (ProgramState p))
@@ -67,7 +67,7 @@ theorem support_atom_occurs {P Agt : Type}
 
 /-- Decode a selected atom to an occurrence in the transition of `programACG`. -/
 theorem support_atom_occurs_programACG {P Agt : Type}
-    [Fintype Agt] [DecidableEq Agt]
+    [Fintype Agt]
     (p : Program P (CoalitionCode Agt)) (q : ProgramState p)
     (letter : P → Bool) (H : Finset (Atom (CoalitionCode Agt) (ProgramState p)))
     (a : Atom (CoalitionCode Agt) (ProgramState p))
@@ -83,7 +83,7 @@ theorem support_atom_occurs_programACG {P Agt : Type}
 /-- Program-level version of the compiler descent theorem.  The exceptional
 case is exactly a strategic continuation with the same formula label. -/
 theorem support_atom_label_descent {P Agt : Type}
-    [Fintype Agt] [DecidableEq Agt]
+    [Fintype Agt]
     (p : Program P (CoalitionCode Agt)) (q : ProgramState p)
     (letter : P → Bool) (H : Finset (Atom (CoalitionCode Agt) (ProgramState p)))
     (a : Atom (CoalitionCode Agt) (ProgramState p))
@@ -121,7 +121,7 @@ theorem support_atom_label_descent {P Agt : Type}
       · exact Or.inr ⟨heq, htemp, True.intro⟩
 
 theorem program_ranked_step_of_support {P Agt : Type}
-    [Fintype Agt] [DecidableEq Agt]
+    [Fintype Agt]
     (p : Program P (CoalitionCode Agt)) (q : ProgramState p)
     (letter : P → Bool) (H : Finset (Atom (CoalitionCode Agt) (ProgramState p)))
     (a : Atom (CoalitionCode Agt) (ProgramState p))
@@ -137,7 +137,7 @@ theorem program_ranked_step_of_support {P Agt : Type}
       by simp [programFlag, heq.1]⟩
 
 theorem program_silent_strict {P Agt : Type}
-    [Fintype Agt] [DecidableEq Agt]
+    [Fintype Agt]
     (p : Program P (CoalitionCode Agt)) (q target : ProgramState p)
     (letter : P → Bool) (H : Finset (Atom (CoalitionCode Agt) (ProgramState p)))
     (hH : H ∈ programSupports flipCoal p q letter)
@@ -150,7 +150,6 @@ theorem program_silent_strict {P Agt : Type}
 
 /-- A linear bound on the ranks of signed program states in terms of input size. -/
 theorem compiled_program_rank_bound {P Agt : Type}
-    [Fintype Agt] [DecidableEq Agt]
     (f : Input P (CoalitionCode Agt)) (q : ProgramState (compileInput f)) :
     programRank (compileInput f) q ≤ inputNodeCount f + 1 := by
   change rank

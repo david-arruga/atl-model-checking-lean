@@ -108,7 +108,8 @@ theorem stateBlockTimed_erasure (c : IndexedProgram.ArrayPrices) (t : IndexedPro
 theorem stateBlockTimed_length (c : IndexedProgram.ArrayPrices) (t : IndexedProgram.Table p)
     (keyPrices : MixedRadix.Prices) (equal : Nat) (read : Fin n → P → Bool × Nat)
     (q : ProgramState p) (s : Fin n) :
-    (stateBlockTimed C p h model c t keyPrices equal read q s).1.length ≤ 23 * jointMoveCount C s := by
+    (stateBlockTimed C p h model c t keyPrices equal read q s).1.length ≤
+      23 * jointMoveCount C s := by
   simpa only [stateBlockTimed, mapTimed_value, List.length_map] using
     ConcreteCanonical.stateBlockTimed_length C p h model c t keyPrices equal (read s) q s
 
@@ -117,7 +118,8 @@ theorem stateBlockTimed_bound (c : IndexedProgram.ArrayPrices) (t : IndexedProgr
     (k : Nat) (hk : ∀ s x, (read s x).2 ≤ k) (q : ProgramState p) (s : Fin n) :
     (stateBlockTimed C p h model c t keyPrices equal read q s).2 ≤
       blockBudget c keyPrices equal a k * jointMoveCount C s := by
-  have hc := ConcreteCanonical.stateBlockTimed_bound C p h model c t keyPrices equal (read s) k (hk s) q s
+  have hc := ConcreteCanonical.stateBlockTimed_bound C p h model c t keyPrices equal
+    (read s) k (hk s) q s
   have hl := ConcreteCanonical.stateBlockTimed_length C p h model c t keyPrices equal (read s) q s
   have hd := one_le_jointMoveCount C s
   simp only [stateBlockTimed, mapTimed_cost, blockBudget]
@@ -139,7 +141,8 @@ theorem familyTimed_erasure (c : IndexedProgram.ArrayPrices) (t : IndexedProgram
   | nil => rfl
   | cons q qs ih =>
       simp only [List.flatMap_cons, List.map_append]
-      exact congrArg₂ List.append (stateBlockTimed_erasure C p h model c t keyPrices equal read q s) ih
+      exact congrArg₂ List.append (stateBlockTimed_erasure C p h model c t
+        keyPrices equal read q s) ih
 
 theorem familyTimed_length (c : IndexedProgram.ArrayPrices) (t : IndexedProgram.Table p)
     (keyPrices : MixedRadix.Prices) (equal : Nat) (read : Fin n → P → Bool × Nat)
@@ -148,7 +151,8 @@ theorem familyTimed_length (c : IndexedProgram.ArrayPrices) (t : IndexedProgram.
       23 * qs.length * jointMoveCount C s := by
   have hl := CountedUnique.flatMap_length_bound
     (fun q => (stateBlockTimed C p h model c t keyPrices equal read q s).1) qs
-    (23 * jointMoveCount C s) (fun q _ => stateBlockTimed_length C p h model c t keyPrices equal read q s)
+    (23 * jointMoveCount C s) (fun q _ => stateBlockTimed_length C p h model
+      c t keyPrices equal read q s)
   simp only [familyTimed, flatMapTimed_value]
   nlinarith
 
@@ -197,7 +201,8 @@ theorem familiesTimed_bound (c : IndexedProgram.ArrayPrices) (t : IndexedProgram
     (keyPrices : MixedRadix.Prices) (equal : Nat) (read : Fin n → P → Bool × Nat)
     (k : Nat) (hk : ∀ s x, (read s x).2 ≤ k) (qs : List (ProgramState p)) (ss : List (Fin n)) :
     (familiesTimed C p h model c t keyPrices equal read qs ss).2 ≤
-      1 + (5 + (blockBudget c keyPrices equal a k + 142) * qs.length) * (ss.map (jointMoveCount C)).sum := by
+      1 + (5 + (blockBudget c keyPrices equal a k + 142) * qs.length) * (ss.map
+        (jointMoveCount C)).sum := by
   apply PreparedOrigin.flatMap_weighted_cost _ ss (jointMoveCount C)
   intro s _
   have hc := familyTimed_bound C p h model c t keyPrices equal read k hk qs s
@@ -224,7 +229,8 @@ theorem verticesTimed_erasure (c : IndexedProgram.ArrayPrices) (keyPrices : Mixe
   erw [programStatesTimed_erasure, finRangeTimed_value] at he
   simp only [verticesTimed, appendTimed_value, List.map_append, List.map_cons, List.map_nil]
   erw [programStatesTimed_erasure, finRangeTimed_value]
-  exact congrArg (fun xs : List (OriginArena.Vertex C (MaskProgram.erased p)) => xs ++ [.top, .bot]) he
+  exact congrArg (fun xs : List (OriginArena.Vertex C (MaskProgram.erased p)) => xs ++ [.top,
+    .bot]) he
 
 theorem verticesTimed_erased_nodup (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
     (equal : Nat) (read : Fin n → P → Bool × Nat) :
@@ -248,21 +254,25 @@ theorem verticesTimed_nodup (c : IndexedProgram.ArrayPrices) (keyPrices : MixedR
   nodup_of_map _ _ (verticesTimed_erased_nodup C p h model c keyPrices equal read)
 
 theorem verticesTimed_complete (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
-    (equal : Nat) (read : Fin n → P → Bool × Nat) (v : OriginArena.Vertex C (MaskProgram.erased p)) :
+    (equal : Nat) (read : Fin n → P → Bool × Nat) (v : OriginArena.Vertex C
+      (MaskProgram.erased p)) :
     v ∈ (verticesTimed C p h model c keyPrices equal read).1.map (erase C p) ↔
       OriginArena.Valid C (MaskProgram.erased p) (fun s x => (read s x).1) v := by
   erw [verticesTimed_erasure]
-  exact OriginCanonical.mem_vertices_iff_valid C (MaskProgram.erased p) (ConcreteModel.referenceListing C)
+  exact OriginCanonical.mem_vertices_iff_valid C (MaskProgram.erased p)
+    (ConcreteModel.referenceListing C)
     (fun s x => (read s x).1) v
 
 theorem verticesTimed_length (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
     (equal : Nat) (read : Fin n → P → Bool × Nat) :
-    (verticesTimed C p h model c keyPrices equal read).1.length ≤ 46 * p.store.next * volume C + 2 := by
+    (verticesTimed C p h model c keyPrices equal read).1.length ≤
+      46 * p.store.next * volume C + 2 := by
   have hl := familiesTimed_length C p h model c (IndexedProgram.prepareTimed c p).1
     keyPrices equal read (programStatesTimed p).1 (finRangeTimed n).1
   rw [programStatesTimed_length, finRangeTimed_value] at hl
   change _ ≤ 23 * (2 * p.store.next) * volume C at hl
-  simp only [verticesTimed, appendTimed_value, List.length_append, List.length_cons, List.length_nil,
+  simp only [verticesTimed, appendTimed_value, List.length_append, List.length_cons,
+    List.length_nil,
     finRangeTimed_value]
   nlinarith
 
@@ -279,7 +289,8 @@ theorem verticesTimed_bound (c : IndexedProgram.ArrayPrices) (keyPrices : MixedR
     keyPrices equal read (programStatesTimed p).1 (finRangeTimed n).1
   rw [programStatesTimed_length, finRangeTimed_value] at hc hl
   have hn := states_le_volume C
-  change _ ≤ 1 + (5 + (blockBudget c keyPrices equal a k + 142) * (2 * p.store.next)) * volume C at hc
+  change _ ≤ 1 + (5 + (blockBudget c keyPrices equal a
+    k + 142) * (2 * p.store.next)) * volume C at hc
   change _ ≤ 23 * (2 * p.store.next) * volume C at hl
   simp only [verticesTimed, appendTimed_cost, finRangeTimed_cost, finRangeTimed_value]
   nlinarith
@@ -319,11 +330,13 @@ theorem numberedTimed_at (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadi
     (numberedTimed C p h model c keyPrices equal read).1[i.val]? =
       some (i.val, (verticesTimed C p h model c keyPrices equal read).1[i.val]) := by
   simpa only [numberedTimed, OriginOccurrenceIndex.address, Nat.zero_add] using
-    OriginOccurrenceIndex.numberFromTimed_at 0 (verticesTimed C p h model c keyPrices equal read).1 i
+    OriginOccurrenceIndex.numberFromTimed_at 0 (verticesTimed C p h model c
+      keyPrices equal read).1 i
 
 theorem numberedTimed_length (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
     (equal : Nat) (read : Fin n → P → Bool × Nat) :
-    (numberedTimed C p h model c keyPrices equal read).1.length ≤ 46 * p.store.next * volume C + 2 := by
+    (numberedTimed C p h model c keyPrices equal read).1.length ≤
+      46 * p.store.next * volume C + 2 := by
   simp only [numberedTimed, OriginOccurrenceIndex.numberFromTimed_length]
   exact verticesTimed_length C p h model c keyPrices equal read
 

@@ -27,7 +27,8 @@ include hb hm
 theorem phase_winning (colour : Fin n → Nat)
     (hmono : ∀ i j, PropagationMembership.edge out i j → colour i ≤ colour j)
     (k : Nat) (player : Bool) (hparity : player = decide (k % 2 = 0))
-    (s : State n) (hs : Safe out owner s) (hbound : ScheduledPropagation.PriorityBound colour (k + 1) s.core)
+    (s : State n) (hs : Safe out owner s) (hbound :
+      ScheduledPropagation.PriorityBound colour (k + 1) s.core)
     (hw : Winning out owner colour s) (seeds : List (Fin n))
     (hseed : ∀ i, i ∈ seeds ↔ colour i = k) :
     Winning out owner colour (LabelledAttractor.phaseTimed c l owner player pred hp s seeds).1 := by
@@ -39,12 +40,14 @@ theorem phase_winning (colour : Fin n → Nat)
     hs.2.2.1 hs.2.2.2 hs.1.2.2 player k seeds hseed hstable hparity.symm hw
   intro q
   exact PhaseWinning.dominion_congr (PropagationMembership.edge out) owner colour q _ _
-    (fun i => (phase_region_iff c l owner out pred hb hp hm player s hs.1 hs.2.1 seeds q i).symm) (hd q)
+    (fun i => (phase_region_iff c l owner out pred hb hp hm player s hs.1 hs.2.1
+      seeds q i).symm) (hd q)
 
 theorem phases_winning (colour : Fin n → Nat)
     (hmono : ∀ i j, PropagationMembership.edge out i j → colour i ≤ colour j)
     (k : Nat) (qs : List (Bool × List (Fin n))) (hq : PrioritySchedule.Ordered colour k qs)
-    (s : State n) (hs : Safe out owner s) (hbound : ScheduledPropagation.PriorityBound colour k s.core)
+    (s : State n) (hs : Safe out owner s) (hbound :
+      ScheduledPropagation.PriorityBound colour k s.core)
     (hw : Winning out owner colour s) :
     Winning out owner colour (LabelledAttractor.phasesTimed c l owner pred hp qs s).1 := by
   induction k generalizing qs s with
@@ -62,9 +65,12 @@ theorem phases_winning (colour : Fin n → Nat)
           have hnext : ScheduledPropagation.PriorityBound colour k
               (LabelledAttractor.phaseTimed c l owner q.1 pred hp s q.2).1.core := by
             rw [LabelledAttractor.phaseTimed_core]
-            exact ScheduledPropagation.phaseTimed_priorityBound c owner q.1 pred hp colour k s.core hbound
+            exact ScheduledPropagation.phaseTimed_priorityBound c owner q.1
+              pred hp colour k s.core hbound
               q.2 (fun i hi => (hq.2.1 i).mpr hi)
-          have hwin := phase_winning c l owner out pred hb hp hm colour hmono k q.1 hq.1 s hs hbound hw q.2 hq.2.1
-          exact ih qs hq.2.2 (LabelledAttractor.phaseTimed c l owner q.1 pred hp s q.2).1 hsafe hnext hwin
+          have hwin := phase_winning c l owner out pred hb hp hm colour hmono
+            k q.1 hq.1 s hs hbound hw q.2 hq.2.1
+          exact ih qs hq.2.2 (LabelledAttractor.phaseTimed c l owner q.1 pred
+            hp s q.2).1 hsafe hnext hwin
 
 end ATLWeakGames.LabelledWinning

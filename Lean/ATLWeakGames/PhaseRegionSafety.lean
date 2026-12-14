@@ -106,7 +106,8 @@ theorem expanded_closed (active : X → Prop) (W : Bool → X → Prop)
       exact ⟨j, he, Or.inr ⟨rfl, hj⟩⟩
     · intro ho j he
       by_cases ha : active j
-      · exact Or.inr ⟨rfl, relative_opponent_successor E owner active player seeds hs i hi ho j he ha⟩
+      · exact Or.inr ⟨rfl, relative_opponent_successor E owner active player
+          seeds hs i hi ho j he ha⟩
       · exact Or.inl (opponent_exit E owner active W hc hg player i
           (RelativeAttractor.region_active E owner player active seeds i hi) ho j he ha)
 

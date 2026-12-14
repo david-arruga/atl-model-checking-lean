@@ -60,9 +60,10 @@ theorem uniqueTimed_erasure [DecidableEq β] (eq : α → α → Bool × Nat)
         differentTimed_value eq e he, LocalUnique.unique]
       rw [ListSupports.map_filter e (fun y => decide (y ≠ e x)), ih]
 
-theorem uniqueTimed_erased_nodup [DecidableEq β] (eq : α → α → Bool × Nat)
+theorem uniqueTimed_erased_nodup (eq : α → α → Bool × Nat)
     (e : α → β) (he : ∀ x y, (eq x y).1 = true ↔ e x = e y) (xs : List α) :
     ((uniqueTimed eq xs).1.map e).Nodup := by
+  classical
   rw [uniqueTimed_erasure eq e he]
   exact LocalUnique.unique_nodup _
 

@@ -39,7 +39,8 @@ def prepareTimed (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
   let x := CappedOrigin.prepareTimed C p c a m copyCell E letter
   let y := IndexedSolverData.prepareTimed pred deg x.1.values.graph.rows (rows_bounded C p x.1)
   (⟨x.1, y.1, IndexedSolverData.prepareTimed_multiplicity _ _ _ _,
-      IndexedSolverData.prepareTimed_degree _ _ _ _, IndexedSolverData.prepareTimed_bounded _ _ _ _⟩,
+      IndexedSolverData.prepareTimed_degree _ _ _ _,
+        IndexedSolverData.prepareTimed_bounded _ _ _ _⟩,
     x.2 + y.2 + 2)
 
 theorem prepareTimed_game (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
@@ -66,7 +67,8 @@ theorem degree_pos {E : Listing C} {letter : Fin n → P → Bool}
 theorem constructed_mass (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat)
     (E : Listing C) (letter : Fin n → P → Bool) :
-    IndexedRowMass.mass (CappedOrigin.prepareTimed C p c a m copyCell E letter).1.values.graph.rows =
+    IndexedRowMass.mass (CappedOrigin.prepareTimed C p c a m copyCell E
+      letter).1.values.graph.rows =
       (OriginIndexedEdges.prepareTimed C p c E letter).1.2.length :=
   IndexedRowMass.prepareTimed_mass a _ _ _
 
@@ -89,7 +91,8 @@ def extraConstant (pred deg : IndexedAdjacency.Prices) : Nat :=
 def extraCoefficient (pred deg : IndexedAdjacency.Prices) : Nat :=
   92 * vertexUnit pred deg + 440 * arcUnit pred
 
-theorem compiled_prepareTimed_additional (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
+theorem compiled_prepareTimed_additional (c : OriginEdgeTargets.Prices) (a :
+    IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (pred deg : IndexedAdjacency.Prices)
     (f : Input P (CoalitionCode Agt)) (E : Listing C) (letter : Fin n → P → Bool) :
     (prepareTimed C (compileInput f) c a m copyCell pred deg E letter).2 ≤
@@ -97,7 +100,8 @@ theorem compiled_prepareTimed_additional (c : OriginEdgeTargets.Prices) (a : Ind
         extraConstant pred deg + extraCoefficient pred deg * inputNodeCount f * moveVolume C E := by
   have hv := CanonicalConstruction.verticesTimed_length C (compileInput f)
     c.preparation.vertices E letter
-  rw [CanonicalConstruction.verticesTimed_value, ACGFiniteEnumerationSize.programStateList_length] at hv
+  rw [CanonicalConstruction.verticesTimed_value,
+    ACGFiniteEnumerationSize.programStateList_length] at hv
   have hq := compileInput_linear_states f
   have hvq := Nat.mul_le_mul_right (moveVolume C E) (Nat.mul_le_mul_left 23 hq)
   have hv' : (OriginCanonical.vertices C (compileInput f) E letter).length ≤
@@ -113,12 +117,15 @@ theorem compiled_prepareTimed_linear (c : OriginEdgeTargets.Prices) (a : Indexed
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (pred deg : IndexedAdjacency.Prices)
     (f : Input P (CoalitionCode Agt)) (E : Listing C) (letter : Fin n → P → Bool) :
     (prepareTimed C (compileInput f) c a m copyCell pred deg E letter).2 ≤
-      50 + 2 * PositionDirectory.scanUnit c.preparation.directory + 2 * ParentOffsets.scanUnit c.tag +
+      50 + 2 * PositionDirectory.scanUnit
+        c.preparation.directory + 2 * ParentOffsets.scanUnit c.tag +
         2 * OriginIndexedEdges.edgeBudget c + 2 * a.initCell + 4 * IndexedAdjacency.edgeUnit a +
         OriginMetadata.extraConstant m copyCell + extraConstant pred deg +
-        (2 * (c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) +
+        (2 * (c.preparation.vertices.base.arrays.reserveCell +
+          c.preparation.vertices.base.arrays.push + 19) +
           5 + 4 * OriginAdjacency.blockBudget c a + OriginMetadata.extraCoefficient m copyCell +
-          2 * RankCap.scanUnit m + extraCoefficient pred deg) * inputNodeCount f * moveVolume C E := by
+          2 * RankCap.scanUnit m + extraCoefficient pred deg) * inputNodeCount
+            f * moveVolume C E := by
   have hc := CappedOrigin.compiled_prepareTimed_linear C c a m copyCell f E letter
   have hx := compiled_prepareTimed_additional C c a m copyCell pred deg f E letter
   nlinarith

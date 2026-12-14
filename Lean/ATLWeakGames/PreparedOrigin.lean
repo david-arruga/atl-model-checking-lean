@@ -221,7 +221,8 @@ theorem stateBlockTimed_bound (c : Prices) (E : Listing C) (t : Table p)
     rw [IndexedSupports.supportTimed_value]
     exact ACGFiniteEnumerationSize.programSupportList_length_le_two p q (letter s)
   have hl (H : Finset (OriginArena.ExecAtom p)) :
-      (supportBlockTimed C p c E q s (atomsTimed p c t q).1 H).1.length ≤ 11 * jointMoveCount C s := by
+      (supportBlockTimed C p c E q s (atomsTimed p c t q).1 H).1.length ≤
+        11 * jointMoveCount C s := by
     rw [supportBlockTimed_value C p c E q s _ H (atomsTimed_value p c t q)]
     have hb := OriginSize.supportBlock_length_le C p E q s H
     have hd := one_le_jointMoveCount C s
@@ -249,7 +250,9 @@ theorem stateFamilyTimed_length (c : Prices) (E : Listing C) (t : Table p)
   rw [stateFamilyTimed, flatMapTimed_value]
   have h := OriginSize.flatMap_length_le qs (fun q => (stateBlockTimed C p c E t letter q s).1)
     (23 * jointMoveCount C s)
-    (fun q _ => by rw [stateBlockTimed_value]; exact OriginSize.stateBlock_length_le C p E letter q s)
+    (fun q _ => by
+      rw [stateBlockTimed_value];
+      exact OriginSize.stateBlock_length_le C p E letter q s)
   nlinarith
 
 theorem stateFamilyTimed_bound (c : Prices) (E : Listing C) (t : Table p)
@@ -259,7 +262,9 @@ theorem stateFamilyTimed_bound (c : Prices) (E : Listing C) (t : Table p)
   have h := flatMapTimed_bound (fun q => stateBlockTimed C p c E t letter q s)
     (stateBlockBudget c * jointMoveCount C s) (23 * jointMoveCount C s) qs
     (fun q _ => stateBlockTimed_bound C p c E t letter q s)
-    (fun q _ => by rw [stateBlockTimed_value]; exact OriginSize.stateBlock_length_le C p E letter q s)
+    (fun q _ => by
+      rw [stateBlockTimed_value];
+      exact OriginSize.stateBlock_length_le C p E letter q s)
   have hab := absorb_constant 4 (stateBlockBudget c + 69)
     (jointMoveCount C s) (one_le_jointMoveCount C s)
   have hm := Nat.mul_le_mul_right qs.length hab
@@ -302,7 +307,8 @@ omit [DecidableEq S] in
 theorem verticesTimed_value (c : Prices) (E : Listing C) (letter : S → P → Bool) :
     (verticesTimed C p c E letter).1 = OriginEnumeration.vertices C p E letter := by
   simp only [verticesTimed, appendTimed_value, familiesTimed, stateFamilyTimed,
-    flatMapTimed_value, stateBlockTimed_value, ACGFiniteAtomPreparationCost.programStatesTimed_value,
+    flatMapTimed_value, stateBlockTimed_value,
+      ACGFiniteAtomPreparationCost.programStatesTimed_value,
     OriginEnumeration.vertices]
 
 theorem verticesTimed_bound (c : Prices) (E : Listing C) (letter : S → P → Bool) :

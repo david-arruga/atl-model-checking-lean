@@ -218,7 +218,8 @@ theorem prepareTimed_bound (c : Prices) (E : Listing C) (letter : Fin n → P �
     (prepareTimed C p c E letter).2 ≤
       34 + 2 * PositionDirectory.scanUnit c.preparation.directory + 2 * scanUnit c.tag +
         2 * edgeBudget c +
-        (c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) *
+        (c.preparation.vertices.base.arrays.reserveCell +
+          c.preparation.vertices.base.arrays.push + 19) *
           p.store.next +
         (5 + blockBudget c * (programStateList p).length) * moveVolume C E := by
   have hp := OriginParentOffsets.prepareTimed_bound C p c.preparation c.tag E letter
@@ -236,20 +237,23 @@ theorem compiled_prepareTimed_linear (c : Prices) (f : Input P (CoalitionCode Ag
     (prepareTimed C (compileInput f) c E letter).2 ≤
       34 + 2 * PositionDirectory.scanUnit c.preparation.directory + 2 * scanUnit c.tag +
         2 * edgeBudget c +
-        (2 * (c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) +
+        (2 * (c.preparation.vertices.base.arrays.reserveCell +
+          c.preparation.vertices.base.arrays.push + 19) +
           5 + 4 * blockBudget c) * inputNodeCount f * moveVolume C E := by
   have h := prepareTimed_bound C (compileInput f) c E letter
   rw [ACGFiniteEnumerationSize.programStateList_length] at h
   have hq := compileInput_linear_states f
   have hr : (compileInput f).store.next ≤ 2 * inputNodeCount f := by omega
   have hmr := Nat.mul_le_mul_left
-    (c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) hr
+    (c.preparation.vertices.base.arrays.reserveCell +
+      c.preparation.vertices.base.arrays.push + 19) hr
   have hmq := Nat.mul_le_mul_right (moveVolume C E)
     (Nat.add_le_add_left (Nat.mul_le_mul_left (blockBudget c) hq) 5)
   have hN := inputNodeCount_pos f
   have hT := OriginOccurrenceIndex.one_le_moveVolume C E
   have hp := Nat.mul_le_mul_left
-    ((c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) *
+    ((c.preparation.vertices.base.arrays.reserveCell +
+      c.preparation.vertices.base.arrays.push + 19) *
       (2 * inputNodeCount f)) hT
   have ht := Nat.mul_le_mul_right (moveVolume C E) (Nat.mul_le_mul_left 5 hN)
   simp only [Nat.mul_one] at hp ht

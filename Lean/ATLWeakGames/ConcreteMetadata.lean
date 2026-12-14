@@ -204,7 +204,8 @@ theorem prepareTimed_graph :
       (ConcreteAdjacency.prepareTimed C p h model c keyPrices equal d tagPrice adj labels).1 := rfl
 
 theorem prepareTimed_metadata_size :
-    (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels cap).1.metadata.size =
+    (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels
+      cap).1.metadata.size =
       (OriginCanonical.vertices C (MaskProgram.erased p) (ConcreteModel.referenceListing C)
         (fun s x => (labels s x).1)).length := by
   rw [(prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels cap).1.size_ok,
@@ -212,13 +213,18 @@ theorem prepareTimed_metadata_size :
 
 theorem prepareTimed_nondecreasing
     (hcap : ∀ q, programRank (MaskProgram.erased p) q ≤ cap)
-    (i j : Fin (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels cap).1.graph.vertexCount)
+    (i j : Fin (prepareTimed C p h model c keyPrices equal d tagPrice adj m
+      copyCell labels cap).1.graph.vertexCount)
     (he : j.val ∈ IndexedAdjacency.read
-      (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels cap).1.graph.rows i) :
-    (read C p (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels cap).1 i).colour ≤
-      (read C p (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels cap).1 j).colour := by
+      (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell
+        labels cap).1.graph.rows i) :
+    (read C p (prepareTimed C p h model c keyPrices equal d tagPrice adj m
+      copyCell labels cap).1 i).colour ≤
+      (read C p (prepareTimed C p h model c keyPrices equal d tagPrice adj m
+        copyCell labels cap).1 j).colour := by
   obtain ⟨v, w, hv, hw, hedge⟩ :=
-    (ConcreteAdjacency.prepareTimed_correspondence C p h model c keyPrices equal d tagPrice adj labels i j.val).mp he
+    (ConcreteAdjacency.prepareTimed_correspondence C p h model c keyPrices
+      equal d tagPrice adj labels i j.val).mp he
   rw [read_erased C p _ i v hv, read_erased C p _ j w hw]
   exact priority_nondecreasing _ _ cap hcap _ _
     (OriginArena.edge_ranked C (MaskProgram.erased p) (fun s x => (labels s x).1) hedge)
@@ -227,13 +233,16 @@ theorem prepareTimed_cost :
     (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels cap).2 =
       (ConcreteAdjacency.prepareTimed C p h model c keyPrices equal d tagPrice adj labels).2 +
         7 + OriginMetadata.rankUnit m * p.store.next + OriginMetadata.mapUnit m copyCell *
-        (ConcreteAdjacency.prepareTimed C p h model c keyPrices equal d tagPrice adj labels).1.vertexCount := by
+        (ConcreteAdjacency.prepareTimed C p h model c keyPrices equal d tagPrice
+          adj labels).1.vertexCount := by
   simp only [prepareTimed, assembleTimed_cost, rankTimed_cost]
   ring
 
 theorem compiled_prepareTimed_additional (f : Input P (Mask a)) :
-    (prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj m copyCell labels cap).2 ≤
-      (ConcreteAdjacency.prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj labels).2 +
+    (prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj
+      m copyCell labels cap).2 ≤
+      (ConcreteAdjacency.prepareTimed C (compileInput f) h model c keyPrices
+        equal d tagPrice adj labels).2 +
         OriginMetadata.extraConstant m copyCell +
         OriginMetadata.extraCoefficient m copyCell * inputNodeCount f * volume C := by
   have hv := ConcreteAdjacency.prepareTimed_vertexCount_bound C (compileInput f)
@@ -246,7 +255,8 @@ theorem compiled_prepareTimed_additional (f : Input P (Mask a)) :
       92 * inputNodeCount f * volume C + 2 := by nlinarith
   have hvm := Nat.mul_le_mul_left (OriginMetadata.mapUnit m copyCell) hv'
   have hrm := Nat.mul_le_mul_left (OriginMetadata.rankUnit m) hr
-  have hrt := Nat.mul_le_mul_left (OriginMetadata.rankUnit m * (2 * inputNodeCount f)) (one_le_volume C)
+  have hrt := Nat.mul_le_mul_left (OriginMetadata.rankUnit m * (2 * inputNodeCount f))
+    (one_le_volume C)
   simp only [Nat.mul_one] at hrt
   rw [prepareTimed_cost]
   unfold OriginMetadata.extraConstant OriginMetadata.extraCoefficient
@@ -254,15 +264,18 @@ theorem compiled_prepareTimed_additional (f : Input P (Mask a)) :
 
 theorem compiled_prepareTimed_bound (f : Input P (Mask a))
     (k : Nat) (hk : ∀ s x, (labels s x).2 ≤ k) :
-    (prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj m copyCell labels cap).2 ≤
+    (prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj
+      m copyCell labels cap).2 ≤
       48 + 2 * (PositionDirectory.scanUnit d + ParentOffsets.scanUnit tagPrice) +
         2 * ConcreteEdges.edgeBudget a d + 2 * adj.initCell + 4 * IndexedAdjacency.edgeUnit adj +
         OriginMetadata.extraConstant m copyCell +
         (2 * (c.reserveCell + c.push + 19) + 10 +
           4 * ConcreteAdjacency.blockBudget c keyPrices equal a k d tagPrice adj +
           OriginMetadata.extraCoefficient m copyCell) * inputNodeCount f * volume C := by
-  have ha := ConcreteAdjacency.compiled_prepareTimed_bound C h model c keyPrices equal d tagPrice adj labels f k hk
-  have hm := compiled_prepareTimed_additional C h model c keyPrices equal d tagPrice adj m copyCell labels cap f
+  have ha := ConcreteAdjacency.compiled_prepareTimed_bound C h model c keyPrices
+    equal d tagPrice adj labels f k hk
+  have hm := compiled_prepareTimed_additional C h model c keyPrices equal d
+    tagPrice adj m copyCell labels cap f
   nlinarith
 
 end ATLWeakGames.ConcreteMetadata

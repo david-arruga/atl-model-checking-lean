@@ -117,7 +117,8 @@ theorem prepareTimed_cost {m : Prices} {r : Radices a} (c : IndexedProgram.Array
     (prepareTimed c subtract source).2 =
       (masksTimed m a).2 + (rowsTimed c subtract source (masksTimed m a).1).2 +
         (c.reserveCell + c.push + 7) * 2 ^ a + 5 := by
-  simp only [prepareTimed, CoalitionListViews.masksTimed_cost, DenseInputTable.fillTimed_cost, rowsTimed_length,
+  simp only [prepareTimed, CoalitionListViews.masksTimed_cost,
+    DenseInputTable.fillTimed_cost, rowsTimed_length,
     masksTimed_length, source.size_eq]
   ring
 

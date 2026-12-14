@@ -54,7 +54,8 @@ variable (adj : IndexedAdjacency.Prices) (m : IndexedProgram.ArrayPrices) (copyC
 variable (pred deg : IndexedAdjacency.Prices) (labels : Fin n → P → Bool × Nat)
 
 def prepareTimed : Bundle C p (fun s x => (labels s x).1) × Nat :=
-  let x := ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels
+  let x := ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice
+    adj m copyCell labels
   let y := IndexedSolverData.prepareTimed pred deg x.1.values.graph.rows (rows_bounded C p x.1)
   (⟨x.1, y.1, IndexedSolverData.prepareTimed_multiplicity _ _ _ _,
     IndexedSolverData.prepareTimed_degree _ _ _ _, IndexedSolverData.prepareTimed_bounded _ _ _ _⟩,
@@ -62,37 +63,47 @@ def prepareTimed : Bundle C p (fun s x => (labels s x).1) × Nat :=
 
 theorem prepareTimed_game :
     (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell pred deg labels).1.game =
-      (ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels).1 := rfl
+      (ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice
+        adj m copyCell labels).1 := rfl
 
 theorem constructed_mass :
-    IndexedRowMass.mass (ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels).1.values.graph.rows =
+    IndexedRowMass.mass (ConcreteCapped.prepareTimed C p h model c keyPrices
+      equal d tagPrice adj m copyCell labels).1.values.graph.rows =
       (ConcreteEdges.prepareTimed C p h model c keyPrices equal d tagPrice labels).1.2.length :=
   IndexedRowMass.prepareTimed_mass adj _ _ _
 
 /-- The predecessor lists have one entry per emitted edge occurrence, including repetitions. -/
 theorem prepared_pred_mass :
-    IndexedRowMass.mass (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell pred deg labels).1.data.predecessors =
+    IndexedRowMass.mass (prepareTimed C p h model c keyPrices equal d tagPrice
+      adj m copyCell pred deg labels).1.data.predecessors =
       (ConcreteEdges.prepareTimed C p h model c keyPrices equal d tagPrice labels).1.2.length := by
-  let b := (ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels).1
+  let b := (ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice
+    adj m copyCell labels).1
   exact (PredecessorMass.prepare_mass pred deg b.values.graph.rows (rows_bounded C p b)).trans
     (constructed_mass C p h model c keyPrices equal d tagPrice adj m copyCell labels)
 
 theorem prepareTimed_cost :
     (prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell pred deg labels).2 =
-      (ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels).2 + 4 +
+      (ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice
+        adj m copyCell labels).2 + 4 +
         vertexUnit pred deg *
-          (ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice adj m copyCell labels).1.values.graph.vertexCount +
-        arcUnit pred * (ConcreteEdges.prepareTimed C p h model c keyPrices equal d tagPrice labels).1.2.length := by
+          (ConcreteCapped.prepareTimed C p h model c keyPrices equal d tagPrice
+            adj m copyCell labels).1.values.graph.vertexCount +
+        arcUnit pred * (ConcreteEdges.prepareTimed C p h model c keyPrices
+          equal d tagPrice labels).1.2.length := by
   simp only [prepareTimed, IndexedSolverData.prepareTimed_cost, constructed_mass]
   ring
 
 theorem compiled_prepareTimed_additional (f : Input P (Mask a)) :
-    (prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj m copyCell pred deg labels).2 ≤
-      (ConcreteCapped.prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj m copyCell labels).2 +
+    (prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj
+      m copyCell pred deg labels).2 ≤
+      (ConcreteCapped.prepareTimed C (compileInput f) h model c keyPrices equal
+        d tagPrice adj m copyCell labels).2 +
         OriginSolverData.extraConstant pred deg +
         OriginSolverData.extraCoefficient pred deg * inputNodeCount f * volume C := by
   have hv := Nat.mul_le_mul_left (vertexUnit pred deg)
-    (ConcreteCapped.compiled_vertexCount_bound C h model c keyPrices equal d tagPrice adj m copyCell labels f)
+    (ConcreteCapped.compiled_vertexCount_bound C h model c keyPrices equal d
+      tagPrice adj m copyCell labels f)
   have he := Nat.mul_le_mul_left (arcUnit pred)
     (ConcreteEdges.compiled_prepareTimed_length C h model f c keyPrices equal d tagPrice labels)
   rw [prepareTimed_cost]
@@ -101,7 +112,8 @@ theorem compiled_prepareTimed_additional (f : Input P (Mask a)) :
 
 theorem compiled_prepareTimed_bound (f : Input P (Mask a))
     (k : Nat) (hk : ∀ s x, (labels s x).2 ≤ k) :
-    (prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj m copyCell pred deg labels).2 ≤
+    (prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice adj
+      m copyCell pred deg labels).2 ≤
       51 + 2 * (PositionDirectory.scanUnit d + ParentOffsets.scanUnit tagPrice) +
         2 * ConcreteEdges.edgeBudget a d + 2 * adj.initCell + 4 * IndexedAdjacency.edgeUnit adj +
         OriginMetadata.extraConstant m copyCell + OriginSolverData.extraConstant pred deg +
@@ -109,8 +121,10 @@ theorem compiled_prepareTimed_bound (f : Input P (Mask a))
           4 * ConcreteAdjacency.blockBudget c keyPrices equal a k d tagPrice adj +
           OriginMetadata.extraCoefficient m copyCell + 2 * RankCap.scanUnit m +
           OriginSolverData.extraCoefficient pred deg) * inputNodeCount f * volume C := by
-  have hc := ConcreteCapped.compiled_prepareTimed_bound C h model c keyPrices equal d tagPrice adj m copyCell labels f k hk
-  have hx := compiled_prepareTimed_additional C h model c keyPrices equal d tagPrice adj m copyCell pred deg labels f
+  have hc := ConcreteCapped.compiled_prepareTimed_bound C h model c keyPrices
+    equal d tagPrice adj m copyCell labels f k hk
+  have hx := compiled_prepareTimed_additional C h model c keyPrices equal d
+    tagPrice adj m copyCell pred deg labels f
   nlinarith
 
 end ATLWeakGames.ConcreteSolverData

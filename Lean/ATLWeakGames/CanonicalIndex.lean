@@ -68,7 +68,8 @@ def numberedVerticesTimed (c : CanonicalConstruction.Prices) (E : Listing C)
 omit [DecidableEq S] in
 theorem numberedVerticesTimed_erase (c : CanonicalConstruction.Prices) (E : Listing C)
     (letter : S → P → Bool) :
-    (numberedVerticesTimed C p c E letter).1.map Prod.snd = OriginCanonical.vertices C p E letter := by
+    (numberedVerticesTimed C p c E letter).1.map Prod.snd =
+      OriginCanonical.vertices C p E letter := by
   simp only [numberedVerticesTimed, OriginOccurrenceIndex.numberFromTimed_erase,
     CanonicalConstruction.verticesTimed_value]
 
@@ -76,7 +77,8 @@ theorem numberedVerticesTimed_bound (c : CanonicalConstruction.Prices) (E : List
     (letter : S → P → Bool) :
     (numberedVerticesTimed C p c E letter).2 ≤
       24 + (c.base.arrays.reserveCell + c.base.arrays.push + 19) * p.store.next +
-        (5 + (CanonicalConstruction.stateBudget c + 326) * (programStateList p).length) * moveVolume C E := by
+        (5 + (CanonicalConstruction.stateBudget c + 326) * (programStateList
+          p).length) * moveVolume C E := by
   have hc := CanonicalConstruction.verticesTimed_bound C p c E letter
   have hl := CanonicalConstruction.verticesTimed_length C p c E letter
   simp only [numberedVerticesTimed, OriginOccurrenceIndex.numberFromTimed_cost]

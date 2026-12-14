@@ -8,7 +8,7 @@ are excluded from every layer, including the seed layer.
 -/
 namespace ATLWeakGames.RelativeAttractorRanks
 
-open Classical RelativeAttractor
+open RelativeAttractor
 
 variable {X : Type} (E : X → X → Prop) (owner : X → Bool) (player : Bool)
 variable (active : X → Prop) (seeds : List X)
@@ -50,7 +50,8 @@ theorem layer_region (k : Nat) (i : X) (hi : Layer E owner player active seeds k
   | succ k ih =>
       rcases hi with hs | hp
       · exact region_seed E owner player active seeds i hs.1 hs.2
-      · exact region_closed E owner player active seeds i (pre_mono E owner player active _ _ ih i hp)
+      · exact region_closed E owner player active seeds i (pre_mono E owner
+          player active _ _ ih i hp)
 
 theorem list_layer_bound (xs : List X) (P : X → Prop)
     (h : ∀ i ∈ xs, P i → ∃ k, Layer E owner player active seeds k i) :
@@ -88,8 +89,9 @@ theorem region_iff_layer (vertices : List X) (hv : ∀ i, i ∈ vertices) (i : X
         exact ⟨k + 1, Or.inr ⟨hj.1, Or.inr ⟨ho, fun t he ha => hk t (hv t) ⟨he, ha⟩⟩⟩⟩
   · rintro ⟨k, hk⟩; exact layer_region E owner player active seeds k i hk
 
-noncomputable def rank (i : X) : Nat :=
-  if h : ∃ k, Layer E owner player active seeds k i then Nat.find h else 0
+noncomputable def rank (i : X) : Nat := by
+  classical
+  exact if h : ∃ k, Layer E owner player active seeds k i then Nat.find h else 0
 
 theorem rank_layer (i : X) (h : ∃ k, Layer E owner player active seeds k i) :
     Layer E owner player active seeds (rank E owner player active seeds i) i := by

@@ -195,7 +195,8 @@ theorem parents_semantic_spec (tagPrice : Nat) (letter : Fin n → P → Bool)
   intro e he
   have hm : mapEntry (erase C p) e ∈
       (scanTimed tagPrice (OriginParentOffsets.kind C (MaskProgram.erased p)) empty 0
-        (OriginCanonical.vertices C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter)).1 := by
+        (OriginCanonical.vertices C (MaskProgram.erased p)
+          (ConcreteModel.referenceListing C) letter)).1 := by
     rw [← hx, ← parents_erasure C p tagPrice xs]
     exact List.mem_map.mpr ⟨e, he, rfl⟩
   have hp := OriginParentOffsets.scan_parent_spec C (MaskProgram.erased p) tagPrice
@@ -225,7 +226,8 @@ theorem stateTimed_vertices (c : IndexedProgram.ArrayPrices) (keyPrices : MixedR
 
 theorem stateTimed_directory_size (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
     (equal : Nat) (d : PositionDirectory.Prices) (read : Fin n → P → Bool × Nat) :
-    (stateTimed C p h model c keyPrices equal d read).1.directory.data.size = n * (2 * p.store.next) :=
+    (stateTimed C p h model c keyPrices equal d read).1.directory.data.size =
+      n * (2 * p.store.next) :=
   (stateTimed C p h model c keyPrices equal d read).1.directory.size_ok
 
 def prepareTimed (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
@@ -248,18 +250,21 @@ theorem prepareTimed_erase (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRa
       (prepareTimed C p h model c keyPrices equal d tagPrice read).1.1.vertices :=
   scanTimed_erase tagPrice (kind C p) empty 0 _
 
-theorem prepareTimed_entries_erasure (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
+theorem prepareTimed_entries_erasure (c : IndexedProgram.ArrayPrices) (keyPrices :
+    MixedRadix.Prices)
     (equal : Nat) (d : PositionDirectory.Prices) (tagPrice : Nat) (read : Fin n → P → Bool × Nat) :
     (prepareTimed C p h model c keyPrices equal d tagPrice read).1.2.map (mapEntry (erase C p)) =
       (scanTimed tagPrice (OriginParentOffsets.kind C (MaskProgram.erased p)) empty 0
         (OriginCanonical.vertices C (MaskProgram.erased p) (ConcreteModel.referenceListing C)
           (fun s x => (read s x).1))).1 := by
-  simp only [prepareTimed, parents_erasure, stateTimed_vertices, ConcreteVertices.verticesTimed_erasure]
+  simp only [prepareTimed, parents_erasure, stateTimed_vertices,
+    ConcreteVertices.verticesTimed_erasure]
 
 theorem prepareTimed_parent_spec (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
     (equal : Nat) (d : PositionDirectory.Prices) (tagPrice : Nat) (read : Fin n → P → Bool × Nat) :
     ∀ e ∈ (prepareTimed C p h model c keyPrices equal d tagPrice read).1.2,
-      (prepareTimed C p h model c keyPrices equal d tagPrice read).1.1.vertices[e.address]? = some e.value ∧
+      (prepareTimed C p h model c keyPrices equal d tagPrice read).1.1.vertices[e.address]? =
+        some e.value ∧
       e.parentRef.map (fun r => erase C p r.2) =
         OriginParentOffsets.parentVertex C (MaskProgram.erased p) (erase C p e.value) ∧
       ∀ i v, e.parentRef = some (i, v) → i < e.address ∧
@@ -278,7 +283,8 @@ theorem prepareTimed_covers (c : IndexedProgram.ArrayPrices) (keyPrices : MixedR
     (equal : Nat) (d : PositionDirectory.Prices) (tagPrice : Nat) (read : Fin n → P → Bool × Nat)
     (w : OriginArena.Vertex C (MaskProgram.erased p))
     (hw : OriginArena.Valid C (MaskProgram.erased p) (fun s x => (read s x).1) w) :
-    ∃ e ∈ (prepareTimed C p h model c keyPrices equal d tagPrice read).1.2, erase C p e.value = w := by
+    ∃ e ∈ (prepareTimed C p h model c keyPrices equal d tagPrice read).1.2,
+      erase C p e.value = w := by
   have hm := (OriginCanonical.mem_vertices_iff_valid C (MaskProgram.erased p)
     (ConcreteModel.referenceListing C) (fun s x => (read s x).1) w).mpr hw
   rw [← prepareTimed_vertices C p h model c keyPrices equal d tagPrice read,
@@ -310,7 +316,8 @@ theorem prepareTimed_bound (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRa
     (PositionDirectory.scanUnit d + ParentOffsets.scanUnit tagPrice) hl
   have ha := Nat.mul_le_mul_left d.initCell
     (Nat.mul_le_mul_right (2 * p.store.next) (states_le_volume C))
-  simp only [prepareTimed, stateTimed, PositionDirectory.prepareTimed_cost, scanTimed_cost, blockBudget]
+  simp only [prepareTimed, stateTimed, PositionDirectory.prepareTimed_cost,
+    scanTimed_cost, blockBudget]
   nlinarith
 
 theorem compiled_prepareTimed_bound (f : Input P (Mask a))

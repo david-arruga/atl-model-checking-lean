@@ -21,12 +21,15 @@ theorem initial_safe (r : CounterPropagation.Prices) (l : IndexedAdjacency.Price
     (b : OriginSolverData.Bundle C p E letter) :
     Safe b.game.values.graph.rows (OriginPropagation.owner C p b)
       (⟨(OriginPropagation.initTimed C p r.queue b).1.state,
-        (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1⟩ : LabelledPropagation.State _) := by
+        (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1⟩ :
+          LabelledPropagation.State _) := by
   have hempty : ∀ q i, ¬ Region
       (⟨(OriginPropagation.initTimed C p r.queue b).1.state,
-        (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1⟩ : LabelledPropagation.State _) q i := by
+        (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1⟩ :
+          LabelledPropagation.State _) q i := by
     intro q i hi
-    change PhaseLabels.read (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1 i = some q at hi
+    change PhaseLabels.read (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1 i =
+      some q at hi
     rw [PhaseLabels.read_empty] at hi
     cases hi
   refine ⟨OriginPersistentAttractor.initial_boundary C p r.queue b,
@@ -74,7 +77,8 @@ theorem runTimed_opponent_successor (g : PriorityBuckets.Prices) (r : CounterPro
     (i : Fin b.game.values.graph.vertexCount)
     (hi : Region (OriginLabelledSchedule.runTimed C p g r l b).1 player i)
     (ho : OriginPropagation.owner C p b i ≠ player)
-    (j : Fin b.game.values.graph.vertexCount) (he : (ConstructedWeakGame.game C p b.game).arena.E i j) :
+    (j : Fin b.game.values.graph.vertexCount) (he :
+      (ConstructedWeakGame.game C p b.game).arena.E i j) :
     Region (OriginLabelledSchedule.runTimed C p g r l b).1 player j :=
   (runTimed_closed C p g r l b player i hi).2 ho j he
 

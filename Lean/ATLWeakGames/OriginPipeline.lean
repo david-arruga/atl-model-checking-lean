@@ -158,7 +158,8 @@ theorem compiled_runTimed_unit_linear (f : Input P (CoalitionCode Agt))
     (E : Listing C) (letter : Fin n → P → Bool) :
     (runTimed C (compileInput f) unitPrices E letter).2 ≤
       801 + 52047 * inputNodeCount f * moveVolume C E := by
-  simpa only [unit_constant, unit_coefficient] using compiled_runTimed_linear C unitPrices f E letter
+  simpa only [unit_constant, unit_coefficient] using
+    compiled_runTimed_linear C unitPrices f E letter
 
 theorem compiled_correct_cost (c : Prices) (f : Input P (CoalitionCode Agt))
     (E : Listing C) (letter : Fin n → P → Bool)
@@ -166,7 +167,8 @@ theorem compiled_correct_cost (c : Prices) (f : Input P (CoalitionCode Agt))
     let result := runTimed C (compileInput f) c E letter
     (result.1 = true ↔ models C C.s0 (inputMeaning decodeCoal f)) ∧
       result.2 ≤ constant c + coefficient c * inputNodeCount f * moveVolume C E :=
-  ⟨compiled_runTimed_true_iff_models C c f E letter hletter, compiled_runTimed_linear C c f E letter⟩
+  ⟨compiled_runTimed_true_iff_models C c f E letter hletter,
+    compiled_runTimed_linear C c f E letter⟩
 
 theorem compiled_unit_correct_cost (f : Input P (CoalitionCode Agt))
     (E : Listing C) (letter : Fin n → P → Bool)

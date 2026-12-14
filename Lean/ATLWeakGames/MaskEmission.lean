@@ -111,7 +111,8 @@ def collectTimed : Schema P (Mask a) Ref → List (Atom (Mask a) (ProgramState p
 theorem collectTimed_eq (d : Schema P (Mask a) Ref) :
     collectTimed p d = PreparedOrigin.schemaAtomsTimed 4 (resolveRef p) d := by
   induction d <;>
-    simp_all only [collectTimed, PreparedOrigin.schemaAtomsTimed, resolveTimed_value, resolveTimed_cost]
+    simp_all only [collectTimed, PreparedOrigin.schemaAtomsTimed, resolveTimed_value,
+      resolveTimed_cost]
 
 theorem collectTimed_value (d : Schema P (Mask a) Ref) :
     (collectTimed p d).1 = schemaAtomList (resolveRef p) d := by

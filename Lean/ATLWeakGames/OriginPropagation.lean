@@ -29,7 +29,8 @@ def owner (b : OriginSolverData.Bundle C p E letter)
     (i : Fin b.game.values.graph.vertexCount) : Bool :=
   (OriginMetadata.read C p b.game.values i).owner
 
-def initTimed (q : WorkQueue.Prices) (b : OriginSolverData.Bundle C p E letter) : Ready C p b × Nat :=
+def initTimed (q : WorkQueue.Prices) (b : OriginSolverData.Bundle C p E letter) :
+    Ready C p b × Nat :=
   let r := WorkQueue.emptyTimed q b.game.values.graph.vertexCount
   (⟨⟨r.1, b.data.degrees⟩, by
       intro i
@@ -58,7 +59,8 @@ def runTimed (c : CounterPropagation.Prices) (player : Bool)
   let r := CounterPropagation.runTimed c (owner C p b) player b.data.predecessors b.bounded_ok
     (b.game.values.graph.vertexCount - s.state.queue.cursor) s.state
   (⟨r.1, CounterPropagation.runTimed_invariant c (owner C p b) player
-      b.game.values.graph.rows b.data.predecessors b.bounded_ok b.multiplicity_ok _ s.state s.correct⟩,
+      b.game.values.graph.rows b.data.predecessors b.bounded_ok b.multiplicity_ok
+        _ s.state s.correct⟩,
     r.2 + 1)
 
 theorem runTimed_exhausted (c : CounterPropagation.Prices) (player : Bool)
@@ -66,7 +68,8 @@ theorem runTimed_exhausted (c : CounterPropagation.Prices) (player : Bool)
     (runTimed C p c player b s).1.state.queue.cursor =
       (runTimed C p c player b s).1.state.queue.items.size := by
   have h := WorkQueue.cursor_le s.state.queue
-  exact CounterPropagation.runTimed_exhausted c (owner C p b) player _ b.bounded_ok _ s.state (by omega)
+  exact CounterPropagation.runTimed_exhausted c (owner C p b) player _ b.bounded_ok _ s.state
+    (by omega)
 
 theorem runTimed_zero_iff (c : CounterPropagation.Prices) (player : Bool)
     (b : OriginSolverData.Bundle C p E letter) (s : Ready C p b)
@@ -82,14 +85,16 @@ theorem runTimed_cost (c : CounterPropagation.Prices) (player : Bool)
       CounterPropagation.vertexUnit c * b.game.values.graph.vertexCount +
       CounterPropagation.arcUnit c * IndexedRowMass.mass b.data.predecessors := by
   have h := CounterPropagation.runTimed_cost c (owner C p b) player
-    b.data.predecessors b.bounded_ok (b.game.values.graph.vertexCount - s.state.queue.cursor) s.state
+    b.data.predecessors b.bounded_ok (b.game.values.graph.vertexCount -
+      s.state.queue.cursor) s.state
   change _ + 1 ≤ _
   omega
 
 theorem prepared_pred_mass (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (pred deg : IndexedAdjacency.Prices)
     (E : Listing C) (letter : Fin n → P → Bool) :
-    IndexedRowMass.mass (OriginSolverData.prepareTimed C p c a m copyCell pred deg E letter).1.data.predecessors =
+    IndexedRowMass.mass (OriginSolverData.prepareTimed C p c a m copyCell pred
+      deg E letter).1.data.predecessors =
       (OriginIndexedEdges.prepareTimed C p c E letter).1.2.length := by
   let b := (CappedOrigin.prepareTimed C p c a m copyCell E letter).1
   exact (PredecessorMass.prepare_mass pred deg b.values.graph.rows
@@ -100,21 +105,25 @@ theorem compiled_runTimed_linear (c : OriginEdgeTargets.Prices) (a : IndexedAdja
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (pred deg : IndexedAdjacency.Prices)
     (r : CounterPropagation.Prices) (player : Bool) (f : Input P (CoalitionCode Agt))
     (E : Listing C) (letter : Fin n → P → Bool)
-    (s : Ready C (compileInput f) (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1) :
+    (s : Ready C (compileInput f) (OriginSolverData.prepareTimed C
+      (compileInput f) c a m copyCell pred deg E letter).1) :
     (runTimed C (compileInput f) r player _ s).2 ≤
-      WorkQueue.popUnit r.queue + 3 + 2 * CounterPropagation.vertexUnit r + 4 * CounterPropagation.arcUnit r +
+      WorkQueue.popUnit r.queue + 3 + 2 * CounterPropagation.vertexUnit
+        r + 4 * CounterPropagation.arcUnit r +
       (92 * CounterPropagation.vertexUnit r + 440 * CounterPropagation.arcUnit r) *
         inputNodeCount f * moveVolume C E := by
   have h := runTimed_cost C (compileInput f) r player _ s
   rw [prepared_pred_mass] at h
   have hv := CanonicalConstruction.verticesTimed_length C (compileInput f)
     c.preparation.vertices E letter
-  rw [CanonicalConstruction.verticesTimed_value, ACGFiniteEnumerationSize.programStateList_length] at hv
+  rw [CanonicalConstruction.verticesTimed_value,
+    ACGFiniteEnumerationSize.programStateList_length] at hv
   have hq := compileInput_linear_states f
   have hvq := Nat.mul_le_mul_right (moveVolume C E) (Nat.mul_le_mul_left 23 hq)
   have hv' : (OriginCanonical.vertices C (compileInput f) E letter).length ≤
       92 * inputNodeCount f * moveVolume C E + 2 := by nlinarith
-  have hvc : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount =
+  have hvc : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell
+    pred deg E letter).1.game.values.graph.vertexCount =
       (OriginCanonical.vertices C (compileInput f) E letter).length :=
     OriginAdjacency.prepareTimed_vertexCount C (compileInput f) c a E letter
   rw [hvc] at h

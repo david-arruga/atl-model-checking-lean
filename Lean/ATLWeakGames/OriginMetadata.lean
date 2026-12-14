@@ -176,7 +176,8 @@ theorem compiled_prepareTimed_additional (c : OriginEdgeTargets.Prices)
         extraCoefficient m copyCell * inputNodeCount f * moveVolume C E := by
   have hv := CanonicalConstruction.verticesTimed_length C (compileInput f)
     c.preparation.vertices E letter
-  rw [CanonicalConstruction.verticesTimed_value, ACGFiniteEnumerationSize.programStateList_length] at hv
+  rw [CanonicalConstruction.verticesTimed_value,
+    ACGFiniteEnumerationSize.programStateList_length] at hv
   have hq := compileInput_linear_states f
   have hr : (compileInput f).store.next ≤ 2 * inputNodeCount f := by omega
   have hvq := Nat.mul_le_mul_right (moveVolume C E) (Nat.mul_le_mul_left 23 hq)
@@ -195,10 +196,12 @@ theorem compiled_prepareTimed_linear (c : OriginEdgeTargets.Prices)
     (a : IndexedAdjacency.Prices) (m : IndexedProgram.ArrayPrices) (copyCell : Nat)
     (f : Input P (CoalitionCode Agt)) (E : Listing C) (letter : Fin n → P → Bool) (cap : Nat) :
     (prepareTimed C (compileInput f) c a m copyCell E letter cap).2 ≤
-      47 + 2 * PositionDirectory.scanUnit c.preparation.directory + 2 * ParentOffsets.scanUnit c.tag +
+      47 + 2 * PositionDirectory.scanUnit
+        c.preparation.directory + 2 * ParentOffsets.scanUnit c.tag +
         2 * OriginIndexedEdges.edgeBudget c + 2 * a.initCell + 4 * IndexedAdjacency.edgeUnit a +
         extraConstant m copyCell +
-        (2 * (c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) +
+        (2 * (c.preparation.vertices.base.arrays.reserveCell +
+          c.preparation.vertices.base.arrays.push + 19) +
           5 + 4 * OriginAdjacency.blockBudget c a + extraCoefficient m copyCell) *
           inputNodeCount f * moveVolume C E := by
   have ha := OriginAdjacency.compiled_prepareTimed_linear C c a f E letter

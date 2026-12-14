@@ -218,7 +218,8 @@ theorem prepareTimed_unit_linear {raw : TransitionDirectory.Raw (Fin n) a n}
     (h : TransitionDirectoryCGS.Represents C raw) (E : Listing C) :
     (CoalitionViewDirectory.prepareTimed unitPrices ⟨1, 1, 1⟩ 1 raw).2 ≤
       3 + (28 + 17 * a + (51 + 32 * a) * 2 ^ a) * moveVolume C E := by
-  have hp := CoalitionViewDirectory.prepareTimed_unit_bound raw (CoalitionDirectoryCGS.rows_positive C h)
+  have hp := CoalitionViewDirectory.prepareTimed_unit_bound raw
+    (CoalitionDirectoryCGS.rows_positive C h)
   have hn := TransitionDirectoryCGS.state_count_le_mass C h
   rw [TransitionDirectoryCGS.mass_eq_moveVolume C h E] at hp hn
   have hm := Nat.mul_le_mul_left (28 + 17 * a) hn

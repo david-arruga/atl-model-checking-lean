@@ -39,7 +39,8 @@ theorem prepared_true_iff_models (f : Input (Fin k) (Mask a))
 theorem prepared_bound (f : Input (Fin k) (Mask a))
     (model : ConcreteModel.Table raw) (labels : DenseInputTable.Table cells) :
     (preparedTimed C c raw h cells (compileInput f) model labels).2 ≤
-      preparedConstant c a + preparedCoefficient c a * inputNodeCount f * ConcreteVertices.volume C := by
+      preparedConstant c a + preparedCoefficient c a * inputNodeCount
+        f * ConcreteVertices.volume C := by
   exact ConcreteDecision.prepared_bound C h model c.program c.keys c.equal c.directory
     c.tag c.adjacency c.metadata c.copyCell c.predecessors c.degrees
     (DenseInputTable.queryTimed c.inputLabels labels) c.buckets c.propagation c.labels c.initial

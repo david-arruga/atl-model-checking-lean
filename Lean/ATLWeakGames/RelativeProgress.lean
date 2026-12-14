@@ -30,7 +30,8 @@ theorem extension_strategy (vertices : List X) (hv : ∀ i, i ∈ vertices)
   have hex : ∀ i, ∃ j, E i j ∧ (W i → j = old i) ∧
       (Region E owner player active seeds i → owner i = player →
         active j ∧ Region E owner player active seeds j ∧
-          (i ∉ seeds → rank E owner player active seeds j < rank E owner player active seeds i)) := by
+          (i ∉ seeds → rank E owner player active seeds j <
+            rank E owner player active seeds i)) := by
     intro i
     by_cases hW : W i
     · exact ⟨old i, hlegal i, fun _ => rfl, fun hi _ =>
@@ -57,7 +58,8 @@ theorem follows_descent (vertices : List X) (hv : ∀ i, i ∈ vertices)
     (hi : Region E owner player active seeds (rho k)) (hn : rho k ∉ seeds)
     (ha : active (rho (k + 1))) :
     Region E owner player active seeds (rho (k + 1)) ∧
-      rank E owner player active seeds (rho (k + 1)) < rank E owner player active seeds (rho k) := by
+      rank E owner player active seeds (rho (k + 1)) <
+        rank E owner player active seeds (rho k) := by
   by_cases ho : owner (rho k) = player
   · rw [hf.2 k ho]
     exact ⟨(hs _ hi ho).2.1, (hs _ hi ho).2.2 hn⟩
@@ -83,12 +85,15 @@ theorem reaches_within_rank (vertices : List X) (hv : ∀ i, i ∈ vertices)
   | succ bound ih =>
       by_cases hn : rho 0 ∈ seeds
       · exact ⟨0, by omega, hn⟩
-      · have hd := follows_descent E owner player active seeds vertices hv sigma hs rho hf 0 hi hn (ha 1)
+      · have hd := follows_descent E owner player active seeds vertices hv
+          sigma hs rho hf 0 hi hn (ha 1)
         have hnext : rank E owner player active seeds (rho 1) ≤ bound := by
-          have hlt : rank E owner player active seeds (rho 1) < rank E owner player active seeds (rho 0) := hd.2
+          have hlt : rank E owner player active seeds (rho 1) <
+            rank E owner player active seeds (rho 0) := hd.2
           omega
         obtain ⟨t, ht, hm⟩ := ih (fun k => rho (k + 1))
-          (AttractorStrategies.follows_tail E owner player sigma rho hf) (fun k => ha (k + 1)) hd.1 hnext
+          (AttractorStrategies.follows_tail E owner player sigma rho hf)
+            (fun k => ha (k + 1)) hd.1 hnext
         exact ⟨t + 1, by omega, hm⟩
 
 theorem seeds_forever

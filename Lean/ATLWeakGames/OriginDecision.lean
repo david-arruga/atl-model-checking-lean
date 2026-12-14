@@ -39,7 +39,8 @@ theorem runTimed_true_iff_wins (g : PriorityBuckets.Prices) (r : CounterPropagat
     (l : IndexedAdjacency.Prices) (d : PositionDirectory.Prices)
     (b : OriginSolverData.Bundle C p E letter) :
     (runTimed C p g r l d b).1 = true ↔
-      WinningRegionAcc (ConstructedWeakGame.game C p b.game) (ConstructedWeakGame.initial C p b.game) := by
+      WinningRegionAcc (ConstructedWeakGame.game C p b.game)
+        (ConstructedWeakGame.initial C p b.game) := by
   rw [runTimed_value, option_true_iff, OriginWinning.label_true_iff_wins]
 
 theorem compiled_runTimed_iff_models (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
@@ -57,7 +58,8 @@ theorem prepared_runTimed_iff_models (c : OriginEdgeTargets.Prices) (a : Indexed
     (E : Listing C) (letter : Fin n → P → Bool)
     (hletter : ∀ s a, letter s a = true ↔ C.labeling s a) :
     (runTimed C (compileInput f) g r l d
-      (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1).1 = true ↔
+      (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred
+        deg E letter).1).1 = true ↔
         models C C.s0 (inputMeaning decodeCoal f) :=
   compiled_runTimed_iff_models C g r l d f
     (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1 hletter
@@ -91,7 +93,8 @@ theorem compiled_runTimed_unit_linear (c : OriginEdgeTargets.Prices) (a : Indexe
   have hc := runTimed_cost C (compileInput f) (OriginPrioritySchedule.prices ⟨1, 1, 1⟩ 1)
     (OriginPropagation.prices ⟨1, 1, 1, 1, 1⟩ ⟨1, 1, 1⟩ 1 1) ⟨1, 1, 1⟩ ⟨1, 1, 1, 1⟩
     (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1
-  have h := OriginLabelledSchedule.compiled_runTimed_unit_linear C c a m copyCell pred deg f E letter
+  have h := OriginLabelledSchedule.compiled_runTimed_unit_linear C c a m copyCell
+    pred deg f E letter
   dsimp only at hc
   omega
 

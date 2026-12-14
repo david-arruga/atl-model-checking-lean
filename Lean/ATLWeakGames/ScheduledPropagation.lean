@@ -28,7 +28,8 @@ theorem phaseTimed_priorityBound {n : Nat} (c : Prices) (owner : Fin n → Bool)
   intro i hi
   have ha : active s i := fun h => hi (phaseTimed_mono c owner player pred hp s seeds i h)
   have hb := hs i ha
-  have hn : colour i ≠ k := fun h => hi (phaseTimed_seed c owner player pred hp s seeds i (hseed i h))
+  have hn : colour i ≠ k := fun h => hi (phaseTimed_seed c owner player pred hp s seeds i
+    (hseed i h))
   omega
 
 theorem phasesTimed_exhaustive {n : Nat} (c : Prices) (owner : Fin n → Bool)
@@ -56,7 +57,8 @@ theorem phasesTimed_exhaustive {n : Nat} (c : Prices) (owner : Fin n → Bool)
 theorem generated_exhaustive {n B : Nat} (g : PriorityBuckets.Prices) (c : Prices)
     (owner : Fin n → Bool) (pred : IndexedAdjacency.Rows n) (hp : IndexedSolverData.Bounded pred)
     (colour : Fin n → Fin B) (s : State n) :
-    ∀ i, i ∈ (phasesTimed c owner pred hp (PrioritySchedule.prepareTimed g colour).1 s).1.queue.items.toList :=
+    ∀ i, i ∈ (phasesTimed c owner pred hp (PrioritySchedule.prepareTimed g
+      colour).1 s).1.queue.items.toList :=
   phasesTimed_exhaustive c owner pred hp (fun i => (colour i).val) B _
     (PrioritySchedule.prepareTimed_ordered g colour) s (fun i _ => (colour i).isLt)
 

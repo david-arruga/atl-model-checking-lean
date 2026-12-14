@@ -21,7 +21,8 @@ structure Ready (b : OriginSolverData.Bundle C p E letter) where
   correct : PersistentAttractor.Boundary b.game.values.graph.rows state
 
 theorem initial_boundary (q : WorkQueue.Prices) (b : OriginSolverData.Bundle C p E letter) :
-    PersistentAttractor.Boundary b.game.values.graph.rows (OriginPropagation.initTimed C p q b).1.state := by
+    PersistentAttractor.Boundary b.game.values.graph.rows
+      (OriginPropagation.initTimed C p q b).1.state := by
   refine ⟨(OriginPropagation.initTimed C p q b).1.correct, rfl, ?_⟩
   intro i _
   obtain ⟨j, he⟩ := b.game.total_ok i
@@ -41,7 +42,8 @@ theorem phaseTimed_relative_iff (c : CounterPropagation.Prices) (player : Bool)
     (b : OriginSolverData.Bundle C p E letter) (s : Ready C p b)
     (seeds : List (Fin b.game.values.graph.vertexCount)) (i : Fin b.game.values.graph.vertexCount) :
     (PersistentAttractor.active s.state i ∧
-      (SeededPropagation.markedTimed c.queue (phaseTimed C p c player b s seeds).1.state i).1 = true) ↔
+      (SeededPropagation.markedTimed c.queue (phaseTimed C p c player b s
+        seeds).1.state i).1 = true) ↔
     RelativeAttractor.Region (ConstructedWeakGame.game C p b.game).arena.E
       (OriginPropagation.owner C p b) player (PersistentAttractor.active s.state) seeds i := by
   rw [SeededPropagation.markedTimed_iff]
@@ -71,7 +73,8 @@ theorem phaseTimed_potential (c : CounterPropagation.Prices) (player : Bool)
     (b : OriginSolverData.Bundle C p E letter) (s : Ready C p b)
     (seeds : List (Fin b.game.values.graph.vertexCount)) :
     (phaseTimed C p c player b s seeds).2 +
-      PropagationAmortized.potential c b.data.predecessors (phaseTimed C p c player b s seeds).1.state ≤
+      PropagationAmortized.potential c b.data.predecessors (phaseTimed C p c
+        player b s seeds).1.state ≤
       WorkQueue.popUnit c.queue + 6 + (WorkQueue.requestUnit c.queue + 3) * seeds.length +
         PropagationAmortized.potential c b.data.predecessors s.state := by
   have h := PersistentAttractor.phaseTimed_potential c (OriginPropagation.owner C p b) player
@@ -110,30 +113,37 @@ theorem runScheduleTimed_cost (c : CounterPropagation.Prices)
     Nat.add_mul]
   omega
 
-theorem compiled_runScheduleTimed_linear (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
+theorem compiled_runScheduleTimed_linear (c : OriginEdgeTargets.Prices) (a :
+    IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (pred deg : IndexedAdjacency.Prices)
     (r : CounterPropagation.Prices) (f : Input P (CoalitionCode Agt))
     (E : Listing C) (letter : Fin n → P → Bool)
-    (qs : List (Bool × List (Fin (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount))) :
+    (qs : List (Bool × List (Fin (OriginSolverData.prepareTimed C
+      (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount))) :
     (runScheduleTimed C (compileInput f) r
       (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1 qs).2 ≤
       6 + 2 * OriginAttractor.vertexUnit r + 4 * CounterPropagation.arcUnit r +
-      (92 * OriginAttractor.vertexUnit r + 440 * CounterPropagation.arcUnit r) * inputNodeCount f * moveVolume C E +
+      (92 * OriginAttractor.vertexUnit r + 440 * CounterPropagation.arcUnit
+        r) * inputNodeCount f * moveVolume C E +
       (WorkQueue.popUnit r.queue + 8) * qs.length +
       (WorkQueue.requestUnit r.queue + 3) * PersistentAttractor.seedCount qs := by
   have h := runScheduleTimed_cost C (compileInput f) r
     (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1 qs
   rw [OriginPropagation.prepared_pred_mass] at h
-  have hv := CanonicalConstruction.verticesTimed_length C (compileInput f) c.preparation.vertices E letter
-  rw [CanonicalConstruction.verticesTimed_value, ACGFiniteEnumerationSize.programStateList_length] at hv
+  have hv := CanonicalConstruction.verticesTimed_length C (compileInput f)
+    c.preparation.vertices E letter
+  rw [CanonicalConstruction.verticesTimed_value,
+    ACGFiniteEnumerationSize.programStateList_length] at hv
   have hq := compileInput_linear_states f
   have hvq := Nat.mul_le_mul_right (moveVolume C E) (Nat.mul_le_mul_left 23 hq)
   have hv' : (OriginCanonical.vertices C (compileInput f) E letter).length ≤
       92 * inputNodeCount f * moveVolume C E + 2 := by nlinarith
-  have hvc : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount =
+  have hvc : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell
+    pred deg E letter).1.game.values.graph.vertexCount =
       (OriginCanonical.vertices C (compileInput f) E letter).length :=
     OriginAdjacency.prepareTimed_vertexCount C (compileInput f) c a E letter
-  have hvb : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount ≤
+  have hvb : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell
+    pred deg E letter).1.game.values.graph.vertexCount ≤
       92 * inputNodeCount f * moveVolume C E + 2 := by
     rw [hvc]
     exact hv'

@@ -20,7 +20,8 @@ def Safe {n : Nat} (out : IndexedAdjacency.Rows n) (owner : Fin n → Bool) (s :
   PersistentAttractor.Boundary out s.core ∧ Assigned s ∧
     PhaseRegionSafety.Guard (PropagationMembership.edge out) owner
       (PersistentAttractor.active s.core) (Region s) ∧
-    ∀ player, PhaseRegionSafety.ClosedFor (PropagationMembership.edge out) owner player (Region s player)
+    ∀ player, PhaseRegionSafety.ClosedFor (PropagationMembership.edge out) owner player
+      (Region s player)
 
 theorem region_disjoint {n : Nat} (s : State n) (p q : Bool) (i : Fin n)
     (hp : Region s p i) (hq : Region s q i) : p = q :=
@@ -80,15 +81,18 @@ theorem phase_region_iff (player : Bool) (s : State n)
 
 theorem phase_active_iff (player : Bool) (s : State n)
     (hs : PersistentAttractor.Boundary out s.core) (seeds : List (Fin n)) (i : Fin n) :
-    PersistentAttractor.active (LabelledAttractor.phaseTimed c l owner player pred hp s seeds).1.core i ↔
+    PersistentAttractor.active (LabelledAttractor.phaseTimed c l owner player
+      pred hp s seeds).1.core i ↔
       PersistentAttractor.active s.core i ∧
         ¬ RelativeAttractor.Region (PropagationMembership.edge out) owner player
           (PersistentAttractor.active s.core) seeds i := by
   rw [LabelledAttractor.phaseTimed_core]
-  have hre := PersistentAttractor.phaseTimed_relative_iff c owner player out pred hb hp hm s.core hs seeds i
+  have hre := PersistentAttractor.phaseTimed_relative_iff c owner player out
+    pred hb hp hm s.core hs seeds i
   constructor
   · intro hi
-    refine ⟨fun hold => hi (PersistentAttractor.phaseTimed_mono c owner player pred hp s.core seeds i hold), ?_⟩
+    refine ⟨fun hold => hi (PersistentAttractor.phaseTimed_mono c owner player
+      pred hp s.core seeds i hold), ?_⟩
     exact fun hr => hi (hre.mpr hr).2
   · rintro ⟨ha, hn⟩ hi
     exact hn (hre.mp ⟨ha, hi⟩)
@@ -98,7 +102,8 @@ theorem phase_guard (player : Bool) (s : State n)
     (hg : PhaseRegionSafety.Guard (PropagationMembership.edge out) owner
       (PersistentAttractor.active s.core) (Region s)) (seeds : List (Fin n)) :
     PhaseRegionSafety.Guard (PropagationMembership.edge out) owner
-      (PersistentAttractor.active (LabelledAttractor.phaseTimed c l owner player pred hp s seeds).1.core)
+      (PersistentAttractor.active (LabelledAttractor.phaseTimed c l owner player
+        pred hp s seeds).1.core)
       (Region (LabelledAttractor.phaseTimed c l owner player pred hp s seeds).1) := by
   intro i hi j he hj
   exact PhaseRegionSafety.guard_after (PropagationMembership.edge out) owner
@@ -120,7 +125,8 @@ theorem phase_closed (player : Bool) (s : State n) (hs : Safe out owner s)
   refine ⟨?_, ?_⟩
   · intro ho
     obtain ⟨j, he, hj⟩ := (h q i hri).1 ho
-    exact ⟨j, he, (phase_region_iff c l owner out pred hb hp hm player s hs.1 hs.2.1 seeds q j).mpr hj⟩
+    exact ⟨j, he, (phase_region_iff c l owner out pred hb hp hm player s hs.1
+      hs.2.1 seeds q j).mpr hj⟩
   · intro ho j he
     exact (phase_region_iff c l owner out pred hb hp hm player s hs.1 hs.2.1 seeds q j).mpr
       ((h q i hri).2 ho j he)
@@ -139,7 +145,8 @@ theorem phase_safe (player : Bool) (s : State n) (hs : Safe out owner s)
 theorem phases_safe (colour : Fin n → Nat)
     (hmono : ∀ i j, PropagationMembership.edge out i j → colour i ≤ colour j)
     (k : Nat) (qs : List (Bool × List (Fin n))) (hq : PrioritySchedule.Ordered colour k qs)
-    (s : State n) (hs : Safe out owner s) (hbound : ScheduledPropagation.PriorityBound colour k s.core) :
+    (s : State n) (hs : Safe out owner s) (hbound :
+      ScheduledPropagation.PriorityBound colour k s.core) :
     Safe out owner (LabelledAttractor.phasesTimed c l owner pred hp qs s).1 := by
   induction k generalizing qs s with
   | zero =>
@@ -158,8 +165,10 @@ theorem phases_safe (colour : Fin n → Nat)
           have hnext : ScheduledPropagation.PriorityBound colour k
               (LabelledAttractor.phaseTimed c l owner q.1 pred hp s q.2).1.core := by
             rw [LabelledAttractor.phaseTimed_core]
-            exact ScheduledPropagation.phaseTimed_priorityBound c owner q.1 pred hp colour k s.core hbound
+            exact ScheduledPropagation.phaseTimed_priorityBound c owner q.1
+              pred hp colour k s.core hbound
               q.2 (fun i hi => (hq.2.1 i).mpr hi)
-          exact ih qs hq.2.2 (LabelledAttractor.phaseTimed c l owner q.1 pred hp s q.2).1 hsafe hnext
+          exact ih qs hq.2.2 (LabelledAttractor.phaseTimed c l owner q.1 pred
+            hp s q.2).1 hsafe hnext
 
 end ATLWeakGames.LabelledRegionSafety

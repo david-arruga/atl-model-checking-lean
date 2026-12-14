@@ -19,7 +19,8 @@ def Boundary {n : Nat} (out : IndexedAdjacency.Rows n) (s : State n) : Prop :=
   Invariant out s ∧ s.queue.cursor = s.queue.items.size ∧
     ∀ i, active s i → ∃ j, edge out i j ∧ active s j
 
-def seedTimed {n : Nat} (c : WorkQueue.Prices) (s : State n) (seeds : List (Fin n)) : State n × Nat :=
+def seedTimed {n : Nat} (c : WorkQueue.Prices) (s : State n) (seeds :
+    List (Fin n)) : State n × Nat :=
   let r := SeededPropagation.seedTimed c s.queue seeds
   (⟨r.1, s.counts⟩, r.2 + 1)
 
@@ -48,7 +49,8 @@ theorem seedTimed_settled {n : Nat} (c : WorkQueue.Prices) (out : IndexedAdjacen
   constructor
   · intro i j _ _ ha hd
     have hj : j ∈ s.queue.items.toList := by
-      simpa only [seedTimed, SeededPropagation.seedTimed_done, done_eq_items s.queue hs.2.1] using hd
+      simpa only [seedTimed, SeededPropagation.seedTimed_done,
+        done_eq_items s.queue hs.2.1] using hd
     exact (ha hj).elim
   · intro i hz
     by_cases hm : i ∈ s.queue.items.toList
@@ -116,8 +118,10 @@ theorem phaseTimed_boundary {n : Nat} (c : Prices) (owner : Fin n → Bool) (pla
   have ha : active s i := fun h => hi (phaseTimed_mono c owner player pred hp s seeds i h)
   have hn : ¬ RelativeAttractor.Region (edge out) owner player (active s) seeds i :=
     fun h => hi ((phaseTimed_relative_iff c owner player out pred hb hp hm s hs seeds i).mpr h).2
-  obtain ⟨j, he, hj, hnr⟩ := RelativeAttractor.outside_total (edge out) owner player (active s) seeds hs.2.2 i ha hn
-  exact ⟨j, he, fun h => hnr ((phaseTimed_relative_iff c owner player out pred hb hp hm s hs seeds j).mp ⟨hj, h⟩)⟩
+  obtain ⟨j, he, hj, hnr⟩ := RelativeAttractor.outside_total (edge out) owner player
+    (active s) seeds hs.2.2 i ha hn
+  exact ⟨j, he, fun h => hnr ((phaseTimed_relative_iff c owner player out pred
+    hb hp hm s hs seeds j).mp ⟨hj, h⟩)⟩
 
 theorem seedTimed_potential {n : Nat} (c : Prices) (pred : IndexedAdjacency.Rows n)
     (s : State n) (seeds : List (Fin n)) :
@@ -171,7 +175,8 @@ theorem phasesTimed_potential {n : Nat} (c : Prices) (owner : Fin n → Bool)
     (phasesTimed c owner pred hp qs s).2 +
       PropagationAmortized.potential c pred (phasesTimed c owner pred hp qs s).1 ≤
       1 + (WorkQueue.popUnit c.queue + 8) * qs.length +
-        (WorkQueue.requestUnit c.queue + 3) * seedCount qs + PropagationAmortized.potential c pred s := by
+        (WorkQueue.requestUnit c.queue + 3) * seedCount qs + PropagationAmortized.potential
+          c pred s := by
   induction qs generalizing s with
   | nil => simp [phasesTimed, seedCount]
   | cons q qs ih =>

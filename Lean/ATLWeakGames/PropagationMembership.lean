@@ -68,7 +68,8 @@ theorem rowTimed_mem {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : B
   | nil => simp [rowTimed]
   | cons j xs ih =>
       let k : Fin n := ⟨j, h j (by simp)⟩
-      change i ∈ (rowTimed c owner player (visitTimed c owner player s k).1 xs _).1.queue.items.toList ↔ _
+      change i ∈ (rowTimed c owner player (visitTimed c owner player s k).1 xs
+        _).1.queue.items.toList ↔ _
       rw [ih, visitTimed_mem, visitTimed_counts, RemainingCounters.decrement_read]
       by_cases he : k = i
       · have hv : j = i.val := congrArg Fin.val he

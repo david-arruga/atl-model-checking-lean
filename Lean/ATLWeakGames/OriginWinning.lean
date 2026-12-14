@@ -22,7 +22,8 @@ theorem initial_winning (r : CounterPropagation.Prices) (l : IndexedAdjacency.Pr
     LabelledWinning.Winning b.game.values.graph.rows (OriginPropagation.owner C p b)
       (fun i => (OriginMetadata.read C p b.game.values i).colour)
       (⟨(OriginPropagation.initTimed C p r.queue b).1.state,
-        (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1⟩ : LabelledPropagation.State _) := by
+        (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1⟩ :
+          LabelledPropagation.State _) := by
   intro q
   apply PhaseWinning.dominion_congr (PropagationMembership.edge b.game.values.graph.rows)
     (OriginPropagation.owner C p b) _ q (fun _ => False) _ _
@@ -31,7 +32,8 @@ theorem initial_winning (r : CounterPropagation.Prices) (l : IndexedAdjacency.Pr
   constructor
   · intro hi; exact hi.elim
   · intro hi
-    change PhaseLabels.read (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1 i = some q at hi
+    change PhaseLabels.read (PhaseLabels.emptyTimed l b.game.values.graph.vertexCount).1 i =
+      some q at hi
     rw [PhaseLabels.read_empty] at hi
     cases hi
 
@@ -104,7 +106,8 @@ theorem label_false_iff_wins (g : PriorityBuckets.Prices) (r : CounterPropagatio
     | false => exact hq
     | true => exact (winningRegions_disjoint _ i ⟨label_true_wins C p g r l b i hq, hi⟩).elim
 
-theorem compiled_initial_label_iff_models (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
+theorem compiled_initial_label_iff_models (g : PriorityBuckets.Prices) (r :
+    CounterPropagation.Prices)
     (l : IndexedAdjacency.Prices) (f : Input P (CoalitionCode Agt))
     (b : OriginSolverData.Bundle C (compileInput f) E letter)
     (hletter : ∀ s a, letter s a = true ↔ C.labeling s a) :
@@ -114,7 +117,8 @@ theorem compiled_initial_label_iff_models (g : PriorityBuckets.Prices) (r : Coun
   (label_true_iff_wins C (compileInput f) g r l b _).trans
     (ConstructedWeakGame.compiled_initial_win_iff_models C f b.game hletter)
 
-theorem prepared_initial_label_iff_models (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
+theorem prepared_initial_label_iff_models (c : OriginEdgeTargets.Prices) (a :
+    IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (pred deg : IndexedAdjacency.Prices)
     (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices) (l : IndexedAdjacency.Prices)
     (f : Input P (CoalitionCode Agt)) (E : Listing C) (letter : Fin n → P → Bool)

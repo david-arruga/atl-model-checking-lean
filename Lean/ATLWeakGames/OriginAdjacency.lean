@@ -95,12 +95,14 @@ theorem prepareTimed_vertices (c : OriginEdgeTargets.Prices) (a : IndexedAdjacen
 
 theorem prepareTimed_vertexCount (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
     (E : Listing C) (letter : Fin n → P → Bool) :
-    (prepareTimed C p c a E letter).1.vertexCount = (OriginCanonical.vertices C p E letter).length := by
+    (prepareTimed C p c a E letter).1.vertexCount =
+      (OriginCanonical.vertices C p E letter).length := by
   rw [(prepareTimed C p c a E letter).1.count_ok, prepareTimed_vertices]
 
 theorem prepareTimed_rows_size (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
     (E : Listing C) (letter : Fin n → P → Bool) :
-    (prepareTimed C p c a E letter).1.rows.data.size = (OriginCanonical.vertices C p E letter).length :=
+    (prepareTimed C p c a E letter).1.rows.data.size =
+      (OriginCanonical.vertices C p E letter).length :=
   (prepareTimed C p c a E letter).1.rows.size_ok.trans (prepareTimed_vertexCount C p c a E letter)
 
 theorem prepareTimed_correspondence (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
@@ -158,7 +160,8 @@ theorem prepareTimed_bound (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.
     (prepareTimed C p c a E letter).2 ≤
       47 + 2 * PositionDirectory.scanUnit c.preparation.directory + 2 * scanUnit c.tag +
         2 * OriginIndexedEdges.edgeBudget c + 2 * a.initCell + 4 * IndexedAdjacency.edgeUnit a +
-        (c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) *
+        (c.preparation.vertices.base.arrays.reserveCell +
+          c.preparation.vertices.base.arrays.push + 19) *
           p.store.next +
         (5 + blockBudget c a * (programStateList p).length) * moveVolume C E := by
   have hp := OriginIndexedEdges.prepareTimed_bound C p c E letter
@@ -175,20 +178,23 @@ theorem compiled_prepareTimed_linear (c : OriginEdgeTargets.Prices) (a : Indexed
     (prepareTimed C (compileInput f) c a E letter).2 ≤
       47 + 2 * PositionDirectory.scanUnit c.preparation.directory + 2 * scanUnit c.tag +
         2 * OriginIndexedEdges.edgeBudget c + 2 * a.initCell + 4 * IndexedAdjacency.edgeUnit a +
-        (2 * (c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) +
+        (2 * (c.preparation.vertices.base.arrays.reserveCell +
+          c.preparation.vertices.base.arrays.push + 19) +
           5 + 4 * blockBudget c a) * inputNodeCount f * moveVolume C E := by
   have h := prepareTimed_bound C (compileInput f) c a E letter
   rw [ACGFiniteEnumerationSize.programStateList_length] at h
   have hq := compileInput_linear_states f
   have hr : (compileInput f).store.next ≤ 2 * inputNodeCount f := by omega
   have hmr := Nat.mul_le_mul_left
-    (c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) hr
+    (c.preparation.vertices.base.arrays.reserveCell +
+      c.preparation.vertices.base.arrays.push + 19) hr
   have hmq := Nat.mul_le_mul_right (moveVolume C E)
     (Nat.add_le_add_left (Nat.mul_le_mul_left (blockBudget c a) hq) 5)
   have hN := inputNodeCount_pos f
   have hT := OriginOccurrenceIndex.one_le_moveVolume C E
   have hp := Nat.mul_le_mul_left
-    ((c.preparation.vertices.base.arrays.reserveCell + c.preparation.vertices.base.arrays.push + 19) *
+    ((c.preparation.vertices.base.arrays.reserveCell +
+      c.preparation.vertices.base.arrays.push + 19) *
       (2 * inputNodeCount f)) hT
   have ht := Nat.mul_le_mul_right (moveVolume C E) (Nat.mul_le_mul_left 5 hN)
   simp only [Nat.mul_one] at hp ht

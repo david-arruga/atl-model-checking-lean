@@ -36,7 +36,8 @@ def visitTimed {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
   else (⟨s.queue, d⟩, visitBase c)
 
 theorem visitTimed_counts {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
-    (s : State n) (i : Fin n) : (visitTimed c owner player s i).1.counts = decrement s.counts i := by
+    (s : State n) (i : Fin n) : (visitTimed c owner player s i).1.counts =
+      decrement s.counts i := by
   by_cases h : owner i = player ∨ degree s.counts i ≤ 1 <;>
     simp [visitTimed, h, decrement]
 
@@ -47,7 +48,8 @@ theorem visitTimed_done {n : Nat} (c : Prices) (owner : Fin n → Bool) (player 
     simp [visitTimed, h, WorkQueue.requestTimed_done]
 
 theorem visitTimed_cursor {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
-    (s : State n) (i : Fin n) : (visitTimed c owner player s i).1.queue.cursor = s.queue.cursor := by
+    (s : State n) (i : Fin n) : (visitTimed c owner player s i).1.queue.cursor =
+      s.queue.cursor := by
   by_cases h : owner i = player ∨ degree s.counts i ≤ 1 <;>
     simp [visitTimed, h, WorkQueue.requestTimed_cursor]
 
@@ -194,7 +196,8 @@ theorem remainingWork_le {n : Nat} (pred : IndexedAdjacency.Rows n) (s : State n
     by_cases h : i ∈ WorkQueue.done s.queue <;> simp [h]
   have hs := congrArg (fun f : Fin n → Nat => ∑ i, f i) (funext he)
   have hsum : remainingWork pred s +
-      (∑ i : Fin n, if i ∈ WorkQueue.done s.queue then (IndexedAdjacency.read pred i).length else 0) =
+      (∑ i : Fin n, if i ∈ WorkQueue.done s.queue then (IndexedAdjacency.read
+        pred i).length else 0) =
       IndexedRowMass.mass pred := by
     simpa only [Finset.sum_add_distrib, remainingWork, IndexedRowMass.mass] using hs
   omega

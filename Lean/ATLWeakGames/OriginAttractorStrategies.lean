@@ -33,7 +33,8 @@ theorem follows_reject_iff (b : OriginSolverData.Bundle C p E letter)
 theorem mark_iff_forces (c : CounterPropagation.Prices) (player : Bool)
     (b : OriginSolverData.Bundle C p E letter) (seeds : List (Fin b.game.values.graph.vertexCount))
     (i : Fin b.game.values.graph.vertexCount) :
-    (SeededPropagation.markedTimed c.queue (OriginAttractor.runTimed C p c player b seeds).1.state i).1 = true ↔
+    (SeededPropagation.markedTimed c.queue (OriginAttractor.runTimed C p c
+      player b seeds).1.state i).1 = true ↔
       Forces (ConstructedWeakGame.game C p b.game).arena.E
         (OriginPropagation.owner C p b) player seeds i := by
   classical
@@ -43,7 +44,8 @@ theorem mark_iff_forces (c : CounterPropagation.Prices) (player : Bool)
 theorem mark_accept_iff (c : CounterPropagation.Prices)
     (b : OriginSolverData.Bundle C p E letter) (seeds : List (Fin b.game.values.graph.vertexCount))
     (i : Fin b.game.values.graph.vertexCount) :
-    (SeededPropagation.markedTimed c.queue (OriginAttractor.runTimed C p c true b seeds).1.state i).1 = true ↔
+    (SeededPropagation.markedTimed c.queue (OriginAttractor.runTimed C p c true
+      b seeds).1.state i).1 = true ↔
       ∃ sigma, validMemorylessStrategy (ConstructedWeakGame.game C p b.game).arena
         (ConstructedWeakGame.game C p b.game).arena.V_acc sigma ∧
         ∀ rho, rho 0 = i → playConsistentAcc (ConstructedWeakGame.game C p b.game).arena sigma rho →
@@ -53,7 +55,8 @@ theorem mark_accept_iff (c : CounterPropagation.Prices)
 theorem mark_reject_iff (c : CounterPropagation.Prices)
     (b : OriginSolverData.Bundle C p E letter) (seeds : List (Fin b.game.values.graph.vertexCount))
     (i : Fin b.game.values.graph.vertexCount) :
-    (SeededPropagation.markedTimed c.queue (OriginAttractor.runTimed C p c false b seeds).1.state i).1 = true ↔
+    (SeededPropagation.markedTimed c.queue (OriginAttractor.runTimed C p c
+      false b seeds).1.state i).1 = true ↔
       ∃ sigma, validMemorylessStrategy (ConstructedWeakGame.game C p b.game).arena
         (ConstructedWeakGame.game C p b.game).arena.V_rej sigma ∧
         ∀ rho, rho 0 = i → playConsistentRej (ConstructedWeakGame.game C p b.game).arena sigma rho →
@@ -61,12 +64,14 @@ theorem mark_reject_iff (c : CounterPropagation.Prices)
   mark_iff_forces C p c false b seeds i
 
 theorem uniform_reachability (c : CounterPropagation.Prices) (player : Bool)
-    (b : OriginSolverData.Bundle C p E letter) (seeds : List (Fin b.game.values.graph.vertexCount)) :
+    (b : OriginSolverData.Bundle C p E letter) (seeds :
+      List (Fin b.game.values.graph.vertexCount)) :
     ∃ sigma : Fin b.game.values.graph.vertexCount → Fin b.game.values.graph.vertexCount,
       (∀ i, (ConstructedWeakGame.game C p b.game).arena.E i (sigma i)) ∧
       ∀ rho, Follows (ConstructedWeakGame.game C p b.game).arena.E
         (OriginPropagation.owner C p b) player sigma rho →
-        (SeededPropagation.markedTimed c.queue (OriginAttractor.runTimed C p c player b seeds).1.state (rho 0)).1 = true →
+        (SeededPropagation.markedTimed c.queue (OriginAttractor.runTimed C p
+          c player b seeds).1.state (rho 0)).1 = true →
         ∃ k, k ≤ AttractorRanks.rank (ConstructedWeakGame.game C p b.game).arena.E
           (OriginPropagation.owner C p b) player seeds (rho 0) ∧ rho k ∈ seeds := by
   classical
@@ -75,20 +80,25 @@ theorem uniform_reachability (c : CounterPropagation.Prices) (player : Bool)
     (List.finRange _) (by simp) b.game.total_ok
   refine ⟨sigma, hlegal, ?_⟩
   intro rho hf hm
-  obtain ⟨k, hk, hs, _⟩ := hreach rho hf ((OriginAttractor.runTimed_mark_iff C p c player b seeds _).mp hm)
+  obtain ⟨k, hk, hs, _⟩ := hreach rho hf ((OriginAttractor.runTimed_mark_iff
+    C p c player b seeds _).mp hm)
   exact ⟨k, hk, hs⟩
 
 theorem uniform_avoidance (c : CounterPropagation.Prices) (player : Bool)
-    (b : OriginSolverData.Bundle C p E letter) (seeds : List (Fin b.game.values.graph.vertexCount)) :
+    (b : OriginSolverData.Bundle C p E letter) (seeds :
+      List (Fin b.game.values.graph.vertexCount)) :
     ∃ tau : Fin b.game.values.graph.vertexCount → Fin b.game.values.graph.vertexCount,
       (∀ i, (ConstructedWeakGame.game C p b.game).arena.E i (tau i)) ∧
       ∀ rho, Follows (ConstructedWeakGame.game C p b.game).arena.E
         (OriginPropagation.owner C p b) (!player) tau rho →
-        (SeededPropagation.markedTimed c.queue (OriginAttractor.runTimed C p c player b seeds).1.state (rho 0)).1 ≠ true →
+        (SeededPropagation.markedTimed c.queue (OriginAttractor.runTimed C p
+          c player b seeds).1.state (rho 0)).1 ≠ true →
         ∀ k, (SeededPropagation.markedTimed c.queue
-          (OriginAttractor.runTimed C p c player b seeds).1.state (rho k)).1 ≠ true ∧ rho k ∉ seeds := by
+          (OriginAttractor.runTimed C p c player b seeds).1.state (rho k)).1 ≠ true ∧
+            rho k ∉ seeds := by
   obtain ⟨tau, hlegal, havoid⟩ := avoidance_strategy
-    (ConstructedWeakGame.game C p b.game).arena.E (OriginPropagation.owner C p b) player seeds b.game.total_ok
+    (ConstructedWeakGame.game C p b.game).arena.E (OriginPropagation.owner C
+      p b) player seeds b.game.total_ok
   refine ⟨tau, hlegal, ?_⟩
   intro rho hf hm k
   have hi : ¬ AttractorClosure.Region (ConstructedWeakGame.game C p b.game).arena.E
@@ -98,7 +108,8 @@ theorem uniform_avoidance (c : CounterPropagation.Prices) (player : Bool)
   exact ⟨fun h => hk.1 ((OriginAttractor.runTimed_mark_iff C p c player b seeds _).mp h), hk.2⟩
 
 theorem unmarked_subarena (c : CounterPropagation.Prices) (player : Bool)
-    (b : OriginSolverData.Bundle C p E letter) (seeds : List (Fin b.game.values.graph.vertexCount)) :
+    (b : OriginSolverData.Bundle C p E letter) (seeds :
+      List (Fin b.game.values.graph.vertexCount)) :
     SubArena (ConstructedWeakGame.game C p b.game).arena
       (fun i => (SeededPropagation.markedTimed c.queue
         (OriginAttractor.runTimed C p c player b seeds).1.state i).1 ≠ true) := by

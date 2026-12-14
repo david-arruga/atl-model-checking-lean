@@ -67,16 +67,21 @@ theorem expanded_dominion (colour : X → Nat) (active : X → Prop) (W : Bool �
     (hparity : decide (k % 2 = 0) = player)
     (hw : Dominion E owner colour player (W player)) :
     Dominion E owner colour player
-      (PhaseRegionSafety.Expand W player (RelativeAttractor.Region E owner player active seeds) player) := by
+      (PhaseRegionSafety.Expand W player (RelativeAttractor.Region E owner
+        player active seeds) player) := by
   classical
   obtain ⟨old, hlegal, hstay, hwin⟩ := hw
-  obtain ⟨sigma, hl, hagree, hprogress⟩ := RelativeProgress.extension_strategy E owner player active seeds
+  obtain ⟨sigma, hl, hagree, hprogress⟩ := RelativeProgress.extension_strategy
+    E owner player active seeds
     vertices hv ht hstable (W player) (hi player) old hlegal
-  have hnew := PhaseRegionSafety.expanded_closed E owner active W hc hg hclosed player seeds ht hstable player
+  have hnew := PhaseRegionSafety.expanded_closed E owner active W hc hg hclosed
+    player seeds ht hstable player
   have hs : ∀ i,
-      PhaseRegionSafety.Expand W player (RelativeAttractor.Region E owner player active seeds) player i →
+      PhaseRegionSafety.Expand W player (RelativeAttractor.Region E owner player
+        active seeds) player i →
       owner i = player →
-      PhaseRegionSafety.Expand W player (RelativeAttractor.Region E owner player active seeds) player (sigma i) := by
+      PhaseRegionSafety.Expand W player (RelativeAttractor.Region E owner player
+        active seeds) player (sigma i) := by
     intro i hr ho
     rcases hr with hW | ⟨_, hr⟩
     · rw [hagree i hW]
@@ -116,7 +121,8 @@ theorem phase_dominions (colour : X → Nat) (active : X → Prop) (W : Bool →
     (hparity : decide (k % 2 = 0) = player)
     (hw : ∀ q, Dominion E owner colour q (W q)) :
     ∀ q, Dominion E owner colour q
-      (PhaseRegionSafety.Expand W player (RelativeAttractor.Region E owner player active seeds) q) := by
+      (PhaseRegionSafety.Expand W player (RelativeAttractor.Region E owner
+        player active seeds) q) := by
   intro q
   by_cases heq : q = player
   · subst q

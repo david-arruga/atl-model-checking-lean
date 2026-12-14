@@ -271,15 +271,19 @@ theorem mem_successorList_iff_edge (E : Listing C) (letter : S → P → Bool)
     w ∈ successorList C p E letter v ↔ Edge C p letter v w :=
   ⟨successorList_edge C p E letter v hv, edge_mem_successorList C p E letter⟩
 
+omit [DecidableEq S] in
 theorem successors_closed (E : Listing C) (letter : S → P → Bool)
     {v w : Vertex C p} (hv : v ∈ vertices C p E letter)
-    (hw : w ∈ successorList C p E letter v) : w ∈ vertices C p E letter :=
-  mem_vertices_of_valid C p E letter w (edge_target_valid C p letter
+    (hw : w ∈ successorList C p E letter v) : w ∈ vertices C p E letter := by
+  classical
+  exact mem_vertices_of_valid C p E letter w (edge_target_valid C p letter
     (successorList_edge C p E letter v (valid_of_mem_vertices C p E letter hv) hw))
 
+omit [DecidableEq S] in
 theorem successorList_total (E : Listing C) (letter : S → P → Bool)
     (v : Vertex C p) (hv : Valid C p letter v) :
     ∃ w, w ∈ successorList C p E letter v := by
+  classical
   obtain ⟨w, hw⟩ := valid_has_successor C p letter v hv
   exact ⟨w, edge_mem_successorList C p E letter hw⟩
 

@@ -32,15 +32,18 @@ def scheduleTimed (g : PriorityBuckets.Prices) (b : OriginSolverData.Bundle C p 
     List (Bool × List (Fin b.game.values.graph.vertexCount)) × Nat :=
   PrioritySchedule.prepareTimed g (colour C p b)
 
-theorem scheduleTimed_length (g : PriorityBuckets.Prices) (b : OriginSolverData.Bundle C p E letter) :
+theorem scheduleTimed_length (g : PriorityBuckets.Prices) (b :
+    OriginSolverData.Bundle C p E letter) :
     (scheduleTimed C p g b).1.length = bucketCount C p b :=
   PrioritySchedule.prepareTimed_length _ _
 
-theorem scheduleTimed_seedCount (g : PriorityBuckets.Prices) (b : OriginSolverData.Bundle C p E letter) :
+theorem scheduleTimed_seedCount (g : PriorityBuckets.Prices) (b :
+    OriginSolverData.Bundle C p E letter) :
     PersistentAttractor.seedCount (scheduleTimed C p g b).1 = b.game.values.graph.vertexCount :=
   PrioritySchedule.prepareTimed_seedCount _ _
 
-theorem scheduleTimed_ordered (g : PriorityBuckets.Prices) (b : OriginSolverData.Bundle C p E letter) :
+theorem scheduleTimed_ordered (g : PriorityBuckets.Prices) (b :
+    OriginSolverData.Bundle C p E letter) :
     PrioritySchedule.Ordered (fun i => (OriginMetadata.read C p b.game.values i).colour)
       (bucketCount C p b) (scheduleTimed C p g b).1 :=
   PrioritySchedule.prepareTimed_ordered g (colour C p b)
@@ -108,16 +111,20 @@ theorem compiled_runTimed_linear (c : OriginEdgeTargets.Prices) (a : IndexedAdja
   have h := runTimed_cost C (compileInput f) g r
     (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1
   rw [OriginPropagation.prepared_pred_mass] at h
-  have hv := CanonicalConstruction.verticesTimed_length C (compileInput f) c.preparation.vertices E letter
-  rw [CanonicalConstruction.verticesTimed_value, ACGFiniteEnumerationSize.programStateList_length] at hv
+  have hv := CanonicalConstruction.verticesTimed_length C (compileInput f)
+    c.preparation.vertices E letter
+  rw [CanonicalConstruction.verticesTimed_value,
+    ACGFiniteEnumerationSize.programStateList_length] at hv
   have hq := compileInput_linear_states f
   have hvq := Nat.mul_le_mul_right (moveVolume C E) (Nat.mul_le_mul_left 23 hq)
   have hv' : (OriginCanonical.vertices C (compileInput f) E letter).length ≤
       92 * inputNodeCount f * moveVolume C E + 2 := by nlinarith
-  have hvc : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount =
+  have hvc : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell
+    pred deg E letter).1.game.values.graph.vertexCount =
       (OriginCanonical.vertices C (compileInput f) E letter).length :=
     OriginAdjacency.prepareTimed_vertexCount C (compileInput f) c a E letter
-  have hvb : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell pred deg E letter).1.game.values.graph.vertexCount ≤
+  have hvb : (OriginSolverData.prepareTimed C (compileInput f) c a m copyCell
+    pred deg E letter).1.game.values.graph.vertexCount ≤
       92 * inputNodeCount f * moveVolume C E + 2 := by
     rw [hvc]
     exact hv'

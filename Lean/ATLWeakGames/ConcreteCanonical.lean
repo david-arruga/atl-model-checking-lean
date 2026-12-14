@@ -20,11 +20,13 @@ inductive Vertex (s : Fin n)
   | choice (H : List (Atom (Mask a) (ProgramState p)))
       (v : ConcreteChoices.Choice C (MaskProgram.erased p) s)
 
-def erase (q : ProgramState p) (s : Fin n) : Vertex C p s → OriginArena.Vertex C (MaskProgram.erased p)
+def erase (q : ProgramState p) (s : Fin n) : Vertex C p s → OriginArena.Vertex C
+    (MaskProgram.erased p)
   | .state => .state q s
   | .support H => .support q s (MaskSupports.supportErase p H)
   | .atom H x => .atom q s (MaskSupports.supportErase p H) (MaskCanonical.atomErase p x)
-  | .choice H v => ConcreteChoices.erase C (MaskProgram.erased p) q s (MaskSupports.supportErase p H) v
+  | .choice H v => ConcreteChoices.erase C (MaskProgram.erased p) q s
+      (MaskSupports.supportErase p H) v
 
 variable {raw : TransitionDirectory.Raw (Fin n) a n}
 variable (h : TransitionDirectoryCGS.Represents C raw) (model : ConcreteModel.Table raw)
@@ -45,7 +47,8 @@ theorem atomBlockTimed_erasure (E : Listing C) (he : ConcreteModel.Aligned C E)
     (MaskSupports.supportErase p H) x
   simp only [atomBlockTimed, mapTimed_value, List.map_cons, List.map_map,
     OriginEnumeration.atomBlock]
-  change OriginArena.Vertex.atom q s (MaskSupports.supportErase p H) (MaskCanonical.atomErase p x) ::
+  change OriginArena.Vertex.atom q s (MaskSupports.supportErase p H)
+    (MaskCanonical.atomErase p x) ::
     (ConcreteChoices.choiceTimed C (MaskProgram.erased p) h model s x).1.map
       (ConcreteChoices.erase C (MaskProgram.erased p) q s (MaskSupports.supportErase p H)) = _
   erw [hc, MaskCanonical.atomErase_eq_choice]
@@ -200,7 +203,8 @@ theorem stateBlockTimed_correct_cost (c : IndexedProgram.ArrayPrices) (t : Index
     result.1.map (erase C p q s) = OriginCanonical.stateBlock C (MaskProgram.erased p) E
         (fun _ x => (read x).1) q s ∧
       (result.1.map (erase C p q s)).Nodup ∧ result.1.length ≤ 23 * jointMoveCount C s ∧
-      result.2 ≤ (MaskCanonical.rowsBudget c keyPrices equal a k + 453 + 110 * a) * jointMoveCount C s :=
+      result.2 ≤ (MaskCanonical.rowsBudget c keyPrices equal a
+        k + 453 + 110 * a) * jointMoveCount C s :=
   ⟨stateBlockTimed_erasure C p h model c t keyPrices equal read E he q s,
     stateBlockTimed_erased_nodup C p h model c t keyPrices equal read E he q s,
     stateBlockTimed_length C p h model c t keyPrices equal read q s,

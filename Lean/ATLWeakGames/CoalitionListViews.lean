@@ -30,13 +30,16 @@ theorem radices_coordinate {a : Nat} (r : Radices a) : radices (coordinate r) = 
 
 abbrev Move {a : Nat} (r : Radices a) (m : Mask a) := Selected (coordinate r) (maskCode m)
 
-def equiv {a : Nat} (r : Radices a) (m : Mask a) : Profile (CoalitionProfile.shape r m) ≃ Move r m :=
-  (Equiv.cast (congrArg (fun x => Profile (CoalitionProfile.shape x m)) (radices_coordinate r).symm)).trans
+def equiv {a : Nat} (r : Radices a) (m : Mask a) :
+    Profile (CoalitionProfile.shape r m) ≃ Move r m :=
+  (Equiv.cast (congrArg (fun x => Profile (CoalitionProfile.shape x m))
+    (radices_coordinate r).symm)).trans
     (moveEquiv (coordinate r) m)
 
 def evalTimed {a : Nat} (r : Radices a) (m : Mask a) (p : Profile (CoalitionProfile.shape r m))
     (i : {i : Fin a // maskCode m i = true}) : Fin (coordinate r i.1) × Nat :=
-  let digits := cast (congrArg (fun x => Profile (CoalitionProfile.shape x m)) (radices_coordinate r).symm) p
+  let digits := cast (congrArg (fun x => Profile (CoalitionProfile.shape x m))
+    (radices_coordinate r).symm) p
   let x := CoalitionAdapters.selectedTimed (coordinate r) m digits i
   (x.1, x.2 + 1)
 
@@ -44,7 +47,8 @@ theorem evalTimed_value {a : Nat} (r : Radices a) (m : Mask a)
     (p : Profile (CoalitionProfile.shape r m)) (i : {i : Fin a // maskCode m i = true}) :
     (evalTimed r m p i).1 = equiv r m p i := by
   exact CoalitionAdapters.selectedTimed_value (coordinate r) m
-    (cast (congrArg (fun x => Profile (CoalitionProfile.shape x m)) (radices_coordinate r).symm) p) i
+    (cast (congrArg (fun x => Profile (CoalitionProfile.shape x m))
+      (radices_coordinate r).symm) p) i
 
 theorem evalTimed_cost {a : Nat} (r : Radices a) (m : Mask a)
     (p : Profile (CoalitionProfile.shape r m)) (i : {i : Fin a // maskCode m i = true}) :
@@ -81,7 +85,8 @@ theorem listTimed_value {a : Nat} (r : Radices a) (m : Mask a)
   | cons p ps ih => simp only [listTimed, viewTimed_value, ih, List.map_cons]
 
 theorem listTimed_cost {a : Nat} (r : Radices a) (m : Mask a)
-    (xs : List (Profile (CoalitionProfile.shape r m))) : (listTimed r m xs).2 = 1 + 4 * xs.length := by
+    (xs : List (Profile (CoalitionProfile.shape r m))) : (listTimed r m xs).2 =
+      1 + 4 * xs.length := by
   induction xs with
   | nil => rfl
   | cons p ps ih => simp only [listTimed, viewTimed_cost, ih, List.length_cons]; omega
@@ -128,7 +133,8 @@ theorem masksTimed_cost {a : Nat} (ms : List (Mask a)) :
 private theorem moveEquiv_cast {a : Nat} (d e : Fin a → Nat) (h : d = e)
     (m : Mask a) (p : Profile (CoalitionProfile.shape (radices d) m)) :
     cast (congrArg (fun x => Selected x (maskCode m)) h) (moveEquiv d m p) =
-      moveEquiv e m (cast (congrArg (fun x => Profile (CoalitionProfile.shape (radices x) m)) h) p) := by
+      moveEquiv e m (cast (congrArg (fun x => Profile (CoalitionProfile.shape
+        (radices x) m)) h) p) := by
   cases h
   rfl
 
@@ -144,7 +150,8 @@ theorem equiv_radices {a : Nat} (d : Fin a → Nat) (m : Mask a)
     cast (congrArg (fun x => Selected x (maskCode m)) (coordinate_radices d))
       (equiv (radices d) m p) = moveEquiv d m p := by
   have ht := moveEquiv_cast (coordinate (radices d)) d (coordinate_radices d) m
-    (cast (congrArg (fun x => Profile (CoalitionProfile.shape x m)) (radices_coordinate (radices d)).symm) p)
+    (cast (congrArg (fun x => Profile (CoalitionProfile.shape x m))
+      (radices_coordinate (radices d)).symm) p)
   exact ht.trans (congrArg (moveEquiv d m)
     (profile_cast_loop _ _ (radices_coordinate (radices d)).symm
       (congrArg radices (coordinate_radices d)) m p))

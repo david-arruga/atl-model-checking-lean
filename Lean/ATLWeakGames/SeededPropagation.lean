@@ -111,22 +111,26 @@ def runTimed {n : Nat} (c : CounterPropagation.Prices) (owner : Fin n → Bool) 
   let r := CounterPropagation.runTimed c owner player pred hp n s.1
   (r.1, s.2 + r.2 + 1)
 
-theorem runTimed_invariant {n : Nat} (c : CounterPropagation.Prices) (owner : Fin n → Bool) (player : Bool)
+theorem runTimed_invariant {n : Nat} (c : CounterPropagation.Prices) (owner :
+    Fin n → Bool) (player : Bool)
     (out pred : IndexedAdjacency.Rows n) (hp : Bounded pred)
     (hm : ∀ i j : Fin n, (IndexedAdjacency.read pred j).count i.val =
       (IndexedAdjacency.read out i).count j.val)
     (d : Degrees n) (hd : ∀ i, degree d i = (IndexedAdjacency.read out i).length)
-    (seeds : List (Fin n)) : CounterPropagation.Invariant out (runTimed c owner player pred hp d seeds).1 :=
+    (seeds : List (Fin n)) : CounterPropagation.Invariant out (runTimed c owner
+      player pred hp d seeds).1 :=
   CounterPropagation.runTimed_invariant c owner player out pred hp hm n _
     (initialTimed_invariant c.queue out d hd seeds)
 
-theorem runTimed_exhausted {n : Nat} (c : CounterPropagation.Prices) (owner : Fin n → Bool) (player : Bool)
+theorem runTimed_exhausted {n : Nat} (c : CounterPropagation.Prices) (owner :
+    Fin n → Bool) (player : Bool)
     (pred : IndexedAdjacency.Rows n) (hp : Bounded pred) (d : Degrees n) (seeds : List (Fin n)) :
     (runTimed c owner player pred hp d seeds).1.queue.cursor =
       (runTimed c owner player pred hp d seeds).1.queue.items.size :=
   CounterPropagation.runTimed_exhausted c owner player pred hp n _ (by omega)
 
-theorem runTimed_region_iff {n : Nat} (c : CounterPropagation.Prices) (owner : Fin n → Bool) (player : Bool)
+theorem runTimed_region_iff {n : Nat} (c : CounterPropagation.Prices) (owner :
+    Fin n → Bool) (player : Bool)
     (out pred : IndexedAdjacency.Rows n) (hb : Bounded out) (hp : Bounded pred)
     (hm : ∀ i j : Fin n, (IndexedAdjacency.read pred j).count i.val =
       (IndexedAdjacency.read out i).count j.val) (ht : ∀ i, ∃ j, edge out i j)
@@ -139,19 +143,23 @@ theorem runTimed_region_iff {n : Nat} (c : CounterPropagation.Prices) (owner : F
     (initialTimed_invariant c.queue out d hd seeds)
     (initialTimed_settled c.queue out owner player ht d hd seeds) seeds
     (fun j hj => (initialTimed_mem c.queue d seeds j).mpr hj)
-    (fun j hj => region_seed (edge out) owner player seeds j ((initialTimed_mem c.queue d seeds j).mp hj))
+    (fun j hj => region_seed (edge out) owner player seeds j ((initialTimed_mem
+      c.queue d seeds j).mp hj))
     (by omega) i
 
-theorem runTimed_cost {n : Nat} (c : CounterPropagation.Prices) (owner : Fin n → Bool) (player : Bool)
+theorem runTimed_cost {n : Nat} (c : CounterPropagation.Prices) (owner : Fin n →
+    Bool) (player : Bool)
     (pred : IndexedAdjacency.Rows n) (hp : Bounded pred) (d : Degrees n) (seeds : List (Fin n)) :
     (runTimed c owner player pred hp d seeds).2 ≤ WorkQueue.popUnit c.queue + 9 +
       (c.queue.initCell + c.queue.reserveCell + CounterPropagation.vertexUnit c) * n +
       CounterPropagation.arcUnit c * IndexedRowMass.mass pred +
       (WorkQueue.requestUnit c.queue + 3) * seeds.length := by
   have hi := initialTimed_cost c.queue d seeds
-  have hr := CounterPropagation.runTimed_cost c owner player pred hp n (initialTimed c.queue d seeds).1
+  have hr := CounterPropagation.runTimed_cost c owner player pred hp n
+    (initialTimed c.queue d seeds).1
   change (initialTimed c.queue d seeds).2 +
-    (CounterPropagation.runTimed c owner player pred hp n (initialTimed c.queue d seeds).1).2 + 1 ≤ _
+    (CounterPropagation.runTimed c owner player pred hp n (initialTimed c.queue
+      d seeds).1).2 + 1 ≤ _
   simp only [Nat.add_mul] at *
   omega
 

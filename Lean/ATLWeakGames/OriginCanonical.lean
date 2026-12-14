@@ -192,8 +192,6 @@ theorem vertices_nodup (E : Listing C) (letter : S → P → Bool) :
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
   rcases hw with rfl | rfl <;> subst v <;> cases ht
 
-variable [DecidableEq S]
-
 /-- The canonical vertex list is closed under semantic successors. Uniqueness of each occurrence
 follows separately from `vertices_nodup`. -/
 theorem successors_closed (E : Listing C) (letter : S → P → Bool)
@@ -203,6 +201,8 @@ theorem successors_closed (E : Listing C) (letter : S → P → Bool)
   (mem_vertices C p E letter w).mpr
     (OriginEnumeration.successors_closed C p E letter
       ((mem_vertices C p E letter v).mp hv) hw)
+
+variable [DecidableEq S]
 
 def edges (E : Listing C) (letter : S → P → Bool) : List (Vertex C p × Vertex C p) :=
   (vertices C p E letter).flatMap fun v =>

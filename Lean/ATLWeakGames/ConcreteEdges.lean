@@ -33,7 +33,8 @@ def AtEdge {letter : Fin n → P → Bool} (b : Bundle C p letter) (i j : Nat) :
 theorem bundle_mass {letter : Fin n → P → Bool} (b : Bundle C p letter) :
     OriginSize.rowMass C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter
       (erasedBundle C p b).vertices ≤ 110 * p.store.next * volume C + 2 := by
-  have hm := OriginEdgeMass.vertices_mass C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter
+  have hm := OriginEdgeMass.vertices_mass C (MaskProgram.erased p)
+    (ConcreteModel.referenceListing C) letter
   rw [← (erasedBundle C p b).vertices_ok, ACGFiniteEnumerationSize.programStateList_length] at hm
   change _ ≤ 55 * (2 * p.store.next) * volume C + 2 at hm
   nlinarith
@@ -48,13 +49,15 @@ theorem entries_mass {letter : Fin n → P → Bool} (b : Bundle C p letter)
   rw [← he]
   simp only [OriginSize.rowMass, OriginSize.listWeight, List.map_map, Function.comp_def]
 
-def edgeBudget (a : Nat) (d : PositionDirectory.Prices) : Nat := ConcreteResponses.rowBudget a d + 20
+def edgeBudget (a : Nat) (d : PositionDirectory.Prices) : Nat :=
+    ConcreteResponses.rowBudget a d + 20
 
 variable {raw : TransitionDirectory.Raw (Fin n) a n}
 variable (h : TransitionDirectoryCGS.Represents C raw) (model : ConcreteModel.Table raw)
 
 def recordTimed (d : PositionDirectory.Prices) {letter : Fin n → P → Bool}
-    (b : Bundle C p letter) (t : Terminals C p b) (e : Entry (Vertex C p)) : List (Nat × Nat) × Nat :=
+    (b : Bundle C p letter) (t : Terminals C p b) (e : Entry (Vertex C p)) :
+      List (Nat × Nat) × Nat :=
   let r := remainingTimed C p h model d b t e.value
   let m := mapTimed 1 (fun j => (e.address, j)) r.1
   match e.parentRef with
@@ -88,7 +91,8 @@ theorem recordTimed_length (d : PositionDirectory.Prices) {letter : Fin n → P 
   have hp := OriginEdgeTargets.successor_length_pos C (MaskProgram.erased p)
     (ConcreteModel.referenceListing C) letter (erase C p e.value)
   cases hr : e.parentRef <;>
-    simp only [recordTimed, hr, mapTimed_value, List.length_map, List.length_cons, remainingTimed_length] <;> omega
+    simp only [recordTimed, hr, mapTimed_value, List.length_map, List.length_cons,
+      remainingTimed_length] <;> omega
 
 theorem recordTimed_bound (d : PositionDirectory.Prices) {letter : Fin n → P → Bool}
     (b : Bundle C p letter) (t : Terminals C p b) (e : Entry (Vertex C p)) :
@@ -147,7 +151,8 @@ theorem buildTimed_correspondence (d : PositionDirectory.Prices) {letter : Fin n
   simpa only [AtEdge, OriginIndexedEdges.AtEdge, erasedBundle, List.getElem?_map] using he
 
 theorem buildTimed_length (d : PositionDirectory.Prices) {letter : Fin n → P → Bool}
-    (b : Bundle C p letter) (es : List (Entry (Vertex C p))) (he : es.map Entry.value = b.vertices) :
+    (b : Bundle C p letter) (es : List (Entry (Vertex C p))) (he : es.map Entry.value =
+      b.vertices) :
     (buildTimed C p h model d b es).1.length ≤
       2 * OriginSize.rowMass C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter
         (erasedBundle C p b).vertices := by
@@ -160,7 +165,8 @@ theorem buildTimed_length (d : PositionDirectory.Prices) {letter : Fin n → P �
   exact hh
 
 theorem buildTimed_bound (d : PositionDirectory.Prices) {letter : Fin n → P → Bool}
-    (b : Bundle C p letter) (es : List (Entry (Vertex C p))) (he : es.map Entry.value = b.vertices) :
+    (b : Bundle C p letter) (es : List (Entry (Vertex C p))) (he : es.map Entry.value =
+      b.vertices) :
     (buildTimed C p h model d b es).2 ≤
       7 + 3 * b.vertices.length + edgeBudget a d *
         OriginSize.rowMass C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter
@@ -189,7 +195,8 @@ theorem prepared_good (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.P
     rfl
   · intro e he
     obtain ⟨v, hv, rfl⟩ := List.mem_map.mp he
-    have hs := ConcreteDirectories.prepareTimed_parent_spec C p h model c keyPrices equal d tagPrice read v hv
+    have hs := ConcreteDirectories.prepareTimed_parent_spec C p h model c
+      keyPrices equal d tagPrice read v hv
     refine ⟨?_, ?_, ?_⟩
     · simpa only [erasedBundle, mapEntry, List.getElem?_map, Option.map_some] using
         congrArg (Option.map (erase C p)) hs.1
@@ -200,7 +207,8 @@ theorem prepared_good (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.P
       | some pair =>
           obtain ⟨j, u⟩ := pair
           have hh : j = i ∧ erase C p u = w := by
-            simpa only [mapEntry, hr, Option.map_some, mapRef, Option.some.injEq, Prod.mk.injEq] using hw
+            simpa only [mapEntry, hr, Option.map_some, mapRef, Option.some.injEq,
+              Prod.mk.injEq] using hw
           rcases hh with ⟨hji, huw⟩
           subst i
           subst w
@@ -229,14 +237,16 @@ theorem prepareTimed_correspondence (c : IndexedProgram.ArrayPrices) (keyPrices 
     (i j : Nat) :
     (i, j) ∈ (prepareTimed C p h model c keyPrices equal d tagPrice read).1.2 ↔
       AtEdge C p (prepareTimed C p h model c keyPrices equal d tagPrice read).1.1 i j :=
-  buildTimed_correspondence C p h model d _ _ (prepared_good C p h model c keyPrices equal d tagPrice read) i j
+  buildTimed_correspondence C p h model d _ _ (prepared_good C p h model c
+    keyPrices equal d tagPrice read) i j
 
 theorem prepareTimed_endpoints (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
     (equal : Nat) (d : PositionDirectory.Prices) (tagPrice : Nat) (read : Fin n → P → Bool × Nat)
     (i j : Nat) (he : (i, j) ∈ (prepareTimed C p h model c keyPrices equal d tagPrice read).1.2) :
     i < (prepareTimed C p h model c keyPrices equal d tagPrice read).1.1.vertices.length ∧
       j < (prepareTimed C p h model c keyPrices equal d tagPrice read).1.1.vertices.length := by
-  obtain ⟨v, w, hi, hj, _⟩ := (prepareTimed_correspondence C p h model c keyPrices equal d tagPrice read i j).mp he
+  obtain ⟨v, w, hi, hj, _⟩ := (prepareTimed_correspondence C p h model c
+    keyPrices equal d tagPrice read i j).mp he
   rw [← List.getElem?_map] at hi hj
   obtain ⟨hbi, _⟩ := List.getElem?_eq_some_iff.mp hi
   obtain ⟨hbj, _⟩ := List.getElem?_eq_some_iff.mp hj
@@ -261,14 +271,18 @@ theorem prepareTimed_bound (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRa
     (equal : Nat) (d : PositionDirectory.Prices) (tagPrice : Nat) (read : Fin n → P → Bool × Nat)
     (k : Nat) (hk : ∀ s x, (read s x).2 ≤ k) :
     (prepareTimed C p h model c keyPrices equal d tagPrice read).2 ≤
-      35 + 2 * (PositionDirectory.scanUnit d + ParentOffsets.scanUnit tagPrice) + 2 * edgeBudget a d +
+      35 + 2 * (PositionDirectory.scanUnit d + ParentOffsets.scanUnit
+        tagPrice) + 2 * edgeBudget a d +
         (c.reserveCell + c.push + 19) * p.store.next +
         (10 + blockBudget c keyPrices equal a k d tagPrice * (2 * p.store.next)) * volume C := by
-  have hp := ConcreteDirectories.prepareTimed_bound C p h model c keyPrices equal d tagPrice read k hk
+  have hp := ConcreteDirectories.prepareTimed_bound C p h model c keyPrices
+    equal d tagPrice read k hk
   have hb := buildTimed_bound C p h model d _ _
     (ConcreteDirectories.prepareTimed_erase C p h model c keyPrices equal d tagPrice read)
-  have hl : (ConcreteDirectories.prepareTimed C p h model c keyPrices equal d tagPrice read).1.1.vertices.length ≤
-      46 * p.store.next * volume C + 2 := ConcreteVertices.verticesTimed_length C p h model c keyPrices equal read
+  have hl : (ConcreteDirectories.prepareTimed C p h model c keyPrices equal d
+    tagPrice read).1.1.vertices.length ≤
+      46 * p.store.next * volume C + 2 := ConcreteVertices.verticesTimed_length
+        C p h model c keyPrices equal read
   have hm := Nat.mul_le_mul_left (edgeBudget a d) (bundle_mass C p
     (ConcreteDirectories.prepareTimed C p h model c keyPrices equal d tagPrice read).1.1)
   simp only [prepareTimed, blockBudget]
@@ -290,7 +304,8 @@ theorem compiled_prepareTimed_bound (f : Input P (Mask a))
     (equal : Nat) (d : PositionDirectory.Prices) (tagPrice : Nat) (read : Fin n → P → Bool × Nat)
     (k : Nat) (hk : ∀ s x, (read s x).2 ≤ k) :
     (prepareTimed C (compileInput f) h model c keyPrices equal d tagPrice read).2 ≤
-      35 + 2 * (PositionDirectory.scanUnit d + ParentOffsets.scanUnit tagPrice) + 2 * edgeBudget a d +
+      35 + 2 * (PositionDirectory.scanUnit d + ParentOffsets.scanUnit
+        tagPrice) + 2 * edgeBudget a d +
         (2 * (c.reserveCell + c.push + 19) + 10 +
           4 * blockBudget c keyPrices equal a k d tagPrice) * inputNodeCount f * volume C := by
   have hc := prepareTimed_bound C (compileInput f) h model c keyPrices equal d tagPrice read k hk
