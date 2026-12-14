@@ -99,28 +99,35 @@ The bounds use the following size parameters:
 | M | Number of stored edge occurrences, including multiplicities |
 | B | Number of generated priority buckets |
 
-For the established unit convention, the **same-result** bound is
+Under the unit-price convention,
+[`unit_correct_cost`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L155)
+bounds the counter returned with the Boolean answer.
 
-\[
+```math
 \begin{aligned}
 \mathrm{cost} \le{}& 851+64a+14a^2+5L\\
  &+\bigl(64539+13973a+1540a^2+(51+32a)2^a\bigr)NT.
 \end{aligned}
-\]
+```
 
-The checked separated inequality is more informative when a varies:
+To see where the agent count enters the bound, start with
+[`runTimed_cost_separated`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L90).
+Substitute [`modelCoefficient`](../Lean/ATLWeakGames/ConcreteInputPrices.lean#L29)
+and the [unit-price identities](../Lean/ATLWeakGames/ConcreteInputPrices.lean#L75-L101).
+The result keeps model preparation separate from the work proportional to NT.
 
-\[
+```math
 \begin{aligned}
 \mathrm{cost} \le{}&851+64a+14a^2+5L+4N\\
  &+\bigl(43+21a+(51+32a)2^a\bigr)T\\
  &+\bigl(64492+13952a+1540a^2\bigr)NT.
 \end{aligned}
-\]
+```
 
-Thus the coalition-cache exponential occurs in model preparation, before the
-looser aggregation into NT. The general theorem uses C0(a,c), Cl(c), C1(a,c).
-`runTimed_uniform` explicitly proves `cost <= K(a,c)*(1+L+N*T)`, where K depends
+The factor 2^a multiplies T in model preparation. The first inequality absorbs
+this term into the coefficient of NT using N ≥ 1. For general primitive prices,
+[`runTimed_uniform`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L132)
+proves `cost <= K(a,c)*(1+L+N*T)`, where K depends
 only on agents and prices. N and T are positive for these inputs, so this is the
 claimed O(L+NT) source bound. The checked statement is a uniform inequality;
 no additional `Asymptotics.IsBigO` declaration is being claimed.
