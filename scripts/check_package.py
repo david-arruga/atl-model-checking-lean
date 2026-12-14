@@ -26,6 +26,8 @@ def inside(root: Path, relative: str) -> Path:
 
 
 def check_sources(root: Path, record: dict) -> int:
+    if record['component'] != 'model-checker' or record['source_roots'] != ['Lean', 'vendor/ATL_LEAN/Lean']:
+        raise ValueError('Unexpected component or source roots for the model-checker package')
     expected = record['files']
     for relative, digest in expected.items():
         path = inside(root, relative)
@@ -50,18 +52,17 @@ def check_dependencies(root: Path, record: dict, used: bool = False) -> int:
     if public != record['public_dependencies'] or len(public) != sum(p['type'] == 'git' for p in packages):
         raise ValueError('Public dependency URLs or exact revisions changed')
     local = [p for p in packages if p['type'] != 'git']
-    if record['component'] == 'model-checker':
-        if len(local) != 1 or local[0].get('type') != 'path' or local[0].get('name') != 'ATL_LEAN' or local[0].get('dir') != 'vendor/ATL_LEAN':
-            raise ValueError('Compiler must be the bundled local package')
-        if config['require'] != [{'name': 'ATL_LEAN', 'path': 'vendor/ATL_LEAN'}]:
-            raise ValueError('Unexpected compiler requirement')
-        inside(root, 'vendor/ATL_LEAN')
-        vendor = json.loads((root / 'vendor/ATL_LEAN/lake-manifest.json').read_text())
-        pins = {p['name']: {'url': p.get('url'), 'rev': p.get('rev')} for p in vendor['packages']}
-        if pins != public:
-            raise ValueError('Compiler and root public dependency pins disagree')
-    elif local or config['require'] != [{'name': 'mathlib', 'scope': 'leanprover-community', 'rev': 'v4.33.1'}]:
-        raise ValueError('Unexpected compiler package dependencies')
+    if (len(local) != 1 or local[0].get('type') != 'path'
+            or local[0].get('name') != 'ATL_LEAN'
+            or local[0].get('dir') != 'vendor/ATL_LEAN'):
+        raise ValueError('Compiler must be the bundled local package')
+    if config['require'] != [{'name': 'ATL_LEAN', 'path': 'vendor/ATL_LEAN'}]:
+        raise ValueError('Unexpected compiler requirement')
+    inside(root, 'vendor/ATL_LEAN')
+    vendor = json.loads((root / 'vendor/ATL_LEAN/lake-manifest.json').read_text())
+    pins = {p['name']: {'url': p.get('url'), 'rev': p.get('rev')} for p in vendor['packages']}
+    if pins != public:
+        raise ValueError('Compiler and root public dependency pins disagree')
     if used:
         for name, pin in public.items():
             directory = root / '.lake/packages' / name
@@ -108,14 +109,12 @@ def check_modules(root: Path, record: dict) -> None:
             if dependency not in modules and dependency.split('.')[0] not in {'Mathlib', 'Batteries', 'Lean', 'Init', 'Std', 'Aesop', 'Qq'}:
                 raise ValueError(f'Unresolved declared import: {name} -> {dependency}')
     config = tomllib.loads((root / 'lakefile.toml').read_text())
-    if record['component'] == 'compiler':
-        expected = {p.stem for p in (root / 'Lean').glob('*.lean')}
-        if set(config['defaultTargets']) != expected or {p['name'] for p in config['lean_lib']} != expected:
-            raise ValueError('Default targets must cover all compiler library modules')
-    else:
-        expected = {'Path2.' + p.stem for p in (root / 'Lean/Path2').glob('*.lean')}
-        if set(imports(root / 'Lean/Path2.lean')) != expected or config['defaultTargets'] != ['Path2']:
-            raise ValueError('Aggregate must import every model-checker proof module')
+    expected = {'Path2.' + p.stem for p in (root / 'Lean/Path2').glob('*.lean')}
+    aggregate = imports(root / 'Lean/Path2.lean')
+    if (not expected or set(aggregate) != expected or len(aggregate) != len(expected)
+            or config['defaultTargets'] != ['Path2']
+            or [lib['name'] for lib in config['lean_lib']] != ['Path2']):
+        raise ValueError('Aggregate must import every model-checker proof module')
 
 
 def anchors(path: Path) -> set[str]:

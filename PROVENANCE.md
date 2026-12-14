@@ -2,7 +2,16 @@
 
 Author: David Arruga.
 
-The original distribution (v1.0.0) used the Lean sources from revision
+## Reproducing a revision
+
+The tag `v1.0.0` identifies the first distribution. Its module documentation
+and verification files predate this edition. Use the instructions
+shipped with the revision you check. For a Git checkout, record the output
+of `git rev-parse HEAD` when citing or reporting a result.
+
+## Source history
+
+The initial import used Lean sources from development revision
 `0981b08261de9396b6801b88b7c43232272e2fba`. The current edition revises module
 documentation and groups the signature and axiom queries in
 `Lean/Verification/Results.lean`. Proofs use narrower scopes for typeclass
@@ -15,7 +24,7 @@ files and build configurations. The package checker verifies their integrity,
 but hashes are not a substitute for checking the proofs with Lean.
 
 The bundled compiler includes the 75 Lean files of the compiler distribution
-with source tree `f885540024318e9ccbcaa4f20a1a4cc4c02c6105` and the same
+at [commit `d4cec6f`](https://github.com/david-arruga/atl-to-acg-lean/tree/d4cec6fb9cf0ec924fa125a518c27192d4a35412) and the same
 build configuration. The source manifest records the individual file hashes.
 The compiler is a local Lake dependency; building the model checker requires
 neither an external compiler checkout nor access to its history.
