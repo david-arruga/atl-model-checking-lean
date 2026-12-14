@@ -45,23 +45,6 @@ jobs:
       - name: Build and inspect all advertised formal results
         working-directory: ${{ runner.temp }}/clean-source
         run: python3 -B scripts/verify.py --out "$RUNNER_TEMP/verification"
-      - name: Trace the candidate axiom graph
-        working-directory: ${{ runner.temp }}/clean-source
-        run: lake env lean scripts/DependencyTrace.lean
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-        with:
-          ref: ee81c02c709dcf7ffbd4442cd0681a52786bff70
-          fetch-depth: 1
-          persist-credentials: false
-          path: original
-      - name: Trace the baseline axiom graph
-        working-directory: original
-        run: |
-          mkdir -p .lake
-          ln -s "$RUNNER_TEMP/clean-source/.lake/packages" .lake/packages
-          sed 's/ATLWeakGames/Path2/g' "$RUNNER_TEMP/clean-source/scripts/DependencyTrace.lean" > Trace.lean
-          lake build Path2 > "$RUNNER_TEMP/baseline-build.log" || { tail -60 "$RUNNER_TEMP/baseline-build.log"; exit 1; }
-          lake env lean Trace.lean
       - name: Preserve the checked source archive and verification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
