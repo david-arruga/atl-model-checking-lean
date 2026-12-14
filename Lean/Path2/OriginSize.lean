@@ -63,6 +63,7 @@ variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
 variable [Fintype Agt] [DecidableEq Agt]
 
+omit [DecidableEq Agt] in
 theorem supportAtoms_length_le (q : ProgramState p) (H : Finset (OriginArena.ExecAtom p)) :
     (supportAtoms p q H).length ≤ 5 :=
   (List.length_filter_le _ _).trans (programState_usedAtoms_le_five p q)

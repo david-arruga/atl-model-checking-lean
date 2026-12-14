@@ -33,12 +33,14 @@ def indexOf (E : Listing C) (letter : S → P → Bool) (v : SharedVertex C p) :
     ⟨(vertexList C p E letter).idxOf v, List.idxOf_lt_length_iff.mpr hv⟩
   else initialIndex C p E letter
 
+omit [Fintype S] in
 theorem vertexAt_indexOf (E : Listing C) (letter : S → P → Bool)
     (v : SharedVertex C p) (hv : v ∈ vertexList C p E letter) :
     vertexAt C p E letter (indexOf C p E letter v) = v := by
   simp only [indexOf, dif_pos hv, vertexAt]
   exact List.idxOf_get (List.idxOf_lt_length_iff.mpr hv)
 
+omit [Fintype S] in
 theorem indexOf_vertexAt (E : Listing C) (letter : S → P → Bool)
     (i : VertexIndex C p E letter) :
     indexOf C p E letter (vertexAt C p E letter i) = i := by
@@ -61,6 +63,7 @@ theorem indexed_edge_iff (E : Listing C) (letter : S → P → Bool)
         (vertexAt C p E letter i) (vertexAt C p E letter j) :=
   mem_toArena_succ C p E letter i j
 
+omit [Fintype S] in
 theorem indexed_buchi_iff (E : Listing C) (letter : S → P → Bool)
     (i : VertexIndex C p E letter) :
     indexedBuchi C p E letter i ↔ sharedBuchi C p (vertexAt C p E letter i) := by

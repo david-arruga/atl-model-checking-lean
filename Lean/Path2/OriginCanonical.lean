@@ -33,11 +33,13 @@ def vertices (E : Listing C) (letter : S → P → Bool) : List (Vertex C p) :=
   E.states.flatMap (fun s => (programStateList p).flatMap
     (fun q => stateBlock C p E letter q s)) ++ [.top, .bot]
 
+omit [DecidableEq Agt] in
 theorem supports_length_le (q : ProgramState p) (letter : P → Bool) :
     (supports p q letter).length ≤ 2 :=
   (unique_length_le _).trans
     (ACGFiniteEnumerationSize.programSupportList_length_le_two p q letter)
 
+omit [DecidableEq Agt] in
 theorem atoms_length_le (q : ProgramState p) (H : Finset (OriginArena.ExecAtom p)) :
     (atoms p q H).length ≤ 5 :=
   (unique_length_le _).trans (OriginSize.supportAtoms_length_le p q H)
