@@ -1,10 +1,12 @@
 import Path2.CoalitionListViews
 import Path2.CoalitionCache
 
-/-! Build ordinary move-function lists once from the actual concrete cache.
-Preparation enumerates masks, reads each actual stored list and constructs its
-views. Queries return stored lists, without mapping or copying their elements.
-The concrete source cache is retained alongside the view array. -/
+/-!
+# Function views of cached moves
+
+For each mask the construction reads the corresponding list of tuples and forms the function
+views used by the move interface.
+-/
 namespace Path2.CoalitionViewCache
 open MixedRadix CoalitionProfile CoalitionEnumeration CoalitionIndex
 
@@ -12,7 +14,7 @@ variable {a : Nat}
 
 abbrev Entry (r : Radices a) := Σ m : Mask a, List (CoalitionListViews.Move r m)
 
-/-- Specification only. Preparation uses the actual cache query's returned list. -/
+/-- The specification of the stored move list obtained from a cache query. -/
 def values (m : Prices) (r : Radices a) (mask : Mask a) :
     List (CoalitionListViews.Move r mask) :=
   (movesTimed m r mask).1.map (CoalitionListViews.equiv r mask)

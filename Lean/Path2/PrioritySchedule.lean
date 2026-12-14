@@ -1,8 +1,12 @@
 import Path2.PriorityBuckets
 import Path2.PersistentAttractor
 
-/-! Actual descending schedule, including empty levels. Each vertex is copied
-from its unique bucket into exactly one seed list; no sorting or vertex rescans. -/
+/-!
+# A descending schedule of seeds
+
+Traversing the priority buckets in descending order puts each vertex in exactly one seed
+list. Empty levels contribute to the schedule length.
+-/
 namespace Path2.PrioritySchedule
 
 open IndexedAdjacency PriorityBuckets

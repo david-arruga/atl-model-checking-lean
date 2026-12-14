@@ -2,15 +2,10 @@ import Path2.IndexedProgram
 import ACGFiniteProgramSupportCost
 
 /-!
-Use the prepared node array in the real transition/support preparation.
-Evaluation, candidate generation and pruning run; no completed-support oracle
-is supplied. Values match the existing ordered lists, including duplicates.
+# Supports of indexed transitions
 
-The bounds retain explicit prices for array operations, letter/resolve calls,
-coalition complement and Finset primitives. They certify the counter of this
-execution under that abstract primitive model, not backend machine prices.
-The batch entry prepares the node table once and reuses it for all queries.
-Producing the query list, CGS data, indexed graph and solver is outside it.
+A lookup in the program array supplies the node for transition emission, evaluation and
+support pruning. The budget includes the label queries.
 -/
 namespace Path2.IndexedSupports
 
@@ -34,7 +29,7 @@ theorem supportTimed_value (a : ArrayPrices) (c : Prices) (t : Table p)
   simp only [supportTimed, minimalSupportTimed_value, evaluateTimed_value,
     schemaTimed_value, programSupportList]
 
-/-- Unlike the inherited budget, this contains no store-size factor. -/
+/-- The lookup bound is independent of the number of stored nodes. -/
 def supportBudget (a : ArrayPrices) (c : Prices) : Nat :=
   103 + a.read + c.flip + 5 * c.letter + 5 * c.resolve + 2 * c.union + 8 * c.subset
 
@@ -65,8 +60,8 @@ theorem supportTimed_mem_iff (a : ArrayPrices) (c : Prices) (t : Table p)
     H ∈ (supportTimed a c t q letter).1 ↔ H ∈ programSupports flipCoal p q letter := by
   rw [supportTimed_value, mem_programSupportList_iff]
 
-/-- Query inputs retain their labels as actual callbacks; callback prices
-remain explicit. Each recursive call shares the same prepared table. -/
+/-- Each recursive call reuses the prepared table. Boolean label queries retain their
+individual costs. -/
 def queryRowsTimed (a : ArrayPrices) (c : Prices) (t : Table p) :
     List (ProgramState p × (P → Bool)) →
       List (List (Finset (ACGFiniteEnumeration.ExecAtom p))) × Nat

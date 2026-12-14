@@ -2,14 +2,10 @@ import Path2.SharedIndexedGame
 import Path2.OriginWeakGame
 
 /-!
-Initial-state semantic composition for the compiled origin weak game.
-The ACG Program is the actual intermediate object. The explicit finite-CGS
-listing and Boolean labeling compatibility are parameters, not inferred cost
-bounds. Abstract ATL coalition encoding remains a logical specialization;
-coded `Input` is the executable-facing compiler input.
+# ATL satisfaction and the initial weak-game position
 
-This is correctness of the game reduction, not yet a weak-game decision
-algorithm, graph-size theorem, or whole-execution complexity certificate.
+Compilation, transport of winning strategies and the equivalence of the two objectives
+connect the initial weak-game verdict to truth of the formula.
 -/
 namespace Path2.WeakAcceptance
 
@@ -40,6 +36,8 @@ theorem compiled_weak_initial_iff_accepts
   rw [erase_initialOrigin] at h
   exact h.symm.trans (shared_initial_win_iff_accepts C (compileInput f) E letter hletter)
 
+/-- Winning the initial weak-game position is equivalent to satisfaction of the decoded ATL
+formula. -/
 theorem compiled_weak_initial_iff_models
     (f : Input P (CoalitionCode Agt)) (E : Listing C) (letter : S → P → Bool)
     (hletter : ∀ s a, letter s a = true ↔ C.labeling s a) :

@@ -1,11 +1,10 @@
 import Path2.PositionDirectory
 
-/-! Actual outgoing adjacency arrays. One insertion per input pair reads the
-source row, prepends its destination and writes the row back. Array allocation,
-read and write prices are explicit source-operation charges; backend uniqueness,
-copy-on-write and allocator costs are separate representation obligations.
-The source-bound proofs erase; no runtime membership test or vertex search runs.
-Rows keep reverse insertion order and may contain repeated destinations.
+/-!
+# Adjacency arrays
+
+An edge insertion reads the source row, prepends its destination and writes back the row.
+Repeated edges remain distinct occurrences.
 -/
 namespace Path2.IndexedAdjacency
 

@@ -1,7 +1,11 @@
 import Path2.AttractorRanks
 
-/-! Positional reachability and avoidance for finite total arenas.
-All strategies and ranks here are proof witnesses, not new runtime routines. -/
+/-!
+# Reachability and avoidance
+
+On a finite total arena, positional strategies witness reachability inside an attractor and
+avoidance outside it.
+-/
 namespace Path2.AttractorStrategies
 
 open AttractorClosure AttractorRanks

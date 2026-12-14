@@ -1,12 +1,12 @@
 import Path2.IndexedProgram
 import Path2.ProgramRank
 
-/-! Compute semantic ranks and both acceptance bits once, from the actual
-newest-first program rows. Each row uses at most two earlier array reads.
-No formula denotation is evaluated by the executable code. Counters use the
-explicit array prices and the existing fixed-word/record arithmetic model.
-The default cell is used only by the total optional-read interface; program
-queries are in range. Proof fields, including coalition denotations, erase. -/
+/-!
+# Computing ranks and acceptance bits
+
+Each program node depends on at most two earlier rows. These dependencies allow both
+polarities to be evaluated from the stored child data.
+-/
 namespace Path2.IndexedRank
 
 open ATLExecutable ATLCompilation CompilerRank CompilerColouring

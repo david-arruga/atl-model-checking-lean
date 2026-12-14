@@ -1,9 +1,10 @@
 import Path2.OriginEdgeMass
 
-/-! Counted state/terminal destinations. The directory is actually prepared by
-the caller's composed execution. Sink addresses are computed from one counted
-length traversal. All list lookups below occur only in specifications/proofs.
-Move retrieval, complement, move combination and transition prices are explicit.
+/-!
+# State and sink destinations
+
+State targets use the position directory. The two terminal positions are identified by their
+offsets in the canonical enumeration.
 -/
 namespace Path2.OriginEdgeTargets
 

@@ -1,9 +1,10 @@
 import Lean.Elab.Tactic.Omega
 
 /-!
-PATH2 v0.02: candidate proof sources, NOT compiled in the delivery environment.
-Elementary sequence lemmas used by the M1 recolouring proof. No assumptions
-about the ATL compiler, an arena generator, or winning regions are introduced.
+# Recurrence and stabilization
+
+The sequence lemmas relate occurrences arbitrarily far along a play to eventual properties
+used in the priority argument.
 -/
 namespace Path2
 

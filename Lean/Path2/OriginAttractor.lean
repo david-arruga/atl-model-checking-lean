@@ -1,10 +1,12 @@
 import Path2.SeededPropagation
 import Path2.OriginPropagation
 
-/-! Exact least-fixed-point attractors for either player of the actual
-constructed game. This includes marked-queue allocation, supplied seed requests
-and exhaustive propagation. Priority selection, weak-game scheduling, strategy
-extraction and total weak winning decisions remain separate obligations. -/
+/-!
+# Attractors in the constructed game
+
+Queue propagation computes the least controllable-predecessor fixed point for either player
+from the specified seeds.
+-/
 namespace Path2.OriginAttractor
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume

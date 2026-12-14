@@ -1,8 +1,12 @@
 import Path2.ProfileAdapters
 import Path2.CoalitionIndex
 
-/-! Concrete complement, counted functional mask access/packing, and equality.
-Function creation and function evaluation are separate operations. -/
+/-!
+# Operations on coalition masks
+
+The implementation complements masks, reads membership bits and packs function views. The
+counters separate closure formation from evaluation.
+-/
 namespace Path2.MaskAdapters
 open MixedRadix JointProfile CoalitionProfile ATLExecutable
 
@@ -83,7 +87,7 @@ theorem flipTimed_cost {a : Nat} (m : Mask a) :
       have ht := ih m.2
       omega
 
-/-- Equality uses the actual direct mask keys, without any function equality. -/
+/-- Mask equality is decided by comparing keys. -/
 def equalTimed (c : Prices) (equal : Nat) {a : Nat} (m k : Mask a) : Bool × Nat :=
   let x := CoalitionIndex.maskKeyTimed c m
   let y := CoalitionIndex.maskKeyTimed c k

@@ -2,10 +2,12 @@ import Path2.CounterPropagation
 import Path2.PredecessorMass
 import Path2.OriginSolverData
 
-/-! Use the actual prepared game arrays for one chosen-player propagation
-phase. Seed selection, phase scheduling, attractor correctness and weak-game
-winning decisions remain separate obligations. The bounded run here exhausts
-its queue and preserves exact residual counters. -/
+/-!
+# One propagation phase
+
+The prepared predecessor arrays and degrees support queue propagation for the selected
+player. Seed selection and scheduling are separate operations.
+-/
 namespace Path2.OriginPropagation
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume IndexedSolverData

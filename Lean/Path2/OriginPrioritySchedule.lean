@@ -1,9 +1,12 @@
 import Path2.ScheduledPropagation
 import Path2.OriginPersistentAttractor
 
-/-! Generate and execute the descending schedule from actual colour metadata.
-The returned marks mean removal, not the eventual-parity winning decision.
-Array/backend prices remain explicit. -/
+/-!
+# Processing priority levels
+
+The vertex metadata determines a descending schedule. The resulting marks record which
+positions have been removed; phase labels identify the associated players.
+-/
 namespace Path2.OriginPrioritySchedule
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume

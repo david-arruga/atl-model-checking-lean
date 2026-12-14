@@ -1,13 +1,10 @@
 import Path2.IndexedProgram
 
 /-!
-A finite row-major input is supplied as a list of cells, not a lookup callback.
-Preparation reserves one array and pushes every cell once in its input order.
-The same returned table is used by direct row/column queries. The raw list is
-observed only by the specification after preparation. Shape certificates erase.
+# Dense state labels
 
-Array prices are the existing abstract primitive prices. Arithmetic and fixed
-record operations retain the source model; this is not a machine-cost theorem.
+The input lists cells in row-major order. Preparation stores them in an array, so a state
+and proposition identify a cell by its offset.
 -/
 namespace Path2.DenseInputTable
 

@@ -1,9 +1,12 @@
 import Path2.CoalitionAdapters
 import Path2.TransitionDirectoryCGS
 
-/-! Composition uses the actual counted combination result in the prepared
-transition query. This is one concrete response operation, not yet the whole
-legacy origin pipeline. -/
+/-!
+# Successors of complementary moves
+
+Combine the two moves into a joint tuple and use it to query the prepared transition row.
+The bound includes both operations.
+-/
 namespace Path2.CoalitionTransition
 open MixedRadix CoalitionProfile ATLExecutable ACGFiniteMoves
 open CoalitionAdapters TransitionDirectoryCGS

@@ -1,9 +1,12 @@
 import Path2.LabelledAttractor
 import Path2.OriginPrioritySchedule
 
-/-! Actual phase-player table for the generated constructed-game schedule.
-Coverage, phase assignment and aggregate cost are checked here. Whether an
-assigned player wins the eventual-priority game remains a semantic obligation. -/
+/-!
+# Player labels for the priority schedule
+
+The generated schedule assigns each processed vertex to its phase player. Coverage and the
+work bound follow from the shared propagation state.
+-/
 namespace Path2.OriginLabelledSchedule
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume

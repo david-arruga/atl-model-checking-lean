@@ -1,17 +1,19 @@
 import ATLExecutable
 
-/-! Counted normalization and occurrence compilation returning the actual
-Program consumed by PATH2. The two inherited phases run once each. The
-well-formedness certificate is proof-only; it does not run an uncounted build.
-The source model charges one fixed setup/output unit and the existing unit
-record-operation counters. Parsing and atom/coalition payload preparation are
-supplied-input work. No separate symbolic transition table is emitted here. -/
+/-!
+# Compiling coded ATL syntax
+
+Normalization and occurrence allocation produce the symbolic program used by the model
+checker. Erasing the counter recovers the compiler's value.
+-/
 namespace Path2.InputCompiler
 
 open ATLExecutable
 
 variable {P CC : Type}
 
+/-- Normalize a coded formula and allocate its signed program, returning the source-operation
+count. -/
 def compileTimed (f : Input P CC) : Program P CC × Nat :=
   let normalized := normalizeTimed f false
   let built := buildTimed normalized.1 (emptyStore P CC)
@@ -34,6 +36,7 @@ theorem compileTimed_cost (f : Input P CC) :
       2 * syntaxSize (normalizeInput f false) + temporalCount (normalizeInput f false) + 1 := by
   simp only [compileTimed, normalizeTimed_cost, buildTimed_cost, normalizeTimed_value, Nat.add_assoc]
 
+/-- The compiler charges at most four units per input node and one fixed unit. -/
 theorem compileTimed_linear (f : Input P CC) :
     (compileTimed f).2 ≤ 1 + 4 * inputNodeCount f := by
   rw [compileTimed_cost]

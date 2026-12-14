@@ -2,13 +2,13 @@ import Path2.ConcreteInputPrices
 import Path2.DenseInputTable
 import Path2.InputCompiler
 
-/-! Complete concrete coded-input entry. Compile the mask formula, prepare
-the explicit model rows and dense Boolean cells, then construct and solve once.
-Every stage passes its actual returned value forward and its counter is charged.
-The CGS/representation and label agreements are semantic certificates. No
-runtime Listing, label callback, prepared Program/model, game, cap or winner
-is supplied. Parsing, dense-name conversion and backend prices remain outside
-this finite explicit input contract. -/
+/-!
+# Finite ATL model checking
+
+The decision procedure compiles the input, prepares transition rows and labels, then builds
+and solves the game. Representation hypotheses connect the supplied tables to the CGS. The
+operation bound starts from typed inputs and excludes external parsing.
+-/
 namespace Path2.ConcreteInputDecision
 open ATLExecutable CoalitionProfile ConcreteInputPrices
 
@@ -17,7 +17,7 @@ variable (c : Prices) (raw : TransitionDirectory.Raw (Fin n) a n)
 variable (h : TransitionDirectoryCGS.Represents C raw)
 variable (cells : DenseInputTable.Raw Bool n k)
 
-/-- Actual prepared values; the dense query's full price is retained. -/
+/-- Solve with the prepared model and labels, charging the full cost of each dense lookup. -/
 def preparedTimed (p : Program (Fin k) (Mask a))
     (model : ConcreteModel.Table raw) (labels : DenseInputTable.Table cells) : Bool × Nat :=
   ConcreteDecision.prepareAndRunTimed C p h model c.program c.keys c.equal c.directory
@@ -45,6 +45,8 @@ theorem prepared_bound (f : Input (Fin k) (Mask a))
     (DenseInputTable.queryTimed c.inputLabels labels) c.buckets c.propagation c.labels c.initial
     f (c.inputLabels.read + 3) (fun _ _ => Nat.le_refl _)
 
+/-- Decide the input formula at the initial CGS state and count compilation, model and label
+preparation, construction and solving. -/
 def runTimed (f : Input (Fin k) (Mask a)) : Bool × Nat :=
   let compiled := InputCompiler.compileTimed f
   let model := ConcreteModel.prepareTimed raw
@@ -65,6 +67,7 @@ theorem runTimed_cost (f : Input (Fin k) (Mask a)) :
         (DenseInputTable.prepareTimed c.inputLabels cells).1).2 + 4 := by
   simp only [runTimed, InputCompiler.compileTimed_value]
 
+/-- The answer is true exactly when the represented system satisfies the input formula. -/
 theorem runTimed_true_iff_models (f : Input (Fin k) (Mask a))
     (hlabels : ∀ s x, cells.read s x = true ↔ C.labeling s x) :
     (runTimed C c raw h cells f).1 = true ↔
@@ -73,6 +76,7 @@ theorem runTimed_true_iff_models (f : Input (Fin k) (Mask a))
   exact prepared_true_iff_models C c raw h cells f (ConcreteModel.prepareTimed raw).1
     (DenseInputTable.prepareTimed c.inputLabels cells).1 hlabels
 
+/-- A false answer characterizes failure of the original formula at the initial state. -/
 theorem runTimed_false_iff_not_models (f : Input (Fin k) (Mask a))
     (hlabels : ∀ s x, cells.read s x = true ↔ C.labeling s x) :
     (runTimed C c raw h cells f).1 = false ↔
@@ -80,6 +84,8 @@ theorem runTimed_false_iff_not_models (f : Input (Fin k) (Mask a))
   rw [← runTimed_true_iff_models C c raw h cells f hlabels]
   cases (runTimed C c raw h cells f).1 <;> simp
 
+/-- Separate formula compilation, model preparation, dense label preparation and the work
+proportional to formula size times transition volume. -/
 theorem runTimed_cost_separated (f : Input (Fin k) (Mask a)) :
     (runTimed C c raw h cells f).2 ≤ constant c a + labelCoefficient c * (n * k) +
       4 * inputNodeCount f + modelCoefficient a * ConcreteVertices.volume C +
@@ -113,13 +119,15 @@ include h in
 theorem volume_eq_input_mass : ConcreteVertices.volume C = TransitionDirectory.mass raw.rows := by
   exact (TransitionDirectoryCGS.mass_eq_dense_sum C h).symm
 
-/-- The bound uses the actual number of supplied transition and label cells. -/
+/-- The bound in terms of the numbers of supplied transition and label cells. -/
 theorem runTimed_input_linear (f : Input (Fin k) (Mask a)) :
     (runTimed C c raw h cells f).2 ≤ constant c a + labelCoefficient c * cells.cells.length +
       coefficient c a * inputNodeCount f * TransitionDirectory.mass raw.rows := by
   rw [cells.length_ok, ← volume_eq_input_mass C raw h]
   exact runTimed_linear C c raw h cells f
 
+/-- For fixed primitive prices and agent count, one coefficient bounds all inputs in terms of
+label cells, formula nodes and transition cells. -/
 theorem runTimed_uniform (f : Input (Fin k) (Mask a)) :
     (runTimed C c raw h cells f).2 ≤ linearFactor c a *
       (1 + cells.cells.length + inputNodeCount f * TransitionDirectory.mass raw.rows) := by
@@ -131,6 +139,8 @@ theorem runTimed_uniform (f : Input (Fin k) (Mask a)) :
   have hcc := Nat.mul_le_mul_right (inputNodeCount f * TransitionDirectory.mass raw.rows) hc
   nlinarith
 
+/-- The same execution returns a correct Boolean and a counter bounded in terms of the
+supplied input sizes. -/
 theorem correct_cost (f : Input (Fin k) (Mask a))
     (hlabels : ∀ s x, cells.read s x = true ↔ C.labeling s x) :
     let result := runTimed C c raw h cells f
@@ -139,6 +149,8 @@ theorem correct_cost (f : Input (Fin k) (Mask a))
         coefficient c a * inputNodeCount f * TransitionDirectory.mass raw.rows :=
   ⟨runTimed_true_iff_models C c raw h cells f hlabels, runTimed_input_linear C c raw h cells f⟩
 
+/-- Explicit coefficients for the complete decision procedure under the unit-price
+convention. -/
 theorem unit_correct_cost (f : Input (Fin k) (Mask a))
     (hlabels : ∀ s x, cells.read s x = true ↔ C.labeling s x) :
     let result := runTimed C unitPrices raw h cells f

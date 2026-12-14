@@ -1,9 +1,11 @@
 import Path2.CoalitionProfile
 
-/-! Actual generation of all binary masks and their canonical move lists.
-The retained lists share their already computed tails. Source counters include
-list cells, tuple construction and arithmetic; backend allocation is not proved.
-No lookup, semantic closure evaluation or decision-pipeline cost is claimed. -/
+/-!
+# Enumerating coalitions and their moves
+
+Binary masks index canonical move lists. The recursion shares previously computed tails when
+constructing the lists.
+-/
 namespace Path2.CoalitionEnumeration
 open MixedRadix MixedRadixEnumeration CoalitionProfile
 open ATLExecutable ACGFiniteMoves ACGFiniteMoveVolume
@@ -76,7 +78,7 @@ theorem movesTimed_cost (c : Prices) {a : Nat} (r : Radices a) (m : Mask a) :
   simp only [movesTimed, enumerateTimed_cost, shapeTimed_value, shapeTimed_cost]
   ring
 
-/-- A stored mask and its actual generated list, with dependent shape. -/
+/-- A mask paired with a list of moves of the corresponding shape. -/
 abbrev Entry {a : Nat} (r : Radices a) := Σ m : Mask a, List (Profile (shape r m))
 
 def generateTimed (c : Prices) {a : Nat} (r : Radices a) :

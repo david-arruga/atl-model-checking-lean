@@ -1,14 +1,10 @@
 import Path2.OriginArena
 
 /-!
-Global game layer for the PATH2 origin-tagged arena.
+# Equivalence of the two acceptance arenas
 
-The local projection theorems in OriginArena are turned here into actual total
-Büchi arenas. A positional Accept win in PATH1's shared finite-vertex arena
-lifts to a positional Accept win in the origin-tagged arena. The reverse
-direction uses explicit history memory and PATH1's historical-to-positional
-theorem. Both directions are proved here; the weak objective is a separate
-layer in OriginWeakGame.
+Projection forgets the origin tags. Lifting and projecting strategies relates the winning
+conditions of the two Büchi games.
 -/
 
 namespace Path2
@@ -102,8 +98,7 @@ theorem lift_shared_edge (letter : S → P → Bool)
     Projection.successor_lift C p letter v.val v.property hz
   exact ⟨⟨w, OriginArena.edge_target_valid C p letter he⟩, he, hw⟩
 
-/-- Version with an explicit legality hypothesis; this avoids encoding
-strategy validity as data in the definition above. -/
+/-- Lift a strategy whose legality is provided as a separate hypothesis. -/
 noncomputable def liftSharedStrategyOf
     (letter : S → P → Bool)
     (sigma : MemorylessStrategy (SharedVertex C p))
@@ -199,8 +194,8 @@ theorem shared_win_implies_origin_win
   exact (erase_play_buchi_iff C p letter rho).mpr hb
 
 
-/-- PATH1's raw finite-vertex arena is finitely branching because every
-successor set is represented by an actual Finset. -/
+/-- Each successor set in the shared arena is represented by a finite set, so the arena is
+finitely branching. -/
 theorem shared_finitely_branching (letter : S → P → Bool) :
     (sharedArena C p letter).FinitelyBranching := by
   intro v
@@ -435,6 +430,8 @@ theorem origin_win_implies_shared_win
     (shared_finitely_branching C p letter)
     (eraseValid C p letter v)).mp hh
 
+/-- Forgetting the origin of auxiliary positions preserves and reflects membership in the
+winning region of Accept. -/
 theorem origin_shared_win_iff
     (letter : S → P → Bool) (v : OVertex C p letter) :
     WinningRegionAcc (originGame C p letter) v ↔

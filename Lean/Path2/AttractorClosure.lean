@@ -1,8 +1,11 @@
 import Path2.PropagationMembership
 
-/-! A proof-only least controllable-predecessor fixed point, and its exact
-characterization by the existing queue loop once that loop is exhausted.
-No fixed-point specification is executed by the solver. -/
+/-!
+# Attractors as least fixed points
+
+When the queue is exhausted, the marked vertices form the least set containing the seeds and
+closed under controllable predecessors.
+-/
 namespace Path2.AttractorClosure
 
 open CounterPropagation PropagationMembership

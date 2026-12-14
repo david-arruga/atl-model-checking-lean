@@ -1,7 +1,11 @@
 import Path2.PrioritySchedule
 
-/-! Descending phases exhaust the active set. This is a removal/control result;
-the queue mark alone does not record which player wins a removed vertex. -/
+/-!
+# Coverage of the descending schedule
+
+The phases exhaust the active set. This establishes coverage; identifying the winner of a
+removed vertex additionally uses its phase label.
+-/
 namespace Path2.ScheduledPropagation
 
 open CounterPropagation PersistentAttractor

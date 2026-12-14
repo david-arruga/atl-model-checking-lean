@@ -1,9 +1,11 @@
 import Path2.CoalitionIndex
 
-/-! A prepared array of the actual coalition lists for one concrete radix tuple.
-Only preparation enumerates moves. A query encodes the concrete binary mask,
-reverses its index using the stored array size, and returns the stored list.
-Dependent casts erase; subtraction has its own explicit primitive price. -/
+/-!
+# Caching moves by coalition
+
+For a fixed tuple of action counts, preparation enumerates the legal moves of each
+coalition. A query encodes the mask and reads the corresponding list.
+-/
 namespace Path2.CoalitionCache
 open MixedRadix CoalitionProfile CoalitionEnumeration CoalitionIndex
 

@@ -1,9 +1,10 @@
 import Path2.PreparedOrigin
 
 /-!
-Executable local deduplication. The quadratic generic bound is only applied
-to compiler-local lists of length at most two or five, never to the global
-vertex list. Equality prices are explicit, as are all filter traversals.
+# Duplicate removal on small lists
+
+The quadratic comparison bound is applied to local support and atom lists of bounded length,
+independently of the size of the game.
 -/
 namespace Path2.LocalUnique
 

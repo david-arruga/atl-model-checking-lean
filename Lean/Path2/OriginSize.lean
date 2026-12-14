@@ -3,10 +3,10 @@ import ACGFiniteEnumerationSize
 import ACGFiniteMoveVolume
 
 /-!
-Output-volume bounds for the concrete origin enumeration. The list lengths
-include repeated entries, hence also bound the numbers of distinct vertices
-and edges. These are not running-time claims for list operations or indexing.
-The constants count the actual silent-atom and surrender/totalization cases.
+# Size of the origin-tagged arena
+
+Lengths of the vertex and successor lists count occurrences, including repetitions, and
+therefore bound the numbers of distinct vertices and edges.
 -/
 namespace Path2.OriginSize
 

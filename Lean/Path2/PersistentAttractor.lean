@@ -2,8 +2,12 @@ import Path2.RelativePropagation
 import Path2.PropagationAmortized
 import Path2.SeededPropagation
 
-/-! Reuse the same queue, marks and residual counters across supplied phases.
-No graph filtering, new allocation, or counter reset occurs at a phase boundary. -/
+/-!
+# Reusing the propagation state
+
+Each phase inherits the queue, marks and counters left by the preceding phase. The active
+subarena is represented implicitly by the unprocessed vertices.
+-/
 namespace Path2.PersistentAttractor
 
 open CounterPropagation PropagationMembership

@@ -1,7 +1,11 @@
 import Path2.AttractorClosure
 
-/-! Proof-only finite ranks for the independently specified attractor.
-Neither the finite layers nor the least ranks are executed by the queue solver. -/
+/-!
+# Ranks in a finite attractor
+
+The first layer containing a vertex defines its reachability rank. These layers are used in
+the proof and need not be stored by the solver.
+-/
 namespace Path2.AttractorRanks
 
 open Classical AttractorClosure

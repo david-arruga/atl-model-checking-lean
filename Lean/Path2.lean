@@ -128,3 +128,10 @@ import Path2.ConcreteDecision
 import Path2.ConcreteInputPrices
 
 import Path2.ConcreteInputDecision
+
+/-!
+# ATL model checking via weak games
+
+This module imports the compilation, game construction, solver and cost results. The finite
+decision procedure is defined in `Path2.ConcreteInputDecision`.
+-/

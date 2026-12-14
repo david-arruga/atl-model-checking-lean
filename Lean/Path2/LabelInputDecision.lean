@@ -2,13 +2,10 @@ import Path2.DenseInputTable
 import Path2.InputDecision
 
 /-!
-Prepare an explicit Boolean label matrix and pass its actual array reader to
-the existing coded-input decision. Both counters are charged. Label callback
-prices are replaced by the prepared reader's source cost, not left at one.
+# Decision with an explicit labeling table
 
-This finite-alphabet entry specializes, without altering, the earlier generic
-theorems. Input parsing/dense conversion, Listing generation, move/transition
-representation and backend array/word prices are still outside this result.
+Preparing the table supplies a reader for the decision procedure. The total counter includes
+preparation and each subsequent lookup.
 -/
 namespace Path2.LabelInputDecision
 

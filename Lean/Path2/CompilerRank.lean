@@ -1,17 +1,18 @@
 import ATLCompilation
 
 /-!
-Candidate sources for the PATH2 rank bridge.
-Imports the ACTUAL PATH1 Form, negate, deltaSpec, finiteAutomaton and
-finite_delta_labels. It does not redeclare ATL syntax or assume compilation
-correctness. This file has not been elaborated in the delivery environment.
+# Ranks of formula obligations
+
+The rank argument follows atoms occurring in the transition schema. It distinguishes descent
+to a subformula from the continuation of a temporal obligation.
 -/
 namespace Path2
 namespace CompilerRank
 
 open ATLCompilation
 
-/-- The measure of MAIN_MEJORADO, not the size of a printed formula. -/
+/-- Rank counts the internal nodes of a normalized formula, assigning zero to constants and
+literals. -/
 def rank {P Agt : Type} : Form P Agt → Nat
   | .truth _ | .lit _ _ => 0
   | .next _ _ f | .globally _ _ f => 1 + rank f
@@ -39,8 +40,8 @@ theorem rank_le_nodeCount {P Agt : Type} (f : Form P Agt) :
     rank f ≤ nodeCount f := by
   induction f <;> simp_all only [rank, nodeCount] <;> omega
 
-/-- All emitted atoms, including atoms in alternatives never chosen by a run.
-The exceptional case states label equality, temporality AND strategic motion. -/
+/-- Every emitted atom decreases rank unless it is a strategic continuation of the same
+temporal formula. -/
 theorem delta_descent {P Agt : Type} (q : Form P Agt) (sigma : P → Prop)
     (a : StrategicAtom (Form P Agt) Agt) (ha : Occurs a (deltaSpec q sigma)) :
     rank (atomTarget a) < rank q ∨
@@ -192,8 +193,8 @@ theorem occurs_map {X Y : Type} (m : X → Y) (a : X) (d : PosBool X)
     (a : StrategicAtom Q Agt) : strategic (mapAtom m a) ↔ strategic a := by
   cases a <;> rfl
 
-/-- Actual finiteAutomaton transitions, using the inherited round-trip theorem.
-Equal labels need not be equal candidate indices. -/
+/-- The descent property transfers to indexed transitions. Equal labels may have different
+indices. -/
 theorem finite_target_descent {P Agt : Type} (root : Form P Agt)
     (i : CandidateIndex root) (sigma : P → Prop)
     (a : StrategicAtom (CandidateIndex root) Agt)

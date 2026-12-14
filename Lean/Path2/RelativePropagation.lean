@@ -1,7 +1,11 @@
 import Path2.RelativeAttractor
 
-/-! A phase may change player, but previously removed vertices are already
-processed. Only active processed successors trigger the relative closure law. -/
+/-!
+# Propagation in the active subarena
+
+Changing the phase player preserves the processed set. The residual counters account for
+successors removed in preceding phases.
+-/
 namespace Path2.RelativePropagation
 
 open CounterPropagation PropagationMembership

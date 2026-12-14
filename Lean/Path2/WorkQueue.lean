@@ -1,8 +1,11 @@
 import Path2.IndexedSolverData
 
-/-! Append-only FIFO, with a cached read cursor and direct membership marks.
-Each vertex is appended at most once. Logical list views and proof fields erase.
-The array primitive prices remain explicit; allocator/word costs are separate. -/
+/-!
+# A queue with persistent membership marks
+
+A read cursor advances through an append-only array. Membership marks ensure that each
+vertex enters the queue at most once.
+-/
 namespace Path2.WorkQueue
 
 open IndexedSolverData

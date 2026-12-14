@@ -1,8 +1,12 @@
 import Path2.MixedRadix
 import Mathlib.Tactic.Ring
 
-/-! A counted descending enumeration. Bounds and casts erase; every returned
-profile is produced by the actual decodeTimed call in the loop. -/
+/-!
+# Enumerating legal tuples
+
+Decode indices in descending order. The traversal charges each decoding operation and
+preserves the order of the resulting profiles.
+-/
 namespace Path2.MixedRadixEnumeration
 open MixedRadix
 

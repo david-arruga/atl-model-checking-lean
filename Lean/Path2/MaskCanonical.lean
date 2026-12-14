@@ -2,11 +2,12 @@ import Path2.CountedUnique
 import Path2.MaskSupports
 import Path2.OriginCanonical
 
-/-! Actual canonical local preparation. Support equality uses counted subset
-tests. Atoms are selected from the ordered emitted schema list, then deduplicated
-using concrete equality. Raw support order is not substituted for schema order.
-Finite sets and semantic coalition functions appear only in specifications.
-The counter composes actual callback costs in the inherited source model. -/
+/-!
+# Canonical supports and atoms
+
+Mutual inclusion decides equality of supports. Filtering the ordered transition atoms and
+removing duplicates gives the local atom list.
+-/
 namespace Path2.MaskCanonical
 open ATLExecutable ACGExecutableTransition ACGFiniteEnumeration ACGFiniteUsedAtoms
 open ACGFiniteListCost ACGFinitePreparationPrimitives CoalitionProfile

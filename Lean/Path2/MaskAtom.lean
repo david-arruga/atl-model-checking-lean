@@ -1,9 +1,11 @@
 import Path2.MaskEmission
 
-/-! Actual equality on concrete atoms. Only bounded-state indices, Boolean
-polarity, constructor tags and direct concrete mask keys are inspected.
-The counter uses the inherited unit Nat/record model and explicit key prices.
-Functional coalition erasure occurs only in the specification. -/
+/-!
+# Equality of strategic atoms
+
+Comparison inspects the constructor, target index, polarity and coalition key. Equality of
+the semantic interpretations justifies the test.
+-/
 namespace Path2.MaskAtom
 open ATLExecutable ACGExecutableTransition CoalitionProfile
 

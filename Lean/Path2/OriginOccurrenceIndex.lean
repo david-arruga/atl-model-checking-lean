@@ -1,14 +1,10 @@
 import Path2.PreparedOrigin
 
 /-!
-Assign consecutive identifiers to the actual generated list positions in one
-traversal. Equal semantic vertices may occupy different positions: these are
-OCCURRENCE addresses, not a canonical inverse map from OriginArena.Vertex.
-No search for a vertex and no global deduplication is performed.
+# Numbering occurrences
 
-The next graph stage must choose valid destinations/representatives and prove
-strategy transport if duplicate occurrences are retained. List getElem in
-the specification below is not claimed to be constant-time executable lookup.
+A single traversal assigns consecutive identifiers to list positions. Equal semantic
+vertices may occur at different positions before uniqueness is imposed.
 -/
 namespace Path2.OriginOccurrenceIndex
 

@@ -1,9 +1,12 @@
 import Path2.CoalitionDirectory
 import Path2.TransitionDirectoryCGS
 
-/-! The global cache is prepared from concrete input row shapes. CGS agreement
-is proof-only. The runtime query returns a concrete list by erased shape cast;
-the semantic map to functional coalition codes has no runtime price here. -/
+/-!
+# Correctness of the coalition directory
+
+Agreement of the input rows with the CGS identifies each stored list with the legal
+coalition moves at that state.
+-/
 namespace Path2.CoalitionDirectoryCGS
 open MixedRadix CoalitionProfile ATLExecutable ACGFiniteMoves
 open ACGFiniteMoveVolume ACGFiniteEnumeration

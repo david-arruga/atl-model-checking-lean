@@ -1,8 +1,12 @@
 import Path2.AttractorStrategies
 import Path2.OriginAttractor
 
-/-! The actual queue mark decides positional reachability in the constructed
-arena. This does not yet decide the eventual-priority weak winning objective. -/
+/-!
+# Reachability strategies on the constructed arena
+
+Queue membership characterizes the region from which a player can force a visit to a seed.
+Winning the weak objective additionally requires the priority argument.
+-/
 namespace Path2.OriginAttractorStrategies
 
 open ATLExecutable ACGFiniteEnumeration AttractorStrategies

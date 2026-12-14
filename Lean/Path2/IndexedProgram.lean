@@ -3,15 +3,10 @@ import Init.Data.Array.Lemmas
 import Lean.Elab.Tactic.Omega
 
 /-!
-Prepare an array indexed by the compiler's existing allocation identifiers.
-The newest-first source rows are visited once; returning from each recursive
-call pushes its row after the older rows. No lookup, list length or append is
-executed by the preparation loop. Capacity is the existing Store.next value.
+# Indexing program rows
 
-The same computation returns its operation counter. reserveCell/push/read are
-explicit ABSTRACT array primitive prices, not allocator or machine theorems.
-Fixed-size record, Boolean and Nat operations use the inherited unit model.
-Proof-only array/list observations do not contribute executable traversals.
+The compiler stores rows newest first. Traversing the list and inserting rows on the return
+path recovers the order of the allocation identifiers.
 -/
 namespace Path2.IndexedProgram
 
@@ -88,7 +83,7 @@ theorem prepareTimed_compiled_bound (c : ArrayPrices) (f : Input P CC) :
   rw [prepareTimed_cost]
   exact Nat.add_le_add_left (Nat.mul_le_mul_left _ hs) 2
 
-/-- One actual array read at a proved valid index, with no fallback node. -/
+/-- A single array read at a certified index. -/
 def base {p : Program P CC} (t : Table p) (i : Fin p.store.next) : Node P CC Ref :=
   t.data[i.val]'(by rw [t.size_ok]; exact i.isLt)
 
@@ -131,8 +126,8 @@ theorem nodeTimed_value {p : Program P CC} (c : ArrayPrices) (t : Table p)
 theorem nodeTimed_cost {p : Program P CC} (c : ArrayPrices) (t : Table p)
     (q : ProgramState p) : (nodeTimed c t q).2 = c.read + 5 := rfl
 
-/-- The emission charge is the same bounded-record charge as PATH1's
-programSchemaTimed. Only its node lookup has changed. -/
+/-- The emission charge follows `programSchemaTimed`; the node is retrieved by its array
+index. -/
 def schemaTimed {p : Program P CC} (c : ArrayPrices) (kFlip : Nat)
     (flip : CC → CC) (t : Table p) (q : ProgramState p) : Schema P CC Ref × Nat :=
   let n := nodeTimed c t q

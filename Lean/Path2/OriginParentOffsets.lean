@@ -1,11 +1,10 @@
 import Path2.ParentOffsets
 
 /-!
-Actual structural parent offsets for the canonical origin list. A three-slot
-preorder scan records state->support, support->atom and atom->choice endpoints.
-The preparation composes the existing state-directory constructor with this
-scan, retaining both results. Transition responses, sinks and indexed adjacency
-rows are separate; this layer certifies every auxiliary vertex's parent link.
+# Parent links in the origin-tagged arena
+
+A preorder traversal records links from configurations to supports, supports to atoms and
+atoms to strategic choices.
 -/
 namespace Path2.OriginParentOffsets
 

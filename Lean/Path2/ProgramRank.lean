@@ -3,12 +3,10 @@ import ACGExecutableTransition
 import Lean.Elab.Tactic.Omega
 
 /-!
-PATH2 program-level rank bridge.
+# Ranks for occurrence-indexed programs
 
-This moves the checked M1-L0 rank argument from formula candidate indices to
-PATH1's actual occurrence-based `ATLExecutable.Program`.  It uses the
-existing program labels and exact executable minimal supports; it does not
-introduce another ATL semantics.
+The program labels transfer the formula rank argument to signed occurrences. The transition
+property distinguishes strict rank changes from temporal continuations.
 -/
 
 namespace Path2
@@ -52,8 +50,7 @@ theorem programFlag_spec {P Agt : Type}
   rw [programFlag, acceptingFlag_spec]
   exact (programACG_buchi decodeCoal flipCoal p q).symm
 
-/-- Every atom selected from an executable minimal support really occurs in the
-evaluated local transition. -/
+/-- Every atom in a selected minimal support occurs in the evaluated transition. -/
 theorem support_atom_occurs {P Agt : Type}
     [Fintype Agt] [DecidableEq Agt]
     (p : Program P (CoalitionCode Agt)) (q : ProgramState p)
@@ -68,8 +65,7 @@ theorem support_atom_occurs {P Agt : Type}
     minimalSupports_subset_atoms _ H hH ha
   exact (occurs_iff_mem_atoms a _).2 hamem
 
-/-- Decode the selected executable atom into the genuine `programACG`
-transition; no semantic support is assumed as an oracle. -/
+/-- Decode a selected atom to an occurrence in the transition of `programACG`. -/
 theorem support_atom_occurs_programACG {P Agt : Type}
     [Fintype Agt] [DecidableEq Agt]
     (p : Program P (CoalitionCode Agt)) (q : ProgramState p)
@@ -152,8 +148,7 @@ theorem program_silent_strict {P Agt : Type}
   · exact hlt
   · simp [execStrategic] at heq
 
-/-- The executable occurrence states of a compiled coded input fit the same
-linear rank cap used by the written weak colouring. -/
+/-- A linear bound on the ranks of signed program states in terms of input size. -/
 theorem compiled_program_rank_bound {P Agt : Type}
     [Fintype Agt] [DecidableEq Agt]
     (f : Input P (CoalitionCode Agt)) (q : ProgramState (compileInput f)) :

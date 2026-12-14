@@ -1,11 +1,13 @@
 import Path2.WorkQueue
 import Path2.RemainingCounters
 
-/-! Concrete queue/counter propagation. Every processed predecessor occurrence
-decrements its source once and requests it when owned by the chosen player or
-when its residual counter reaches zero. Duplicate requests use queue marks.
-This establishes residual bookkeeping and queue exhaustion, not yet equality
-with a game attractor, a weak winning region, or the whole solver cost. -/
+/-!
+# Predecessor propagation
+
+Processing a predecessor occurrence decrements its source's residual count. A source is
+requested when it belongs to the selected player or its count reaches zero. Queue marks
+prevent duplicate insertion.
+-/
 namespace Path2.CounterPropagation
 
 open IndexedSolverData RemainingCounters

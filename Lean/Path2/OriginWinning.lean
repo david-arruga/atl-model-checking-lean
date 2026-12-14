@@ -2,8 +2,12 @@ import Path2.LabelledWinning
 import Path2.OriginRegionSafety
 import Path2.OriginAttractorStrategies
 
-/-! The actual stored phase players are the positional winners of the
-constructed eventual-priority game. No winning certificate is a solver input. -/
+/-!
+# Positional winners in the constructed game
+
+The stored phase labels characterize the two winning regions for the eventual-priority
+objective. The proof constructs strategies from the phase invariants.
+-/
 namespace Path2.OriginWinning
 
 open ATLExecutable ACGFiniteEnumeration LabelledRegionSafety

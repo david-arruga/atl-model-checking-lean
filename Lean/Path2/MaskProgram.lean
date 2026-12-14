@@ -1,9 +1,12 @@
 import Path2.PayloadMap
 import Path2.MaskInput
 
-/-! Compile the concrete-mask input once, then prepare the returned Program's
-indexed rows once. Neither functional erasure nor a second compilation is
-executed: they occur only in specifications and proof fields. -/
+/-!
+# The automaton represented by a mask program
+
+Changing coalition representations commutes with compilation. The resulting program denotes
+an ACG whose accepting runs characterize satisfaction at every starting state.
+-/
 namespace Path2.MaskProgram
 open ATLExecutable CoalitionProfile
 
@@ -70,6 +73,8 @@ theorem mask_flip_correct (m : Mask a) :
   rw [MaskAdapters.flip_code]
   exact flipCoal_correct (maskCode m)
 
+/-- The ACG denoted by the prepared program accepts from a state exactly when the decoded
+input holds there. The CGS state space need not be finite. -/
 theorem prepareTimed_accepts_iff {S : Type} (c : IndexedProgram.ArrayPrices)
     (f : Input P (Mask a)) (G : CGS P (Fin a) S) (s : S) :
     AcceptsCGSByRunFrom G

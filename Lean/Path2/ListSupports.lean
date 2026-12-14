@@ -1,10 +1,11 @@
 import ACGFiniteSupportPreparationCost
 
-/-! Concrete list supports with fully counted equality callbacks. Internal
-duplicates are permitted: erasure is a finite set, but executable scans never
-construct that set. Outer candidate order and multiplicity are preserved.
-Every equality, membership and subset traversal contributes its actual charge.
-All scans are exhaustive; no uncharged semantic equality/subset oracle is used. -/
+/-!
+# List representations of supports
+
+Erasure forgets duplicates when interpreting a list as a finite set. The cost of the
+executable scans still depends on the full list length.
+-/
 namespace Path2.ListSupports
 open ACGFiniteListCost ACGFinitePreparationPrimitives ACGMinimalSupports
 

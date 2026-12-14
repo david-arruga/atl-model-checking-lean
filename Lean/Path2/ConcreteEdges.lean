@@ -1,11 +1,12 @@
 import Path2.ConcreteEdgeTargets
 import Path2.OriginIndexedEdges
 
-/-! Complete indexed edge emission over actual concrete parent records and
-prepared model tables. Reference bundles, semantic successor lists and erasure
-are specifications only. The same execution constructs vertices/directories
-once, counts terminal positions once, emits all edge occurrences and retains
-the concrete bundle. Adjacency/metadata/solver installation remains separate. -/
+/-!
+# Emitting indexed edges
+
+Parent records supply the structural links. The remaining links use the prepared model and
+state directory. The correspondence proof relates these edges to the reference construction.
+-/
 namespace Path2.ConcreteEdges
 open ATLExecutable ACGExecutableTransition ACGFiniteEnumeration ACGFiniteMoveVolume
 open ACGFiniteListCost ACGFinitePreparationPrimitives CoalitionProfile
@@ -221,6 +222,8 @@ theorem prepareTimed_vertices (c : IndexedProgram.ArrayPrices) (keyPrices : Mixe
         (fun s x => (read s x).1) :=
   (prepareTimed C p h model c keyPrices equal d tagPrice read).1.1.vertices_ok
 
+/-- A pair occurs in the emitted edge list exactly when its endpoints satisfy the indexed
+edge relation. -/
 theorem prepareTimed_correspondence (c : IndexedProgram.ArrayPrices) (keyPrices : MixedRadix.Prices)
     (equal : Nat) (d : PositionDirectory.Prices) (tagPrice : Nat) (read : Fin n → P → Bool × Nat)
     (i j : Nat) :

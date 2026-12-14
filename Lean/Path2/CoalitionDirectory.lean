@@ -1,10 +1,12 @@
 import Path2.CoalitionCache
 import Path2.TransitionDirectory
 
-/-! Global state/mask cache built from the actual concrete transition-row shapes.
-Preparation traverses raw rows once and retains each returned coalition cache.
-Queries use a state array access followed by the cached mask access. Raw list
-lookups, shape casts and the work-sum specification are proof-only. -/
+/-!
+# Coalition caches by state
+
+A traversal of the transition rows builds a cache from each state's action counts. A state
+and a coalition mask then determine the move list.
+-/
 namespace Path2.CoalitionDirectory
 open MixedRadix CoalitionProfile
 

@@ -1,10 +1,12 @@
 import Path2.JointProfile
 import Mathlib.Tactic.Ring
 
-/-! Counted bridges for nested profiles. Functional input readers carry their
-own counters. The packing recursion charges the successor-index adapter at
-every application; no arbitrary callback is assigned a constant cost here.
-Radix functions occur only in dependent types, not in runtime queries. -/
+/-!
+# Packing function-valued profiles
+
+The cost of packing a nested profile includes evaluation of the coordinate readers and
+adjustment of successor indices.
+-/
 namespace Path2.ProfileAdapters
 open MixedRadix JointProfile
 

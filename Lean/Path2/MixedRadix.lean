@@ -3,11 +3,10 @@ import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.List.FinRange
 
 /-!
-Concrete mixed-radix tuples. The first coordinate is least significant.
-The runtime representation contains radix values and digits as nested pairs;
-indexing never recomputes a suffix product or traverses a functional profile.
-Counters use explicit arithmetic prices and fixed source record/control units.
-They are not native-machine or bit-complexity certificates.
+# Mixed-radix indexing
+
+A tuple carries its radices and digits, with the first coordinate least significant.
+Encoding and decoding relate legal tuples to bounded indices.
 -/
 namespace Path2.MixedRadix
 

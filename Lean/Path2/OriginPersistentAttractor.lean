@@ -1,8 +1,12 @@
 import Path2.PersistentAttractor
 import Path2.OriginAttractor
 
-/-! Persistent relative phases on the actual constructed arrays. The supplied
-schedule and seeds are not a priority scheduler or a winning classification. -/
+/-!
+# Relative attractors on the prepared graph
+
+Successive phases reuse the marks and residual counters of the constructed game. Each phase
+computes an attractor in the part of the arena that remains active.
+-/
 namespace Path2.OriginPersistentAttractor
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume

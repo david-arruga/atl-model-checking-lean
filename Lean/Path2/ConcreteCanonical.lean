@@ -1,10 +1,11 @@
 import Path2.MaskCanonical
 
-/-! Concrete local vertex blocks. Runtime data retain list supports, mask atoms
-and actual cached move tuples. Semantic functions and finite sets occur only
-in the proof erasure, not in the constructing algorithm. The exact ordered
-canonical reference block and its source-operation bound concern the same
-returned value. Global numbering, edges and decision installation remain open. -/
+/-!
+# Local blocks of game vertices
+
+Blocks retain list supports, coalition masks and cached move tuples. Their semantic
+interpretation relates them to canonical positions.
+-/
 namespace Path2.ConcreteCanonical
 open ATLExecutable ACGExecutableTransition ACGFiniteEnumeration ACGFiniteMoves
 open ACGFiniteMoveVolume ACGFiniteListCost ACGFinitePreparationPrimitives CoalitionProfile

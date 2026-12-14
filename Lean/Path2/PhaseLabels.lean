@@ -1,7 +1,11 @@
 import Path2.IndexedSolverData
 
-/-! An actual indexed table of phase-player assignments. None means that no
-phase has assigned the vertex yet; these values are not yet winning claims. -/
+/-!
+# Player assignments by vertex
+
+An optional player label records which phase assigned the vertex. An absent value denotes a
+vertex awaiting assignment.
+-/
 namespace Path2.PhaseLabels
 
 structure Table (n : Nat) where

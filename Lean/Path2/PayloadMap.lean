@@ -1,8 +1,11 @@
 import Path2.PreparedOrigin
 
-/-! Changing only coalition payloads commutes with the occurrence compiler.
-These maps are specifications: the concrete runtime need not execute them.
-Allocation identifiers, polarity, row order and root are preserved exactly. -/
+/-!
+# Changing the representation of coalitions
+
+Mapping coalition payloads commutes with the occurrence compiler. The maps relate the two
+program representations in the correctness proof.
+-/
 namespace Path2.PayloadMap
 open ATLExecutable ACGExecutableTransition ACGFiniteUsedAtoms
 

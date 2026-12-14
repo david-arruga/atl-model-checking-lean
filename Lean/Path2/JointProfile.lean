@@ -2,10 +2,10 @@ import Path2.MixedRadix
 import ACGFiniteMoveVolume
 
 /-!
-Representation equivalence with the unchanged finite CGS semantics.
-Agents use the explicit order Fin a. Packing a supplied functional profile
-and forming its radix tuple are semantic adapters; their costs are not included
-in the concrete-tuple index counter. The later input layer must construct them.
+# Joint actions and mixed-radix tuples
+
+The order of agents determines the coordinates of a joint profile. Packing and decoding
+relate the tuple representation to the CGS transition function.
 -/
 namespace Path2.JointProfile
 open MixedRadix ATLExecutable ACGFiniteMoves ACGFiniteMoveVolume
@@ -87,7 +87,7 @@ theorem decode_combine (A : CoalitionCode (Fin a))
   · simp [mergeMoveCodes, combineCodes, h]
   · simp [mergeMoveCodes, combineCodes, h]
 
-/-- Exact thesis d_s, with no padded or missing joint profiles. -/
+/-- The number of joint profiles at a state, without padding. -/
 theorem volume_eq_jointMoveCount : volume (shape C s) = jointMoveCount C s := by
   have e : JointMoveCode C s ≃ Fin (volume (shape C s)) :=
     (functionEquiv (fun i => C.num_moves i s)).trans (profileEquiv (shape C s))

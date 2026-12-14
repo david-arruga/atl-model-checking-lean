@@ -1,9 +1,12 @@
 import Path2.MixedRadixEnumeration
 import Path2.JointProfile
 
-/-! Binary masks and canonical coalition profiles. Unselected coordinates
-have radix one, so there are no duplicate representations to remove.
-Semantic function adapters below are not assigned runtime query costs. -/
+/-!
+# Canonical coalition profiles
+
+An unselected coordinate has radix one, so it admits a unique digit. This prevents different
+choices outside the coalition from duplicating the same move.
+-/
 namespace Path2.CoalitionProfile
 open MixedRadix JointProfile ATLExecutable ACGFiniteMoves
 

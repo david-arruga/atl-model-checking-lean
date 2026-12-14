@@ -1,8 +1,11 @@
 import Path2.OriginParentOffsets
 
-/-! The reference successor lengths are proof-only weights. Bound their sum on
-the canonical list locally, using the move-pair identity already established
-for atom blocks. No maximum-outdegree multiplication is used. -/
+/-!
+# Bounding the outgoing edge count
+
+Summing successor lengths over the canonical list reduces the two strategic cases to the
+product of complementary move counts.
+-/
 namespace Path2.OriginEdgeMass
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume OriginArena OriginSize

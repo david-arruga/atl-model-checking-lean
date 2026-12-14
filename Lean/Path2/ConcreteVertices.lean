@@ -1,12 +1,12 @@
 import Path2.ConcreteCanonical
 import Path2.OriginOccurrenceIndex
 
-/-! Complete concrete vertex enumeration and consecutive position identifiers.
-The runtime prepares its indexed Program, signed Program states and dense CGS
-states once, and retains source tags, raw supports, mask atoms and tuple choices.
-The reference Listing and semantic erasure occur only in specifications.
-Prepared model tables and the actual counted label reader remain supplied.
-No edges, state directory, solver or complete input/decision cost is asserted. -/
+/-!
+# Enumerating and numbering game positions
+
+The construction shares the indexed program and signed states across the CGS traversal.
+Consecutive identifiers record each position in the resulting vertex list.
+-/
 namespace Path2.ConcreteVertices
 open ATLExecutable ACGExecutableTransition ACGFiniteEnumeration ACGFiniteMoveVolume
 open ACGFiniteListCost ACGFinitePreparationPrimitives CoalitionProfile
@@ -67,7 +67,7 @@ theorem programStatesTimed_bound : (programStatesTimed p).2 ≤ 3 + 16 * p.store
   simp only [programStatesTimed, finRangeTimed_cost, finRangeTimed_value]
   omega
 
-/-- Proof-only volume of the actual dense state traversal. -/
+/-- Proof-only volume of the dense state traversal. -/
 def volume : Nat := ((List.finRange n).map (jointMoveCount C)).sum
 
 theorem volume_eq : volume C = moveVolume C (ConcreteModel.referenceListing C) := rfl

@@ -1,7 +1,10 @@
 import Path2.AttractorClosure
 
-/-! Least attractors inside a specified active vertex set. Seeds outside that
-set are ignored by the specification. All definitions here are proof-only. -/
+/-!
+# Attraction within the active region
+
+The least attractor contains only active vertices. Seeds outside that region have no effect.
+-/
 namespace Path2.RelativeAttractor
 
 variable {X : Type} (E : X → X → Prop) (owner : X → Bool) (player : Bool)

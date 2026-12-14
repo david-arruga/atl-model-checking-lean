@@ -1,11 +1,10 @@
 import Path2.OriginStateDirectory
 
 /-!
-One pass over a preorder list records each item's address and its structural
-parent's address. The executable context has three optional references. It
-does not search, compare payloads, compute list lengths or query an oracle.
-The tag price is explicit; twenty fixed units conservatively charge the
-record/context/list work per item in the abstract source-operation model.
+# Parent addresses in preorder
+
+A traversal retains the most recent ancestors needed to associate each auxiliary position
+with its structural parent.
 -/
 namespace Path2.ParentOffsets
 

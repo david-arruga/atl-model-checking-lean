@@ -1,6 +1,6 @@
 import Path2
 
--- Run after building Path2. Exact selected declarations are tracked below.
+/-! ### Signatures and axiom dependencies of the selected results -/
 
 #check Path2.rejectionBit_le_one
 #print axioms Path2.rejectionBit_le_one
@@ -81,7 +81,7 @@ import Path2
 #print axioms Path2.infinitelyOften_iff_of_bounded_past
 
 
--- Program-level bridge to PATH1's actual occurrence compiler.
+-- Occurrence-indexed program ranks.
 
 #check Path2.ProgramRank.occurs_iff_mem_atoms
 #print axioms Path2.ProgramRank.occurs_iff_mem_atoms
@@ -107,7 +107,7 @@ import Path2
 #check Path2.ProgramRank.compiled_program_rank_bound
 #print axioms Path2.ProgramRank.compiled_program_rank_bound
 
--- Origin-tagged arena structural/recolouring layer.
+-- Structure and priorities of the origin-tagged arena.
 
 #check Path2.OriginArena.edge_source_valid
 #print axioms Path2.OriginArena.edge_source_valid
@@ -145,7 +145,7 @@ import Path2
 #check Path2.OriginArena.compiled_playwise_recolouring
 #print axioms Path2.OriginArena.compiled_playwise_recolouring
 
--- Projection from origin-tagged arena to PATH1's verified finite arena.
+-- Projection to the shared finite arena.
 
 #check Path2.OriginArena.Projection.owner_erase
 #print axioms Path2.OriginArena.Projection.owner_erase
@@ -159,7 +159,7 @@ import Path2
 #check Path2.OriginArena.Projection.successor_lift
 #print axioms Path2.OriginArena.Projection.successor_lift
 
--- Global game/strategy transport between origin-tagged and PATH1 shared arena.
+-- Strategy transport between the origin-tagged and shared games.
 
 #check Path2.OriginGame.eraseValid_owner
 #print axioms Path2.OriginGame.eraseValid_owner
@@ -224,9 +224,8 @@ import Path2
 #check Path2.OriginGame.origin_shared_win_iff
 #print axioms Path2.OriginGame.origin_shared_win_iff
 
--- Selected report count: 71 (M1-L0 + ProgramRank + OriginArena + Projection + OriginGame).
 
--- Same-arena Buchi/weak strategy and winning-region equivalence.
+-- Equivalence of the Büchi and weak objectives on a common arena.
 
 #check Path2.OriginWeakGame.origin_priority_bound
 #print axioms Path2.OriginWeakGame.origin_priority_bound
@@ -273,7 +272,7 @@ import Path2
 #check Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win
 #print axioms Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win
 
--- Shared/indexed transport and initial ATL/weak acceptance composition.
+-- Transfer to indexed positions and initial ATL satisfaction.
 #check Path2.SharedIndexedGame.vertexAt_indexOf
 #print axioms Path2.SharedIndexedGame.vertexAt_indexOf
 #check Path2.SharedIndexedGame.indexOf_vertexAt
@@ -313,7 +312,7 @@ import Path2
 #check Path2.WeakAcceptance.atl_weak_initial_iff_models
 #print axioms Path2.WeakAcceptance.atl_weak_initial_iff_models
 
--- Concrete origin enumeration and exact legal successors.
+-- Enumeration of origin-tagged vertices and successors.
 #check Path2.OriginEnumeration.mem_supportAtoms
 #print axioms Path2.OriginEnumeration.mem_supportAtoms
 #check Path2.OriginEnumeration.stateBlock_mem_vertices
@@ -343,7 +342,7 @@ import Path2
 #check Path2.OriginEnumeration.mem_edges_iff
 #print axioms Path2.OriginEnumeration.mem_edges_iff
 
--- Origin row totality and proved concrete output-volume bounds.
+-- Totality and size of the outgoing rows.
 #check Path2.OriginEnumeration.successorList_total
 #print axioms Path2.OriginEnumeration.successorList_total
 #check Path2.OriginSize.listWeight_one
@@ -391,7 +390,7 @@ import Path2
 #check Path2.OriginSize.compiled_edges_length_le
 #print axioms Path2.OriginSize.compiled_edges_length_le
 
--- Prepared indexed program and support-query counter.
+-- Indexed programs and support queries.
 #check Path2.IndexedProgram.packRowsTimed_size
 #print axioms Path2.IndexedProgram.packRowsTimed_size
 #check Path2.IndexedProgram.packRowsTimed_lookup
@@ -437,7 +436,7 @@ import Path2
 #check Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound
 #print axioms Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound
 
--- Prepared origin construction and occurrence numbering.
+-- Preparation and numbering of vertex occurrences.
 #check Path2.PreparedOrigin.absorb_constant
 #print axioms Path2.PreparedOrigin.absorb_constant
 #check Path2.PreparedOrigin.flatMap_weighted_cost
@@ -3210,7 +3209,7 @@ import Path2
 #check Path2.MaskEmission.atomsTimed_correct_cost
 #print axioms Path2.MaskEmission.atomsTimed_correct_cost
 
--- Concrete support candidate; CI is required before promotion.
+-- Minimal supports for concrete transition schemas.
 
 #check Path2.MaskAtom.stateEqualTimed_correct
 #print axioms Path2.MaskAtom.stateEqualTimed_correct

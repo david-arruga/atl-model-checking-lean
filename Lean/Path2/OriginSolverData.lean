@@ -1,11 +1,12 @@
 import Path2.IndexedSolverData
 import Path2.ConstructedWeakGame
 
-/-! Prepare the first weak-solver data from the actual constructed outgoing
-arrays. The game constructor runs once, and its returned rows are transposed
-once while caching their lengths. No supplied inverse graph, deduplicator or
-semantic vertex decoder is used. Queue propagation and winning decisions are
-not implemented by this preparation layer. -/
+/-!
+# Preparing the origin game for propagation
+
+The construction transposes the outgoing rows and caches the initial degrees. The resulting
+data use the same numbering as the game.
+-/
 namespace Path2.OriginSolverData
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume IndexedSolverData

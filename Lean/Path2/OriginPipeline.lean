@@ -1,9 +1,11 @@
 import Path2.OriginDecision
 
-/-! One construction and one solve-and-answer call, with both returned counters
-charged. Input compilation, the supplied CGS listing and Boolean labeling, and
-backend implementation of the explicitly priced primitives remain outside this
-source counter. Unit prices retain the metadata accessor wrapper charges. -/
+/-!
+# Decision from a compiled program
+
+Construct the indexed game and solver data, then compute the initial answer. This interface
+takes the program, CGS listing and Boolean label operations as inputs.
+-/
 namespace Path2.OriginPipeline
 
 open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume

@@ -2,10 +2,10 @@ import Path2.OriginCanonical
 import Path2.OriginOccurrenceIndex
 
 /-!
-The actual canonical constructor. The prepared table and signed states are
-built once. Only support lists (<=2) and filtered atom lists (<=5) are
-deduplicated. All list work is counted under explicit primitive prices.
-This does not construct indexed successor rows or execute a solver.
+# Constructing canonical vertex blocks
+
+The construction shares the indexed program and signed states across blocks. Duplicate
+removal is local to the short lists of supports and atoms.
 -/
 namespace Path2.CanonicalConstruction
 

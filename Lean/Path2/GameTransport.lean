@@ -1,7 +1,11 @@
 import Path2.OriginWeakGame
 
-/-! Proof-only transport along an actual bijection. The inverse and transported
-strategies are specifications, never a runtime vertex-index search or solver. -/
+/-!
+# Transport along a game isomorphism
+
+A bijection preserving the game structure transports strategies and plays. Its inverse is
+used in the proof rather than for searching the stored graph.
+-/
 namespace Path2.GameTransport
 
 variable {X Y : Type}
