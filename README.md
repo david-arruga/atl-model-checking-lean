@@ -193,9 +193,13 @@ The helper builds `Path2` and checks all **1,356 selected axiom reports** agains
 | How do I reproduce the checks? | [Verification guide](docs/VERIFY.md) |
 
 `Lean/Path2/` contains 120 proof modules. The aggregate and inspection entries
-bring the project total to 122 Lean files. The 75 Lean files of the compiler
+bring the total under `Lean/` to 122 Lean files. The 75 Lean files of the compiler
 library are included separately in `vendor/ATL_LEAN/Lean/`.
 [Architecture](docs/ARCHITECTURE.md) explains this dependency boundary.
+
+The [dependency checker](scripts/CheckDependencies.lean) independently follows
+references in the compiled declarations. The [verification guide](docs/VERIFY.md)
+explains how to interpret differences from Lean's printed reports.
 
 ## Citation and contributions
 
