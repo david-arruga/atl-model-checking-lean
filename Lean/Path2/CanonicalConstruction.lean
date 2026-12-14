@@ -27,7 +27,7 @@ def stateBudget (c : Prices) : Nat :=
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt]
 
 def supportBlockTimed (c : Prices) (E : Listing C) (q : ProgramState p) (s : S)
     (ats : List (OriginArena.ExecAtom p)) (H : Finset (OriginArena.ExecAtom p)) :
@@ -169,6 +169,8 @@ def familiesTimed (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) (qs : List (ProgramState p)) : List (Vertex C p) × Nat :=
   flatMapTimed (familyTimed C p c E t letter qs) E.states
 
+variable [DecidableEq S]
+
 theorem familiesTimed_length (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) (qs : List (ProgramState p)) :
     (familiesTimed C p c E t letter qs).1.length ≤ 23 * qs.length * moveVolume C E :=
@@ -192,6 +194,7 @@ def verticesTimed (c : Prices) (E : Listing C) (letter : S → P → Bool) : Lis
   let v := appendTimed r.1 [.top, .bot]
   (v.1, t.2 + qs.2 + r.2 + v.2 + 4)
 
+omit [DecidableEq S] in
 theorem verticesTimed_value (c : Prices) (E : Listing C) (letter : S → P → Bool) :
     (verticesTimed C p c E letter).1 = OriginCanonical.vertices C p E letter := by
   simp only [verticesTimed, appendTimed_value, familiesTimed, familyTimed,

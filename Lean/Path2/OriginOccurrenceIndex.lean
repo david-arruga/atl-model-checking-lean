@@ -69,7 +69,7 @@ theorem numberFromTimed_at {X : Type} (base : Nat) (xs : List X) (i : Fin xs.len
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt]
 
 def numberedVerticesTimed (c : PreparedOrigin.Prices) (E : Listing C)
     (letter : S → P → Bool) : List (Nat × Vertex C p) × Nat :=
@@ -89,6 +89,8 @@ theorem numberedVerticesTimed_at (c : PreparedOrigin.Prices) (E : Listing C)
       (OriginEnumeration.vertices C p E letter)[i]?.map (fun v => (i, v)) := by
   simp only [numberedVerticesTimed, numberFromTimed_getElem, PreparedOrigin.verticesTimed_value,
     Nat.zero_add]
+
+variable [DecidableEq S]
 
 theorem numberedVerticesTimed_bound (c : PreparedOrigin.Prices) (E : Listing C)
     (letter : S → P → Bool) :
@@ -116,7 +118,6 @@ theorem compiled_numberedVerticesTimed_bound (c : PreparedOrigin.Prices)
     (Nat.add_le_add_left (Nat.mul_le_mul_left (PreparedOrigin.stateBlockBudget c + 326) hq) 5)
   omega
 
-omit [Fintype S] in
 theorem one_le_moveVolume (E : Listing C) : 1 ≤ moveVolume C E := by
   have hm := E.states_complete C.s0
   have hl : 1 ≤ E.states.length := by

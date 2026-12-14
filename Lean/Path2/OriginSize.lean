@@ -61,7 +61,7 @@ theorem flatMap_length_le {X Y : Type} (xs : List X) (f : X → List Y) (bound :
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt]
 
 theorem supportAtoms_length_le (q : ProgramState p) (H : Finset (OriginArena.ExecAtom p)) :
     (supportAtoms p q H).length ≤ 5 :=
@@ -109,6 +109,8 @@ theorem stateBlock_length_le (E : Listing C) (letter : S → P → Bool)
   simp only [stateBlock, List.length_cons]
   omega
 
+variable [DecidableEq S]
+
 /-- Sum the block bound over program states and CGS states. -/
 theorem vertices_weight_bound (E : Listing C) (letter : S → P → Bool)
     (w : Vertex C p → Nat) (k : Nat)
@@ -150,6 +152,7 @@ theorem rowMass_cons (E : Listing C) (letter : S → P → Bool)
     rowMass C p E letter (v :: xs) =
       (successorList C p E letter v).length + rowMass C p E letter xs := rfl
 
+omit [DecidableEq S] in
 /-- The move-pair factorization bounds all response rows together; multiplying
 the global maximum outdegree by every vertex would lose this linear bound. -/
 theorem atomBlock_mass_le (E : Listing C) (letter : S → P → Bool)
@@ -181,6 +184,7 @@ theorem atomBlock_mass_le (E : Listing C) (letter : S → P → Bool)
       rw [Nat.mul_add, Nat.mul_one] at he
       omega
 
+omit [DecidableEq S] in
 theorem supportBlock_mass_le (E : Listing C) (letter : S → P → Bool)
     (q : ProgramState p) (s : S) (H : Finset (OriginArena.ExecAtom p)) :
     rowMass C p E letter (supportBlock C p E q s H) ≤ 11 + 15 * jointMoveCount C s := by
@@ -193,6 +197,7 @@ theorem supportBlock_mass_le (E : Listing C) (letter : S → P → Bool)
   simp only [successorList, List.length_append, List.length_map, List.length_cons, List.length_nil]
   omega
 
+omit [DecidableEq S] in
 theorem stateBlock_mass_le (E : Listing C) (letter : S → P → Bool)
     (q : ProgramState p) (s : S) :
     rowMass C p E letter (stateBlock C p E letter q s) ≤ 55 * jointMoveCount C s := by

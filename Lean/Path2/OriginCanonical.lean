@@ -13,7 +13,7 @@ open OriginArena LocalUnique
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt]
 
 def supports (q : ProgramState p) (letter : P → Bool) :=
   unique (programSupportList p q letter)
@@ -42,7 +42,6 @@ theorem atoms_length_le (q : ProgramState p) (H : Finset (OriginArena.ExecAtom p
     (atoms p q H).length ≤ 5 :=
   (unique_length_le _).trans (OriginSize.supportAtoms_length_le p q H)
 
-omit [Fintype S] [DecidableEq S] in
 theorem mem_supportBlock (E : Listing C) (q : ProgramState p) (s : S)
     (H : Finset (OriginArena.ExecAtom p)) (v : Vertex C p) :
     v ∈ supportBlock C p E q s H ↔
@@ -116,7 +115,6 @@ theorem stateBlock_tag (E : Listing C) (letter : S → P → Bool)
   · obtain ⟨H, _, hH⟩ := List.mem_flatMap.mp hv
     exact (supportBlock_tags C p E q s H v hH).1
 
-omit [Fintype S] [DecidableEq S] in
 theorem choiceVertices_nodup (E : Listing C) (q : ProgramState p) (s : S)
     (H : Finset (OriginArena.ExecAtom p)) (a : OriginArena.ExecAtom p) :
     (OriginEnumeration.choiceVertices C p E q s H a).Nodup := by
@@ -191,6 +189,8 @@ theorem vertices_nodup (E : Listing C) (letter : S → P → Bool) :
   have ht := stateBlock_tag C p E letter q s v hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
   rcases hw with rfl | rfl <;> subst v <;> cases ht
+
+variable [DecidableEq S]
 
 /-- The canonical vertex list is closed under semantic successors. Uniqueness of each occurrence
 follows separately from `vertices_nodup`. -/
