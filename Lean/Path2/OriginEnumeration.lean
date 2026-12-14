@@ -150,8 +150,8 @@ theorem valid_vertices_finite (E : Listing C) (letter : S → P → Bool) :
   apply Subtype.ext
   exact congrArg (fun z : {v : Vertex C p // v ∈ vs} => z.val) h
 
-/-- Native rows. Repeated successor states arising from different joint moves
-are allowed; membership, rather than multiplicity, defines the arena edge. -/
+/-- Distinct joint moves can produce repeated successor states in a row. Edge membership ignores
+these repetitions. -/
 def successorList (E : Listing C) (letter : S → P → Bool) :
     Vertex C p → List (Vertex C p)
   | .state q s =>

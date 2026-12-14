@@ -109,7 +109,7 @@ theorem stateBlock_length_le (E : Listing C) (letter : S → P → Bool)
   simp only [stateBlock, List.length_cons]
   omega
 
-/-- Aggregate a proved per-program-state/per-CGS-state block bound. -/
+/-- Sum the block bound over program states and CGS states. -/
 theorem vertices_weight_bound (E : Listing C) (letter : S → P → Bool)
     (w : Vertex C p → Nat) (k : Nat)
     (hblock : ∀ q s, listWeight w (stateBlock C p E letter q s) ≤ k * jointMoveCount C s)

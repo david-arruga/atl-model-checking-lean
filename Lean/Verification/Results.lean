@@ -1,6 +1,13 @@
 import Path2
 
-/-! ### Signatures and axiom dependencies of the selected results -/
+/-!
+# Model-checking results
+
+Each signature is followed by its axiom dependencies. The verification script checks
+the reports against the inventory in `docs/EXPECTED_AXIOMS.json`.
+-/
+
+/-! ## Priorities, formula ranks and stabilization -/
 
 #check Path2.rejectionBit_le_one
 #print axioms Path2.rejectionBit_le_one
@@ -80,8 +87,7 @@ import Path2
 #check Path2.infinitelyOften_iff_of_bounded_past
 #print axioms Path2.infinitelyOften_iff_of_bounded_past
 
-
--- Occurrence-indexed program ranks.
+/-! ## Occurrence ranks and the origin-tagged arena -/
 
 #check Path2.ProgramRank.occurs_iff_mem_atoms
 #print axioms Path2.ProgramRank.occurs_iff_mem_atoms
@@ -106,8 +112,6 @@ import Path2
 
 #check Path2.ProgramRank.compiled_program_rank_bound
 #print axioms Path2.ProgramRank.compiled_program_rank_bound
-
--- Structure and priorities of the origin-tagged arena.
 
 #check Path2.OriginArena.edge_source_valid
 #print axioms Path2.OriginArena.edge_source_valid
@@ -145,8 +149,6 @@ import Path2
 #check Path2.OriginArena.compiled_playwise_recolouring
 #print axioms Path2.OriginArena.compiled_playwise_recolouring
 
--- Projection to the shared finite arena.
-
 #check Path2.OriginArena.Projection.owner_erase
 #print axioms Path2.OriginArena.Projection.owner_erase
 
@@ -159,7 +161,7 @@ import Path2
 #check Path2.OriginArena.Projection.successor_lift
 #print axioms Path2.OriginArena.Projection.successor_lift
 
--- Strategy transport between the origin-tagged and shared games.
+/-! ## Strategy transport and weak acceptance -/
 
 #check Path2.OriginGame.eraseValid_owner
 #print axioms Path2.OriginGame.eraseValid_owner
@@ -224,9 +226,6 @@ import Path2
 #check Path2.OriginGame.origin_shared_win_iff
 #print axioms Path2.OriginGame.origin_shared_win_iff
 
-
--- Equivalence of the Büchi and weak objectives on a common arena.
-
 #check Path2.OriginWeakGame.origin_priority_bound
 #print axioms Path2.OriginWeakGame.origin_priority_bound
 
@@ -272,399 +271,588 @@ import Path2
 #check Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win
 #print axioms Path2.OriginWeakGame.compiled_shared_buchi_win_iff_weak_win
 
--- Transfer to indexed positions and initial ATL satisfaction.
 #check Path2.SharedIndexedGame.vertexAt_indexOf
 #print axioms Path2.SharedIndexedGame.vertexAt_indexOf
+
 #check Path2.SharedIndexedGame.indexOf_vertexAt
 #print axioms Path2.SharedIndexedGame.indexOf_vertexAt
+
 #check Path2.SharedIndexedGame.indexed_owner_iff
 #print axioms Path2.SharedIndexedGame.indexed_owner_iff
+
 #check Path2.SharedIndexedGame.indexed_edge_iff
 #print axioms Path2.SharedIndexedGame.indexed_edge_iff
+
 #check Path2.SharedIndexedGame.indexed_buchi_iff
 #print axioms Path2.SharedIndexedGame.indexed_buchi_iff
+
 #check Path2.SharedIndexedGame.indexed_play_buchi_iff
 #print axioms Path2.SharedIndexedGame.indexed_play_buchi_iff
+
 #check Path2.SharedIndexedGame.restrictStrategy_spec
 #print axioms Path2.SharedIndexedGame.restrictStrategy_spec
+
 #check Path2.SharedIndexedGame.restrictStrategy_valid
 #print axioms Path2.SharedIndexedGame.restrictStrategy_valid
+
 #check Path2.SharedIndexedGame.shared_win_implies_indexed_win
 #print axioms Path2.SharedIndexedGame.shared_win_implies_indexed_win
+
 #check Path2.SharedIndexedGame.extendStrategy_valid
 #print axioms Path2.SharedIndexedGame.extendStrategy_valid
+
 #check Path2.SharedIndexedGame.shared_play_mem
 #print axioms Path2.SharedIndexedGame.shared_play_mem
+
 #check Path2.SharedIndexedGame.indexed_win_implies_shared_win
 #print axioms Path2.SharedIndexedGame.indexed_win_implies_shared_win
+
 #check Path2.SharedIndexedGame.indexed_shared_win_iff
 #print axioms Path2.SharedIndexedGame.indexed_shared_win_iff
+
 #check Path2.SharedIndexedGame.indexed_win_iff_semantic
 #print axioms Path2.SharedIndexedGame.indexed_win_iff_semantic
+
 #check Path2.SharedIndexedGame.shared_initial_win_iff_accepts
 #print axioms Path2.SharedIndexedGame.shared_initial_win_iff_accepts
+
 #check Path2.WeakAcceptance.erase_initialOrigin
 #print axioms Path2.WeakAcceptance.erase_initialOrigin
+
 #check Path2.WeakAcceptance.compiled_weak_initial_iff_accepts
 #print axioms Path2.WeakAcceptance.compiled_weak_initial_iff_accepts
+
 #check Path2.WeakAcceptance.compiled_weak_initial_iff_models
 #print axioms Path2.WeakAcceptance.compiled_weak_initial_iff_models
+
 #check Path2.WeakAcceptance.atl_weak_initial_iff_models
 #print axioms Path2.WeakAcceptance.atl_weak_initial_iff_models
 
--- Enumeration of origin-tagged vertices and successors.
+/-! ## Enumeration and size bounds -/
+
 #check Path2.OriginEnumeration.mem_supportAtoms
 #print axioms Path2.OriginEnumeration.mem_supportAtoms
+
 #check Path2.OriginEnumeration.stateBlock_mem_vertices
 #print axioms Path2.OriginEnumeration.stateBlock_mem_vertices
+
 #check Path2.OriginEnumeration.supportBlock_mem_vertices
 #print axioms Path2.OriginEnumeration.supportBlock_mem_vertices
+
 #check Path2.OriginEnumeration.atomBlock_mem_vertices
 #print axioms Path2.OriginEnumeration.atomBlock_mem_vertices
+
 #check Path2.OriginEnumeration.mem_vertices_of_valid
 #print axioms Path2.OriginEnumeration.mem_vertices_of_valid
+
 #check Path2.OriginEnumeration.choiceVertices_valid
 #print axioms Path2.OriginEnumeration.choiceVertices_valid
+
 #check Path2.OriginEnumeration.valid_of_mem_vertices
 #print axioms Path2.OriginEnumeration.valid_of_mem_vertices
+
 #check Path2.OriginEnumeration.mem_vertices_iff_valid
 #print axioms Path2.OriginEnumeration.mem_vertices_iff_valid
+
 #check Path2.OriginEnumeration.valid_vertices_finite
 #print axioms Path2.OriginEnumeration.valid_vertices_finite
+
 #check Path2.OriginEnumeration.edge_mem_successorList
 #print axioms Path2.OriginEnumeration.edge_mem_successorList
+
 #check Path2.OriginEnumeration.successorList_edge
 #print axioms Path2.OriginEnumeration.successorList_edge
+
 #check Path2.OriginEnumeration.mem_successorList_iff_edge
 #print axioms Path2.OriginEnumeration.mem_successorList_iff_edge
+
 #check Path2.OriginEnumeration.successors_closed
 #print axioms Path2.OriginEnumeration.successors_closed
+
 #check Path2.OriginEnumeration.mem_edges_iff
 #print axioms Path2.OriginEnumeration.mem_edges_iff
 
--- Totality and size of the outgoing rows.
 #check Path2.OriginEnumeration.successorList_total
 #print axioms Path2.OriginEnumeration.successorList_total
+
 #check Path2.OriginSize.listWeight_one
 #print axioms Path2.OriginSize.listWeight_one
+
 #check Path2.OriginSize.listWeight_append
 #print axioms Path2.OriginSize.listWeight_append
+
 #check Path2.OriginSize.sum_map_mul
 #print axioms Path2.OriginSize.sum_map_mul
+
 #check Path2.OriginSize.listWeight_flatMap_le
 #print axioms Path2.OriginSize.listWeight_flatMap_le
+
 #check Path2.OriginSize.listWeight_flatMap_const_le
 #print axioms Path2.OriginSize.listWeight_flatMap_const_le
+
 #check Path2.OriginSize.flatMap_length_le
 #print axioms Path2.OriginSize.flatMap_length_le
+
 #check Path2.OriginSize.supportAtoms_length_le
 #print axioms Path2.OriginSize.supportAtoms_length_le
+
 #check Path2.OriginSize.moves_length_le_joint
 #print axioms Path2.OriginSize.moves_length_le_joint
+
 #check Path2.OriginSize.choiceVertices_length_le
 #print axioms Path2.OriginSize.choiceVertices_length_le
+
 #check Path2.OriginSize.atomBlock_length_le
 #print axioms Path2.OriginSize.atomBlock_length_le
+
 #check Path2.OriginSize.supportBlock_length_le
 #print axioms Path2.OriginSize.supportBlock_length_le
+
 #check Path2.OriginSize.stateBlock_length_le
 #print axioms Path2.OriginSize.stateBlock_length_le
+
 #check Path2.OriginSize.vertices_weight_bound
 #print axioms Path2.OriginSize.vertices_weight_bound
+
 #check Path2.OriginSize.vertices_length_le
 #print axioms Path2.OriginSize.vertices_length_le
+
 #check Path2.OriginSize.rowMass_cons
 #print axioms Path2.OriginSize.rowMass_cons
+
 #check Path2.OriginSize.atomBlock_mass_le
 #print axioms Path2.OriginSize.atomBlock_mass_le
+
 #check Path2.OriginSize.supportBlock_mass_le
 #print axioms Path2.OriginSize.supportBlock_mass_le
+
 #check Path2.OriginSize.stateBlock_mass_le
 #print axioms Path2.OriginSize.stateBlock_mass_le
+
 #check Path2.OriginSize.edges_length_eq_mass
 #print axioms Path2.OriginSize.edges_length_eq_mass
+
 #check Path2.OriginSize.edges_length_le
 #print axioms Path2.OriginSize.edges_length_le
+
 #check Path2.OriginSize.compiled_vertices_length_le
 #print axioms Path2.OriginSize.compiled_vertices_length_le
+
 #check Path2.OriginSize.compiled_edges_length_le
 #print axioms Path2.OriginSize.compiled_edges_length_le
 
--- Indexed programs and support queries.
+/-! ## Indexed programs and canonical positions -/
+
 #check Path2.IndexedProgram.packRowsTimed_size
 #print axioms Path2.IndexedProgram.packRowsTimed_size
+
 #check Path2.IndexedProgram.packRowsTimed_lookup
 #print axioms Path2.IndexedProgram.packRowsTimed_lookup
+
 #check Path2.IndexedProgram.packRowsTimed_cost
 #print axioms Path2.IndexedProgram.packRowsTimed_cost
+
 #check Path2.IndexedProgram.packRowsTimed_size_le_capacity
 #print axioms Path2.IndexedProgram.packRowsTimed_size_le_capacity
+
 #check Path2.IndexedProgram.prepareTimed_cost
 #print axioms Path2.IndexedProgram.prepareTimed_cost
+
 #check Path2.IndexedProgram.prepareTimed_compiled_bound
 #print axioms Path2.IndexedProgram.prepareTimed_compiled_bound
+
 #check Path2.IndexedProgram.base_eq
 #print axioms Path2.IndexedProgram.base_eq
+
 #check Path2.IndexedProgram.node_eq
 #print axioms Path2.IndexedProgram.node_eq
+
 #check Path2.IndexedProgram.schema_eq
 #print axioms Path2.IndexedProgram.schema_eq
+
 #check Path2.IndexedProgram.accepting_eq
 #print axioms Path2.IndexedProgram.accepting_eq
+
 #check Path2.IndexedProgram.nodeTimed_value
 #print axioms Path2.IndexedProgram.nodeTimed_value
+
 #check Path2.IndexedProgram.nodeTimed_cost
 #print axioms Path2.IndexedProgram.nodeTimed_cost
+
 #check Path2.IndexedProgram.schemaTimed_value
 #print axioms Path2.IndexedProgram.schemaTimed_value
+
 #check Path2.IndexedProgram.schemaTimed_cost
 #print axioms Path2.IndexedProgram.schemaTimed_cost
+
 #check Path2.IndexedSupports.supportTimed_value
 #print axioms Path2.IndexedSupports.supportTimed_value
+
 #check Path2.IndexedSupports.supportTimed_bound
 #print axioms Path2.IndexedSupports.supportTimed_bound
+
 #check Path2.IndexedSupports.supportTimed_mem_iff
 #print axioms Path2.IndexedSupports.supportTimed_mem_iff
+
 #check Path2.IndexedSupports.queryRowsTimed_value
 #print axioms Path2.IndexedSupports.queryRowsTimed_value
+
 #check Path2.IndexedSupports.queryRowsTimed_bound
 #print axioms Path2.IndexedSupports.queryRowsTimed_bound
+
 #check Path2.IndexedSupports.prepareAndQueryTimed_value
 #print axioms Path2.IndexedSupports.prepareAndQueryTimed_value
+
 #check Path2.IndexedSupports.prepareAndQueryTimed_bound
 #print axioms Path2.IndexedSupports.prepareAndQueryTimed_bound
+
 #check Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound
 #print axioms Path2.IndexedSupports.compiled_prepareAndQueryTimed_bound
 
--- Preparation and numbering of vertex occurrences.
 #check Path2.PreparedOrigin.absorb_constant
 #print axioms Path2.PreparedOrigin.absorb_constant
+
 #check Path2.PreparedOrigin.flatMap_weighted_cost
 #print axioms Path2.PreparedOrigin.flatMap_weighted_cost
+
 #check Path2.PreparedOrigin.flatMap_weighted_length
 #print axioms Path2.PreparedOrigin.flatMap_weighted_length
+
 #check Path2.PreparedOrigin.schemaAtomsTimed_value
 #print axioms Path2.PreparedOrigin.schemaAtomsTimed_value
+
 #check Path2.PreparedOrigin.schemaAtomsTimed_emit_bound
 #print axioms Path2.PreparedOrigin.schemaAtomsTimed_emit_bound
+
 #check Path2.PreparedOrigin.atomsTimed_value
 #print axioms Path2.PreparedOrigin.atomsTimed_value
+
 #check Path2.PreparedOrigin.atomsTimed_bound
 #print axioms Path2.PreparedOrigin.atomsTimed_bound
+
 #check Path2.PreparedOrigin.atomsTimed_length
 #print axioms Path2.PreparedOrigin.atomsTimed_length
+
 #check Path2.PreparedOrigin.choiceTimed_value
 #print axioms Path2.PreparedOrigin.choiceTimed_value
+
 #check Path2.PreparedOrigin.choiceTimed_bound
 #print axioms Path2.PreparedOrigin.choiceTimed_bound
+
 #check Path2.PreparedOrigin.atomBlockTimed_value
 #print axioms Path2.PreparedOrigin.atomBlockTimed_value
+
 #check Path2.PreparedOrigin.atomBlockTimed_bound
 #print axioms Path2.PreparedOrigin.atomBlockTimed_bound
+
 #check Path2.PreparedOrigin.supportBlockTimed_value
 #print axioms Path2.PreparedOrigin.supportBlockTimed_value
+
 #check Path2.PreparedOrigin.supportBlockTimed_bound
 #print axioms Path2.PreparedOrigin.supportBlockTimed_bound
+
 #check Path2.PreparedOrigin.stateBlockTimed_value
 #print axioms Path2.PreparedOrigin.stateBlockTimed_value
+
 #check Path2.PreparedOrigin.stateBlockTimed_bound
 #print axioms Path2.PreparedOrigin.stateBlockTimed_bound
+
 #check Path2.PreparedOrigin.stateFamilyTimed_length
 #print axioms Path2.PreparedOrigin.stateFamilyTimed_length
+
 #check Path2.PreparedOrigin.stateFamilyTimed_bound
 #print axioms Path2.PreparedOrigin.stateFamilyTimed_bound
+
 #check Path2.PreparedOrigin.familiesTimed_length
 #print axioms Path2.PreparedOrigin.familiesTimed_length
+
 #check Path2.PreparedOrigin.familiesTimed_bound
 #print axioms Path2.PreparedOrigin.familiesTimed_bound
+
 #check Path2.PreparedOrigin.verticesTimed_value
 #print axioms Path2.PreparedOrigin.verticesTimed_value
+
 #check Path2.PreparedOrigin.verticesTimed_bound
 #print axioms Path2.PreparedOrigin.verticesTimed_bound
+
 #check Path2.PreparedOrigin.compiled_verticesTimed_bound
 #print axioms Path2.PreparedOrigin.compiled_verticesTimed_bound
+
 #check Path2.PreparedOrigin.mem_verticesTimed_iff_valid
 #print axioms Path2.PreparedOrigin.mem_verticesTimed_iff_valid
+
 #check Path2.PreparedOrigin.successorPrepared_value
 #print axioms Path2.PreparedOrigin.successorPrepared_value
+
 #check Path2.PreparedOrigin.mem_successorPrepared_iff_edge
 #print axioms Path2.PreparedOrigin.mem_successorPrepared_iff_edge
+
 #check Path2.OriginOccurrenceIndex.numberFromTimed_erase
 #print axioms Path2.OriginOccurrenceIndex.numberFromTimed_erase
+
 #check Path2.OriginOccurrenceIndex.numberFromTimed_length
 #print axioms Path2.OriginOccurrenceIndex.numberFromTimed_length
+
 #check Path2.OriginOccurrenceIndex.numberFromTimed_cost
 #print axioms Path2.OriginOccurrenceIndex.numberFromTimed_cost
+
 #check Path2.OriginOccurrenceIndex.numberFromTimed_getElem
 #print axioms Path2.OriginOccurrenceIndex.numberFromTimed_getElem
+
 #check Path2.OriginOccurrenceIndex.address_bounds
 #print axioms Path2.OriginOccurrenceIndex.address_bounds
+
 #check Path2.OriginOccurrenceIndex.address_injective
 #print axioms Path2.OriginOccurrenceIndex.address_injective
+
 #check Path2.OriginOccurrenceIndex.address_disjoint
 #print axioms Path2.OriginOccurrenceIndex.address_disjoint
+
 #check Path2.OriginOccurrenceIndex.numberFromTimed_at
 #print axioms Path2.OriginOccurrenceIndex.numberFromTimed_at
+
 #check Path2.OriginOccurrenceIndex.numberedVerticesTimed_erase
 #print axioms Path2.OriginOccurrenceIndex.numberedVerticesTimed_erase
+
 #check Path2.OriginOccurrenceIndex.numberedVerticesTimed_at
 #print axioms Path2.OriginOccurrenceIndex.numberedVerticesTimed_at
+
 #check Path2.OriginOccurrenceIndex.numberedVerticesTimed_bound
 #print axioms Path2.OriginOccurrenceIndex.numberedVerticesTimed_bound
+
 #check Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_bound
 #print axioms Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_bound
+
 #check Path2.OriginOccurrenceIndex.one_le_moveVolume
 #print axioms Path2.OriginOccurrenceIndex.one_le_moveVolume
+
 #check Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_linear
 #print axioms Path2.OriginOccurrenceIndex.compiled_numberedVerticesTimed_linear
+
 #check Path2.LocalUnique.mem_unique
 #print axioms Path2.LocalUnique.mem_unique
+
 #check Path2.LocalUnique.unique_nodup
 #print axioms Path2.LocalUnique.unique_nodup
+
 #check Path2.LocalUnique.unique_length_le
 #print axioms Path2.LocalUnique.unique_length_le
+
 #check Path2.LocalUnique.uniqueTimed_value
 #print axioms Path2.LocalUnique.uniqueTimed_value
+
 #check Path2.LocalUnique.uniqueTimed_bound
 #print axioms Path2.LocalUnique.uniqueTimed_bound
+
 #check Path2.LocalUnique.uniqueTimed_bounded_length
 #print axioms Path2.LocalUnique.uniqueTimed_bounded_length
+
 #check Path2.LocalUnique.nodup_map_of_injective
 #print axioms Path2.LocalUnique.nodup_map_of_injective
+
 #check Path2.LocalUnique.nodup_flatMap_of_tag
 #print axioms Path2.LocalUnique.nodup_flatMap_of_tag
+
 #check Path2.OriginCanonical.supports_length_le
 #print axioms Path2.OriginCanonical.supports_length_le
+
 #check Path2.OriginCanonical.atoms_length_le
 #print axioms Path2.OriginCanonical.atoms_length_le
+
 #check Path2.OriginCanonical.mem_supportBlock
 #print axioms Path2.OriginCanonical.mem_supportBlock
+
 #check Path2.OriginCanonical.mem_stateBlock
 #print axioms Path2.OriginCanonical.mem_stateBlock
+
 #check Path2.OriginCanonical.mem_vertices
 #print axioms Path2.OriginCanonical.mem_vertices
+
 #check Path2.OriginCanonical.mem_vertices_iff_valid
 #print axioms Path2.OriginCanonical.mem_vertices_iff_valid
+
 #check Path2.OriginCanonical.choice_tags
 #print axioms Path2.OriginCanonical.choice_tags
+
 #check Path2.OriginCanonical.atomBlock_tags
 #print axioms Path2.OriginCanonical.atomBlock_tags
+
 #check Path2.OriginCanonical.supportBlock_tags
 #print axioms Path2.OriginCanonical.supportBlock_tags
+
 #check Path2.OriginCanonical.stateBlock_tag
 #print axioms Path2.OriginCanonical.stateBlock_tag
+
 #check Path2.OriginCanonical.choiceVertices_nodup
 #print axioms Path2.OriginCanonical.choiceVertices_nodup
+
 #check Path2.OriginCanonical.atomBlock_nodup
 #print axioms Path2.OriginCanonical.atomBlock_nodup
+
 #check Path2.OriginCanonical.supportBlock_nodup
 #print axioms Path2.OriginCanonical.supportBlock_nodup
+
 #check Path2.OriginCanonical.stateBlock_nodup
 #print axioms Path2.OriginCanonical.stateBlock_nodup
+
 #check Path2.OriginCanonical.programStateList_nodup
 #print axioms Path2.OriginCanonical.programStateList_nodup
+
 #check Path2.OriginCanonical.stateFamily_nodup
 #print axioms Path2.OriginCanonical.stateFamily_nodup
+
 #check Path2.OriginCanonical.vertices_nodup
 #print axioms Path2.OriginCanonical.vertices_nodup
+
 #check Path2.OriginCanonical.successors_closed
 #print axioms Path2.OriginCanonical.successors_closed
+
 #check Path2.OriginCanonical.mem_edges_iff
 #print axioms Path2.OriginCanonical.mem_edges_iff
+
 #check Path2.CanonicalConstruction.supportBlockTimed_value
 #print axioms Path2.CanonicalConstruction.supportBlockTimed_value
+
 #check Path2.CanonicalConstruction.supportBlockTimed_length
 #print axioms Path2.CanonicalConstruction.supportBlockTimed_length
+
 #check Path2.CanonicalConstruction.supportBlockTimed_bound
 #print axioms Path2.CanonicalConstruction.supportBlockTimed_bound
+
 #check Path2.CanonicalConstruction.stateBlockTimed_value
 #print axioms Path2.CanonicalConstruction.stateBlockTimed_value
+
 #check Path2.CanonicalConstruction.stateBlockTimed_length
 #print axioms Path2.CanonicalConstruction.stateBlockTimed_length
+
 #check Path2.CanonicalConstruction.stateBlockTimed_bound
 #print axioms Path2.CanonicalConstruction.stateBlockTimed_bound
+
 #check Path2.CanonicalConstruction.familyTimed_length
 #print axioms Path2.CanonicalConstruction.familyTimed_length
+
 #check Path2.CanonicalConstruction.familyTimed_bound
 #print axioms Path2.CanonicalConstruction.familyTimed_bound
+
 #check Path2.CanonicalConstruction.familiesTimed_length
 #print axioms Path2.CanonicalConstruction.familiesTimed_length
+
 #check Path2.CanonicalConstruction.familiesTimed_bound
 #print axioms Path2.CanonicalConstruction.familiesTimed_bound
+
 #check Path2.CanonicalConstruction.verticesTimed_value
 #print axioms Path2.CanonicalConstruction.verticesTimed_value
+
 #check Path2.CanonicalConstruction.verticesTimed_length
 #print axioms Path2.CanonicalConstruction.verticesTimed_length
+
 #check Path2.CanonicalConstruction.verticesTimed_bound
 #print axioms Path2.CanonicalConstruction.verticesTimed_bound
+
 #check Path2.CanonicalConstruction.compiled_verticesTimed_linear
 #print axioms Path2.CanonicalConstruction.compiled_verticesTimed_linear
+
 #check Path2.CanonicalIndex.decode_injective
 #print axioms Path2.CanonicalIndex.decode_injective
+
 #check Path2.CanonicalIndex.decode_surjective
 #print axioms Path2.CanonicalIndex.decode_surjective
+
 #check Path2.CanonicalIndex.decode_bijective
 #print axioms Path2.CanonicalIndex.decode_bijective
+
 #check Path2.CanonicalIndex.edge_destination_unique
 #print axioms Path2.CanonicalIndex.edge_destination_unique
+
 #check Path2.CanonicalIndex.numberedVerticesTimed_erase
 #print axioms Path2.CanonicalIndex.numberedVerticesTimed_erase
+
 #check Path2.CanonicalIndex.numberedVerticesTimed_bound
 #print axioms Path2.CanonicalIndex.numberedVerticesTimed_bound
+
 #check Path2.CanonicalIndex.compiled_numberedVerticesTimed_linear
 #print axioms Path2.CanonicalIndex.compiled_numberedVerticesTimed_linear
+
 #check Path2.CanonicalIndex.programSlot_lt
 #print axioms Path2.CanonicalIndex.programSlot_lt
+
 #check Path2.CanonicalIndex.programSlot_injective
 #print axioms Path2.CanonicalIndex.programSlot_injective
+
 #check Path2.CanonicalIndex.blockSlot_lt
 #print axioms Path2.CanonicalIndex.blockSlot_lt
+
 #check Path2.CanonicalIndex.blockSlot_injective
 #print axioms Path2.CanonicalIndex.blockSlot_injective
+
+/-! ## Directories and parent offsets -/
+
 #check Path2.PositionDirectory.read_empty
 #print axioms Path2.PositionDirectory.read_empty
+
 #check Path2.PositionDirectory.read_write
 #print axioms Path2.PositionDirectory.read_write
+
 #check Path2.PositionDirectory.read_writeOption
 #print axioms Path2.PositionDirectory.read_writeOption
+
 #check Path2.PositionDirectory.scanTimed_cost
 #print axioms Path2.PositionDirectory.scanTimed_cost
+
 #check Path2.PositionDirectory.scanTimed_read_absent
 #print axioms Path2.PositionDirectory.scanTimed_read_absent
+
 #check Path2.PositionDirectory.scanTimed_read_at
 #print axioms Path2.PositionDirectory.scanTimed_read_at
+
 #check Path2.PositionDirectory.prepareTimed_cost
 #print axioms Path2.PositionDirectory.prepareTimed_cost
+
 #check Path2.PositionDirectory.prepareTimed_read_at
 #print axioms Path2.PositionDirectory.prepareTimed_read_at
+
 #check Path2.PositionDirectory.prepareTimed_read_absent
 #print axioms Path2.PositionDirectory.prepareTimed_read_absent
+
 #check Path2.OriginStateDirectory.vertexKey_some
 #print axioms Path2.OriginStateDirectory.vertexKey_some
+
 #check Path2.OriginStateDirectory.vertexKey_reflects
 #print axioms Path2.OriginStateDirectory.vertexKey_reflects
+
 #check Path2.OriginStateDirectory.states_length
 #print axioms Path2.OriginStateDirectory.states_length
+
 #check Path2.OriginStateDirectory.state_count_le_volume
 #print axioms Path2.OriginStateDirectory.state_count_le_volume
+
 #check Path2.OriginStateDirectory.compiled_directory_cells_bound
 #print axioms Path2.OriginStateDirectory.compiled_directory_cells_bound
+
 #check Path2.OriginStateDirectory.directory_lookup_spec
 #print axioms Path2.OriginStateDirectory.directory_lookup_spec
+
 #check Path2.OriginStateDirectory.prepareTimed_vertices
 #print axioms Path2.OriginStateDirectory.prepareTimed_vertices
+
 #check Path2.OriginStateDirectory.prepareTimed_directory_size
 #print axioms Path2.OriginStateDirectory.prepareTimed_directory_size
+
 #check Path2.OriginStateDirectory.stateOffset_spec
 #print axioms Path2.OriginStateDirectory.stateOffset_spec
+
 #check Path2.OriginStateDirectory.stateIndex_decode
 #print axioms Path2.OriginStateDirectory.stateIndex_decode
+
 #check Path2.OriginStateDirectory.queryTimed_decode
 #print axioms Path2.OriginStateDirectory.queryTimed_decode
+
 #check Path2.OriginStateDirectory.queryTimed_cost
 #print axioms Path2.OriginStateDirectory.queryTimed_cost
+
 #check Path2.OriginStateDirectory.prepareTimed_bound
 #print axioms Path2.OriginStateDirectory.prepareTimed_bound
+
 #check Path2.OriginStateDirectory.compiled_prepareTimed_linear
 #print axioms Path2.OriginStateDirectory.compiled_prepareTimed_linear
 
@@ -748,6 +936,8 @@ import Path2
 
 #check Path2.OriginParentOffsets.compiled_prepareTimed_linear
 #print axioms Path2.OriginParentOffsets.compiled_prepareTimed_linear
+
+/-! ## Edges and adjacency arrays -/
 
 #check Path2.OriginEdgeMass.supportBlock_mass
 #print axioms Path2.OriginEdgeMass.supportBlock_mass
@@ -854,7 +1044,6 @@ import Path2
 #check Path2.OriginIndexedEdges.compiled_prepareTimed_linear
 #print axioms Path2.OriginIndexedEdges.compiled_prepareTimed_linear
 
-
 #check Path2.IndexedAdjacency.read_empty
 #print axioms Path2.IndexedAdjacency.read_empty
 
@@ -927,6 +1116,7 @@ import Path2
 #check Path2.OriginAdjacency.compiled_prepareTimed_linear
 #print axioms Path2.OriginAdjacency.compiled_prepareTimed_linear
 
+/-! ## Ranks, priorities and the constructed game -/
 
 #check Path2.IndexedRank.evalCell_spec
 #print axioms Path2.IndexedRank.evalCell_spec
@@ -1081,6 +1271,8 @@ import Path2
 #check Path2.ConstructedWeakGame.prepared_initial_win_iff_models
 #print axioms Path2.ConstructedWeakGame.prepared_initial_win_iff_models
 
+/-! ## Predecessor lists and degrees -/
+
 #check Path2.IndexedRowMass.prefix_zero
 #print axioms Path2.IndexedRowMass.prefix_zero
 
@@ -1176,6 +1368,8 @@ import Path2
 
 #check Path2.OriginSolverData.prepared_initial_win_iff_models
 #print axioms Path2.OriginSolverData.prepared_initial_win_iff_models
+
+/-! ## Queue operations and propagation -/
 
 #check Path2.WorkQueue.emptyTimed_done
 #print axioms Path2.WorkQueue.emptyTimed_done
@@ -1372,6 +1566,8 @@ import Path2
 #check Path2.PropagationMembership.invariant_zero_of_fin
 #print axioms Path2.PropagationMembership.invariant_zero_of_fin
 
+/-! ## Attractors and positional strategies -/
+
 #check Path2.AttractorClosure.pre_mono
 #print axioms Path2.AttractorClosure.pre_mono
 
@@ -1477,7 +1673,6 @@ import Path2
 #check Path2.OriginAttractor.compiled_runTimed_linear
 #print axioms Path2.OriginAttractor.compiled_runTimed_linear
 
-
 #check Path2.AttractorRanks.layer_seed
 #print axioms Path2.AttractorRanks.layer_seed
 
@@ -1564,6 +1759,8 @@ import Path2
 
 #check Path2.OriginAttractorStrategies.unmarked_subarena
 #print axioms Path2.OriginAttractorStrategies.unmarked_subarena
+
+/-! ## Relative attractors and amortization -/
 
 #check Path2.RelativeAttractor.pre_mono
 #print axioms Path2.RelativeAttractor.pre_mono
@@ -1681,6 +1878,8 @@ import Path2
 
 #check Path2.OriginPersistentAttractor.compiled_runScheduleTimed_linear
 #print axioms Path2.OriginPersistentAttractor.compiled_runScheduleTimed_linear
+
+/-! ## Scheduling and phase labels -/
 
 #check Path2.PriorityBuckets.fillTimed_cost
 #print axioms Path2.PriorityBuckets.fillTimed_cost
@@ -1892,6 +2091,8 @@ import Path2
 #check Path2.OriginLabelledSchedule.compiled_runTimed_unit_linear
 #print axioms Path2.OriginLabelledSchedule.compiled_runTimed_unit_linear
 
+/-! ## Region safety and winning strategies -/
+
 #check Path2.PhaseRegionSafety.top_seed_stable
 #print axioms Path2.PhaseRegionSafety.top_seed_stable
 
@@ -2063,6 +2264,8 @@ import Path2
 #check Path2.OriginWinning.prepared_initial_label_iff_models
 #print axioms Path2.OriginWinning.prepared_initial_label_iff_models
 
+/-! ## Decision from a compiled program -/
+
 #check Path2.OriginDecision.option_true_iff
 #print axioms Path2.OriginDecision.option_true_iff
 
@@ -2134,6 +2337,8 @@ import Path2
 
 #check Path2.OriginPipeline.compiled_unit_correct_cost
 #print axioms Path2.OriginPipeline.compiled_unit_correct_cost
+
+/-! ## Input compilation and label preparation -/
 
 #check Path2.InputCompiler.compileTimed_value
 #print axioms Path2.InputCompiler.compileTimed_value
@@ -2246,6 +2451,8 @@ import Path2
 #check Path2.LabelInputDecision.unit_correct_cost
 #print axioms Path2.LabelInputDecision.unit_correct_cost
 
+/-! ## Joint profiles and transition tables -/
+
 #check Path2.MixedRadix.volumeTimed_value
 #print axioms Path2.MixedRadix.volumeTimed_value
 
@@ -2329,7 +2536,6 @@ import Path2
 
 #check Path2.TransitionRow.query_combine_eq_tau
 #print axioms Path2.TransitionRow.query_combine_eq_tau
-
 
 #check Path2.TransitionDirectory.row_ext
 #print axioms Path2.TransitionDirectory.row_ext
@@ -2421,6 +2627,7 @@ import Path2
 #check Path2.TransitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
 #print axioms Path2.TransitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
 
+/-! ## Coalition enumeration and caches -/
 
 #check Path2.MixedRadixEnumeration.loop_length
 #print axioms Path2.MixedRadixEnumeration.loop_length
@@ -2692,6 +2899,8 @@ import Path2
 #check Path2.CoalitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
 #print axioms Path2.CoalitionDirectoryCGS.prepareQueryTimed_unit_correct_bound
 
+/-! ## Move interfaces and tuple views -/
+
 #check Path2.ProfileAdapters.getTimed_value
 #print axioms Path2.ProfileAdapters.getTimed_value
 
@@ -2935,6 +3144,8 @@ import Path2
 #check Path2.CoalitionViewDirectoryCGS.prepareQueryTimed_unit_correct_bound
 #print axioms Path2.CoalitionViewDirectoryCGS.prepareQueryTimed_unit_correct_bound
 
+/-! ## Concrete models and strategic replies -/
+
 #check Path2.MaskInput.mapTimed_value
 #print axioms Path2.MaskInput.mapTimed_value
 
@@ -3058,6 +3269,7 @@ import Path2
 #check Path2.ConcreteResponses.remainingTimed_correct_cost
 #print axioms Path2.ConcreteResponses.remainingTimed_correct_cost
 
+/-! ## Coalition masks and symbolic compilation -/
 
 #check Path2.PayloadMap.node_refsBelow
 #print axioms Path2.PayloadMap.node_refsBelow
@@ -3209,7 +3421,7 @@ import Path2
 #check Path2.MaskEmission.atomsTimed_correct_cost
 #print axioms Path2.MaskEmission.atomsTimed_correct_cost
 
--- Minimal supports for concrete transition schemas.
+/-! ## Support pruning and canonical vertices -/
 
 #check Path2.MaskAtom.stateEqualTimed_correct
 #print axioms Path2.MaskAtom.stateEqualTimed_correct
@@ -3300,7 +3512,6 @@ import Path2
 
 #check Path2.MaskSupports.supportsTimed_correct_cost
 #print axioms Path2.MaskSupports.supportsTimed_correct_cost
-
 
 #check Path2.CountedUnique.differentTimed_value
 #print axioms Path2.CountedUnique.differentTimed_value
@@ -3503,7 +3714,7 @@ import Path2
 #check Path2.ConcreteVertices.compiled_numberedTimed_bound
 #print axioms Path2.ConcreteVertices.compiled_numberedTimed_bound
 
-/-! Concrete state and parent directories. -/
+/-! ## Position directories and edge destinations -/
 
 #check Path2.ConcreteDirectories.position_scan_map
 #print axioms Path2.ConcreteDirectories.position_scan_map
@@ -3579,8 +3790,6 @@ import Path2
 
 #check Path2.ConcreteDirectories.compiled_prepareTimed_bound
 #print axioms Path2.ConcreteDirectories.compiled_prepareTimed_bound
-
-/-! Concrete destinations and complete indexed edge emission. -/
 
 #check Path2.ConcreteEdgeTargets.query_refines
 #print axioms Path2.ConcreteEdgeTargets.query_refines
@@ -3672,7 +3881,7 @@ import Path2
 #check Path2.ConcreteEdges.compiled_prepareTimed_bound
 #print axioms Path2.ConcreteEdges.compiled_prepareTimed_bound
 
-/-! Concrete adjacency and native owner/priority metadata. -/
+/-! ## Concrete adjacency and priorities -/
 
 #check Path2.ConcreteAdjacency.prepared_edges_fit
 #print axioms Path2.ConcreteAdjacency.prepared_edges_fit
@@ -3770,7 +3979,7 @@ import Path2
 #check Path2.ConcreteMetadata.compiled_prepareTimed_bound
 #print axioms Path2.ConcreteMetadata.compiled_prepareTimed_bound
 
-/-! Native capped construction, solver data and concrete decision. -/
+/-! ## Solver data and the initial decision -/
 
 #check Path2.ConcreteCapped.compiled_rank_bound
 #print axioms Path2.ConcreteCapped.compiled_rank_bound
@@ -3862,7 +4071,7 @@ import Path2
 #check Path2.ConcreteDecision.prepared_bound
 #print axioms Path2.ConcreteDecision.prepared_bound
 
-/-! Complete concrete coded-input correctness and aggregate source counter. -/
+/-! ## Correctness and cost of the full procedure -/
 
 #check Path2.ConcreteInputPrices.unit_labelCoefficient
 #print axioms Path2.ConcreteInputPrices.unit_labelCoefficient

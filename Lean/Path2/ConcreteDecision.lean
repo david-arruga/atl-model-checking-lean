@@ -63,7 +63,7 @@ theorem labelledTimed_all_assigned (g : PriorityBuckets.Prices) (r : CounterProp
     ∃ player, PhaseLabels.read (labelledTimed C p g r l b).1.labels i = some player :=
   OriginLabelledSchedule.runTimed_all_assigned C (MaskProgram.erased p) g r l (ConcreteSolverData.erasedBundle C p b) i
 
-/-- The vertices labelled true form the winning region of Accept. -/
+/-- Vertices labelled `true` form the winning region of Accept. -/
 theorem label_true_iff_wins (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
     (l : IndexedAdjacency.Prices) (b : ConcreteSolverData.Bundle C p letter)
     (i : Fin b.game.values.graph.vertexCount) :
@@ -72,7 +72,7 @@ theorem label_true_iff_wins (g : PriorityBuckets.Prices) (r : CounterPropagation
         (ConcreteCapped.erasedBundle C p b.game)) i :=
   OriginWinning.label_true_iff_wins C (MaskProgram.erased p) g r l (ConcreteSolverData.erasedBundle C p b) i
 
-/-- The vertices labelled false form the winning region of Reject. -/
+/-- Vertices labelled `false` form the winning region of Reject. -/
 theorem label_false_iff_wins (g : PriorityBuckets.Prices) (r : CounterPropagation.Prices)
     (l : IndexedAdjacency.Prices) (b : ConcreteSolverData.Bundle C p letter)
     (i : Fin b.game.values.graph.vertexCount) :

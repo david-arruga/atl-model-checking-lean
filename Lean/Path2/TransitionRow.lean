@@ -97,7 +97,7 @@ theorem prepareQueryTimed_unit_correct_cost (raw : Raw X r) (p : Profile r) :
 
 variable {P S : Type} (C : CGS P (Fin a) S) (s : S)
 
-/-- Semantic agreement is an input contract, not a runtime callback. -/
+/-- The representation hypothesis relates each stored successor to the semantic transition. -/
 def Represents (raw : Raw S (JointProfile.shape C s)) : Prop :=
   ∀ p, raw.read p = C.tau s (JointProfile.decodeDecision C s p)
 

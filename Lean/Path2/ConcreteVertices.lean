@@ -40,7 +40,7 @@ theorem erase_sourceTag (v : Vertex C p) :
       | atom H x => rfl
       | choice H v => cases v <;> rfl
 
-/-- Native signed-state generation; no erased Program is evaluated. -/
+/-- Generate signed states directly from the concrete program. -/
 def programStatesTimed : List (ProgramState p) × Nat :=
   let is := finRangeTimed p.store.next
   let qs := flatMapTimed (fun i => ([(i, false), (i, true)], 3)) is.1

@@ -47,7 +47,7 @@ theorem getTimed_cost_le {a : Nat} (d : Fin a → Nat)
   have hi := i.isLt
   omega
 
-/-- One retained closure. Evaluation costs are those of getTimed, separately. -/
+/-- The closure retains the tuple. Each access is charged separately by `getTimed`. -/
 def viewTimed {a : Nat} (d : Fin a → Nat) (p : Profile (radices d)) :
     ((i : Fin a) → Fin (d i) × Nat) × Nat := (fun i => getTimed d p i, 1)
 

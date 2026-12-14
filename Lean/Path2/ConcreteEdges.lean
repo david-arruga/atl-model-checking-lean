@@ -124,7 +124,7 @@ theorem buildTimed_refines (d : PositionDirectory.Prices) (c : OriginEdgeTargets
   funext e
   rw [recordTimed_refines C p h model d c b (terminalsTimed C p b).1 e, ht]
 
-/-- Any reference prices give the same reference edge list; this witness is proof-only. -/
+/-- The reference edge list is independent of the chosen operation prices. -/
 private def referencePrices : OriginEdgeTargets.Prices where
   preparation := {
     vertices := {

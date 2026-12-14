@@ -111,7 +111,8 @@ theorem transitionTimed_bound {raw : TransitionDirectory.Raw (Fin n) a n}
     (transitionTimed C h t s mask mu nu).2 ≤ 12 + 21 * a + 7 * a * a :=
   (CoalitionTransition.queryTimed_unit_correct_bound C h t.transitions s mask mu nu).2
 
-/-- Proof-only agreement of list order, not a supplied runtime move callback. -/
+/-- The supplied listing agrees with the canonical move enumeration in both order and
+membership. -/
 def Aligned (E : Listing C) : Prop := ∀ s mask,
   E.moves (maskCode mask) s = CoalitionEnumeration.cgsMoves unitPrices C s mask
 

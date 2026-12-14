@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build and inspect the finite model-checking development.
-Static checks do not verify Lean. Only successful elaboration + all requested
-axiom reports can produce LEAN_CHECKED. No silent toolchain or pin changes.
+Full verification combines the Lean build with the selected axiom reports.
 """
 from __future__ import annotations
 import argparse
@@ -22,7 +21,7 @@ FORBIDDEN = {"sorry", "admit", "axiom", "native_decide", "unsafe"}
 
 def scrub_lean(text: str) -> str:
     """Mask nested block/line comments and quoted strings, keeping newlines.
-    This is a lexical safety check, NOT a Lean parser or elaborator.
+    The scanner preserves line numbers without elaborating the source.
     """
     out: list[str] = []
     i = 0
@@ -98,7 +97,7 @@ def static_checks() -> dict[str, object]:
         rejected = tokens & FORBIDDEN
         if rejected:
             raise ValueError(f"Forbidden source construct in {p.name}: {sorted(rejected)}")
-    entry = scrub_lean((ROOT / "Lean/Verification/M1.lean").read_text())
+    entry = scrub_lean((ROOT / "Lean/Verification/Results.lean").read_text())
     actual = re.findall(r"#print\s+axioms\s+([A-Za-z0-9_.]+)", entry)
     expected = json.loads((ROOT / "docs/EXPECTED_AXIOMS.json").read_text())
     if sorted(actual) != sorted(expected) or len(set(actual)) != len(actual):
@@ -106,7 +105,7 @@ def static_checks() -> dict[str, object]:
     return {"lean_source_count": len(sources), "selected_reports": len(expected),
             "source_hashes": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                               for p in sources},
-            "scope": "Lexical checks, report-list coverage and declared pins only; NOT Lean checking."}
+            "scope": "Source scan, report inventory and dependency declarations only."}
 
 
 def main() -> int:
@@ -153,7 +152,7 @@ def main() -> int:
         run(["lake", "build", "Path2"], "build")
         # Check the bundled source and actual public package revisions.
         report["checked_package"] = check_package(ROOT, check_used_dependencies=True)
-        inspected = run(["lake", "env", "lean", "Lean/Verification/M1.lean"], "axioms").stdout
+        inspected = run(["lake", "env", "lean", "Lean/Verification/Results.lean"], "axioms").stdout
         expected = json.loads((ROOT / "docs/EXPECTED_AXIOMS.json").read_text())
         report["axiom_reports"] = parse_axioms(inspected, expected)
         print(f"Selected axiom reports accepted: {len(report['axiom_reports'])}", flush=True)

@@ -180,8 +180,8 @@ theorem allTimed_unit_bound {a : Nat} (r : Radices a) (h : Positive r) :
   ring_nf at hg hx ⊢
   omega
 
-/-- Semantic views of concrete results; mapping/evaluating these closures is
-not included in the concrete list counter. -/
+/-- The counter covers enumeration of concrete tuples. Evaluating their function views is a
+separate operation. -/
 def coalitionCodes (c : Prices) (a : Nat) : List (CoalitionCode (Fin a)) :=
   (masksTimed c a).1.map maskCode
 

@@ -62,8 +62,8 @@ theorem region_unfold {X : Type} (E : X → X → Prop) (owner : X → Bool) (pl
     · exact region_seed E owner player seeds i hs
     · exact region_closed E owner player seeds i hp
 
-/-- All effects of already processed vertices have been reflected in marks.
-The zero clause covers either owner; initial totality makes it initially vacuous. -/
+/-- A vertex of the selected player is marked as soon as one successor has been processed. A
+zero residual degree requires a mark regardless of ownership. -/
 def Settled {n : Nat} (out : IndexedAdjacency.Rows n) (owner : Fin n → Bool)
     (player : Bool) (s : State n) : Prop :=
   (∀ i j, owner i = player → edge out i j → j ∈ WorkQueue.done s.queue →

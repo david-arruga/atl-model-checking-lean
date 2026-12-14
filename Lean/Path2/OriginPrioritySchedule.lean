@@ -4,8 +4,8 @@ import Path2.OriginPersistentAttractor
 /-!
 # Processing priority levels
 
-The vertex metadata determines a descending schedule. The resulting marks record which
-positions have been removed; phase labels identify the associated players.
+The metadata determines a descending schedule of priority buckets. Queue marks record
+which vertices have been removed from the active game.
 -/
 namespace Path2.OriginPrioritySchedule
 

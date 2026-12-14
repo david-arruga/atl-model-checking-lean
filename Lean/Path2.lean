@@ -108,25 +108,15 @@ import Path2.CountedUnique
 import Path2.MaskCanonical
 import Path2.ConcreteCanonical
 import Path2.ConcreteVertices
-
 import Path2.ConcreteDirectories
-
 import Path2.ConcreteEdgeTargets
-
 import Path2.ConcreteEdges
-
 import Path2.ConcreteAdjacency
-
 import Path2.ConcreteMetadata
-
 import Path2.ConcreteCapped
-
 import Path2.ConcreteSolverData
-
 import Path2.ConcreteDecision
-
 import Path2.ConcreteInputPrices
-
 import Path2.ConcreteInputDecision
 
 /-!

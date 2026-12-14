@@ -45,8 +45,8 @@ theorem prepared_bound (f : Input (Fin k) (Mask a))
     (DenseInputTable.queryTimed c.inputLabels labels) c.buckets c.propagation c.labels c.initial
     f (c.inputLabels.read + 3) (fun _ _ => Nat.le_refl _)
 
-/-- Decide the input formula at the initial CGS state and count compilation, model and label
-preparation, construction and solving. -/
+/-- Decide the formula at the initial CGS state. The counter includes compilation, model and
+label preparation, game construction and solving. -/
 def runTimed (f : Input (Fin k) (Mask a)) : Bool × Nat :=
   let compiled := InputCompiler.compileTimed f
   let model := ConcreteModel.prepareTimed raw
@@ -119,7 +119,7 @@ include h in
 theorem volume_eq_input_mass : ConcreteVertices.volume C = TransitionDirectory.mass raw.rows := by
   exact (TransitionDirectoryCGS.mass_eq_dense_sum C h).symm
 
-/-- The bound in terms of the numbers of supplied transition and label cells. -/
+/-- Bound the counter by the formula size and the numbers of transition and label cells. -/
 theorem runTimed_input_linear (f : Input (Fin k) (Mask a)) :
     (runTimed C c raw h cells f).2 ≤ constant c a + labelCoefficient c * cells.cells.length +
       coefficient c a * inputNodeCount f * TransitionDirectory.mass raw.rows := by

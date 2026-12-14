@@ -79,8 +79,8 @@ theorem schemaTimed_erasure (c : IndexedProgram.ArrayPrices) (t : IndexedProgram
   exact PayloadMap.programSchema_map maskCode MaskAdapters.flip flipCoal
     MaskAdapters.flip_code p q
 
-/-- One comparison and at most three fixed record/branch operations, including
-the fallback. Proof fields and the bound proof erase. -/
+/-- The budget includes one comparison and at most three record or branch operations, including
+the fallback case. -/
 def resolveTimed (r : Ref) : ProgramState p × Nat :=
   if h : r.index < p.store.next then ((⟨r.index, h⟩, r.negative), 4)
   else (initialState p, 4)

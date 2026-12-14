@@ -41,15 +41,13 @@ not a claim that imports only go between adjacent groups.
 
 ## Why both reference and concrete constructions appear
 
-The reference layers express semantic positions, acceptance and useful
-invariants. The concrete layers supply the actual stored objects and operations
-used by the final entry. Correspondence theorems identify their behaviour and,
-where stated, their counters. Removing a reference module merely because a
-concrete counterpart exists can remove a dependency of the correctness proof.
+The reference layers define semantic positions, acceptance and invariants.
+The concrete layers implement the stored objects and operations used by the
+decision procedure. Correspondence theorems relate the two representations
+and, where stated, prove equality of their counters.
 
-Similarly, the earlier supplied-interface decision results have their own input
-contracts. Their coefficients are not substituted for the final concrete-input
-bound. [MAIN_RESULT.md](MAIN_RESULT.md) states that final contract and the
+The bounds for interfaces with supplied model operations depend on those
+operations' prices. The complete input bound also includes model preparation. [MAIN_RESULT.md](MAIN_RESULT.md) states that final contract and the
 [claim map](MAIN_RESULT_CLAIMS.json) identifies the supporting declarations.
 
 ## Dependency and verification boundaries
@@ -68,11 +66,11 @@ execution uses the constructor and solver described above. The
 [module map](MODULE_MAP.md) lists the exact direct imports.
 [VERIFY.md](VERIFY.md) records dependency access and reproduction requirements.
 
-`Lean/Path2.lean` is the build entry. `Lean/Verification/M1.lean` is an inspection
+`Lean/Path2.lean` is the build entry. `Lean/Verification/Results.lean` is an inspection
 entry, and the helper in `scripts/verify.py` checks the selected reports and
 dependency pins. `scripts/check_package.py` checks source integrity, dependencies, navigation
-and module coverage. These static checks do not verify Lean proofs. Their different success statuses are documented in
-[VERIFY.md](VERIFY.md).
+and module coverage. See [VERIFY.md](VERIFY.md) for the distinction between
+package checks and proof verification.
 
 The repository contains no certified external parser, Python implementation or
 measured backend-cost result. The source counter and proof-only strategy

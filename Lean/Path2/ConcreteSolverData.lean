@@ -28,7 +28,7 @@ structure Bundle (letter : Fin n → P → Bool) where
     degree data.degrees i = (IndexedAdjacency.read game.values.graph.rows i).length
   bounded_ok : Bounded data.predecessors
 
-/-- Only a specification view; runtime solver wrappers use native fields. -/
+/-- The reference view describes the data used directly by the solver. -/
 def erasedBundle {letter : Fin n → P → Bool} (b : Bundle C p letter) :
     OriginSolverData.Bundle C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter :=
   ⟨ConcreteCapped.erasedBundle C p b.game, b.data, b.multiplicity_ok, b.degree_ok, b.bounded_ok⟩

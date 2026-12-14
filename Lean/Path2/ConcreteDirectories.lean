@@ -51,7 +51,7 @@ theorem parent_scan_map {X Y : Type} (tagPrice : Nat) (f : X → Y)
 variable {P : Type} {a n : Nat} (C : CGS P (Fin a) (Fin n))
 variable (p : Program P (Mask a))
 
-/-- Arithmetic on the concrete Program's allocation count; no erasure runs. -/
+/-- Compute the address from the allocation count of the concrete program. -/
 def slot (q : ProgramState p) (s : Fin n) : Fin (n * (2 * p.store.next)) :=
   ⟨s.val * (2 * p.store.next) + (2 * q.1.val + if q.2 then 1 else 0),
     CanonicalIndex.blockSlot_lt (MaskProgram.erased p) s q⟩
