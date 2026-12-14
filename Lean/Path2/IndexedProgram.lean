@@ -52,14 +52,14 @@ theorem packRowsTimed_cost (c : ArrayPrices) (capacity : Nat)
       simp only [packRowsTimed, ih, List.length_cons, Nat.mul_add, Nat.mul_one]
       omega
 
-/-- Every recursive suffix fitting in the reserved capacity also produces an
-array whose logical size fits. This is not an allocator-capacity theorem. -/
+/-- If a suffix fits in the reserved capacity, so does the logical length of the resulting
+array. The bound concerns length, not physical allocation. -/
 theorem packRowsTimed_size_le_capacity (c : ArrayPrices) (capacity : Nat)
     (rows : List (Node P CC Ref)) (h : rows.length ≤ capacity) :
     (packRowsTimed c capacity rows).1.size ≤ capacity := by
   simpa only [packRowsTimed_size] using h
 
-/-- The invariants refer to the original Program; all proof fields erase. -/
+/-- The invariants refer to the original program. Their proofs are erased during execution. -/
 structure Table (p : Program P CC) where
   data : Array (Node P CC Ref)
   size_ok : data.size = p.store.next

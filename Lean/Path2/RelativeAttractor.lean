@@ -53,8 +53,8 @@ theorem region_unfold (i : X) : Region E owner player active seeds i ↔
     · exact region_seed E owner player active seeds i hs ha
     · exact region_closed E owner player active seeds i hp
 
-/-- The guarded specification is the ordinary attractor in the induced graph.
-The list correspondence is only a proof interface, never a solver input. -/
+/-- The guarded specification agrees with the attractor of the induced graph. The proof uses a
+list representation of the region. -/
 theorem region_induced_iff (qs : List {i : X // active i})
     (hq : ∀ i : {i : X // active i}, i.val ∈ seeds ↔ i ∈ qs)
     (i : {i : X // active i}) :

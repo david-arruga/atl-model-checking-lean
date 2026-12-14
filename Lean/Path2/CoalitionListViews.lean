@@ -9,7 +9,7 @@ cost.
 namespace Path2.CoalitionListViews
 open MixedRadix JointProfile CoalitionProfile ATLExecutable
 
-/-- Specification of a radix coordinate, not a queried runtime callback. -/
+/-- The radix at one coordinate of the tuple. -/
 def coordinate : {a : Nat} → Radices a → Fin a → Nat
   | 0, _, i => Fin.elim0 i
   | a + 1, r, i => Fin.cases r.1 (coordinate (a := a) r.2) i

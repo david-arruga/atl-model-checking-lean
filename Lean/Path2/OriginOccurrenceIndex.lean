@@ -124,8 +124,8 @@ theorem one_le_moveVolume (E : Listing C) : 1 ≤ moveVolume C E := by
     | cons s ss => simp [h]
   exact hl.trans (states_length_le_moveVolume C E)
 
-/-- Linear counted construction and occurrence numbering, for fixed primitive
-prices. No index-search, successor-row or solver cost is hidden in this bound. -/
+/-- For fixed primitive prices, construction and numbering take linear work. Index lookup, row
+generation and solving are separate stages. -/
 theorem compiled_numberedVerticesTimed_linear (c : PreparedOrigin.Prices)
     (f : Input P (CoalitionCode Agt)) (E : Listing C) (letter : S → P → Bool) :
     (numberedVerticesTimed C (compileInput f) c E letter).2 ≤

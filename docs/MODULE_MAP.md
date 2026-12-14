@@ -5,7 +5,7 @@
 
 All 120 proof modules are listed below. The source root is `Lean/`, the library
 is `Path2`, and `Lean/Path2.lean` imports every module. The separate inspection
-entry `Lean/Verification/M1.lean` checks signatures and 1,356 selected reports.
+entry `Lean/Verification/Results.lean` checks signatures and 1,356 selected reports.
 The six areas organize reading; the imports describe the direct dependencies.
 
 | Area | Modules |
@@ -168,4 +168,3 @@ Import names outside `Path2` belong to the bundled compiler library, Lean or mat
 | [`Path2.ConcreteDecision`](../Lean/Path2/ConcreteDecision.lean) | `Path2.ConcreteSolverData`, `Path2.OriginDecision` | Native solver/initial lookup, exact reference result/counter, ATL Boolean correctness and construction-plus-decision bound |
 | [`Path2.ConcreteInputPrices`](../Lean/Path2/ConcreteInputPrices.lean) | `Path2.ConcreteDecision`, `Path2.OriginPipeline` | Explicit price bundle, preparation/decision coefficients and unit polynomial identities |
 | [`Path2.ConcreteInputDecision`](../Lean/Path2/ConcreteInputDecision.lean) | `Path2.ConcreteInputPrices`, `Path2.DenseInputTable`, `Path2.InputCompiler` | Actual formula/model/label preparation, same-result original ATL correctness and uniform aggregate source counter |
-

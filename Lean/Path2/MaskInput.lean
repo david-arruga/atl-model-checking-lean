@@ -12,7 +12,7 @@ open ATLExecutable CoalitionProfile ACGFiniteEnumeration ACGFiniteMoveVolume
 
 variable {P : Type} {a : Nat}
 
-/-- Semantic reference, not a second runtime mapping. -/
+/-- This map specifies the meaning of the mask transformation. -/
 def mapped : Input P (Mask a) → Input P (CoalitionCode (Fin a))
   | .top => .top
   | .bot => .bot

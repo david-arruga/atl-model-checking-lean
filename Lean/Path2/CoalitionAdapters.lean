@@ -47,7 +47,7 @@ theorem viewTimed_cost {a : Nat} (d : Fin a → Nat) (m : Mask a)
     (p : Profile (CoalitionProfile.shape (radices d) m)) :
     (viewTimed d m p).2 = 1 := rfl
 
-/-- Semantic reference only; the counted implementation is mergeReadTimed. -/
+/-- The reference merge specifies the result of `mergeReadTimed`. -/
 def mergeValue {a : Nat} (d : Fin a → Nat) (m : Mask a)
     (p : Profile (CoalitionProfile.shape (radices d) m))
     (q : Profile (CoalitionProfile.shape (radices d) (MaskAdapters.flip m)))

@@ -3,8 +3,8 @@ import Path2.OriginArena
 /-!
 # Equivalence of the two acceptance arenas
 
-Projection forgets the origin tags. Lifting and projecting strategies relates the winning
-conditions of the two Büchi games.
+Projection forgets the origin tags. Lifting and projecting strategies preserve the winner
+at corresponding positions in the two Büchi games.
 -/
 
 namespace Path2

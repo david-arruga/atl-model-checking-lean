@@ -14,7 +14,7 @@ open CoalitionProfile ConcreteVertices ConcreteDirectories
 variable {P : Type} {a n : Nat} (C : CGS P (Fin a) (Fin n))
 variable (p : Program P (Mask a))
 
-/-- Specification view, used only by propositions and proofs below. -/
+/-- Semantic interpretation of the stored data for the correspondence proofs. -/
 def erasedBundle {letter : Fin n → P → Bool} (b : Bundle C p letter) :
     OriginStateDirectory.Bundle C (MaskProgram.erased p) (ConcreteModel.referenceListing C) letter where
   vertices := b.vertices.map (erase C p)

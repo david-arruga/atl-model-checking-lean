@@ -189,8 +189,8 @@ theorem vertices_nodup (E : Listing C) (letter : S → P → Bool) :
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
   rcases hw with rfl | rfl <;> subst v <;> cases ht
 
-/-- The canonical list uses the original semantic successors. Every target
-has exactly one occurrence by vertices_nodup; this is not a runtime search. -/
+/-- The canonical vertex list is closed under semantic successors. Uniqueness of each occurrence
+follows separately from `vertices_nodup`. -/
 theorem successors_closed (E : Listing C) (letter : S → P → Bool)
     {v w : Vertex C p} (hv : v ∈ vertices C p E letter)
     (hw : w ∈ OriginEnumeration.successorList C p E letter v) :

@@ -31,7 +31,8 @@ theorem packTimed_map {P X Y : Type} (g : X → Y) (m : IndexedProgram.ArrayPric
 variable {P : Type} {a n : Nat} (C : CGS P (Fin a) (Fin n))
 variable (p : Program P (Mask a))
 
-/-- Native rows are executed; only the erased specification indexes the type. -/
+/-- The computation reads the concrete rows. Their semantic interpretation occurs only in the
+type. -/
 def rankTimed (m : IndexedProgram.ArrayPrices) :
     IndexedRank.Table decodeCoal (MaskProgram.erased p) × Nat :=
   let r := IndexedRank.packTimed m p.store.next p.store.rows

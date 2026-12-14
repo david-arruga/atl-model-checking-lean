@@ -50,7 +50,8 @@ def constant (c : Prices) (a : Nat) : Nat := preparedConstant c a + 15
 def coefficient (c : Prices) (a : Nat) : Nat :=
   preparedCoefficient c a + modelCoefficient a + 4
 
-/-- Depends only on primitive prices and agent count, not formula/model size. -/
+/-- A uniform factor for fixed primitive prices and agent count, independent of formula and
+model sizes. -/
 def linearFactor (c : Prices) (a : Nat) : Nat :=
   constant c a + labelCoefficient c + coefficient c a
 

@@ -43,8 +43,8 @@ theorem decode_bijective (E : Listing C) (letter : S → P → Bool) :
     Function.Bijective (decode C p E letter) :=
   ⟨decode_injective C p E letter, decode_surjective C p E letter⟩
 
-/-- Every semantic edge has exactly one destination position. This is an
-existence/uniqueness specification, not a computational inverse. -/
+/-- Every target of a semantic edge has a unique index. This property specifies the destination
+without computing an inverse. -/
 theorem edge_destination_unique (E : Listing C) (letter : S → P → Bool)
     (i : Index C p E letter) (w : Vertex C p)
     (he : Edge C p letter (decode C p E letter i).val w) :
@@ -99,7 +99,7 @@ theorem compiled_numberedVerticesTimed_linear (c : CanonicalConstruction.Prices)
   simp only [Nat.mul_one] at hp ht
   nlinarith
 
-/-- A direct slot for the compiler's existing allocation identifier and sign. -/
+/-- The allocation identifier and sign determine the slot directly. -/
 def programSlot (q : ProgramState p) : Nat := 2 * q.1.val + if q.2 then 1 else 0
 
 theorem programSlot_lt (q : ProgramState p) : programSlot p q < 2 * p.store.next := by

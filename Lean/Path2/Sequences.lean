@@ -8,11 +8,11 @@ used in the priority argument.
 -/
 namespace Path2
 
-/-- Cofinal occurrences, not merely one successful visit. -/
+/-- The predicate holds at arbitrarily late positions. -/
 def InfinitelyOften (P : Nat → Prop) : Prop :=
   ∀ n, ∃ m, n ≤ m ∧ P m
 
-/-- The limiting-colour presentation, used only for bounded monotone colours. -/
+/-- The sequence eventually stabilizes at an even priority. -/
 def EventuallyEven (c : Nat → Nat) : Prop :=
   ∃ p n, p % 2 = 0 ∧ ∀ m, n ≤ m → c m = p
 

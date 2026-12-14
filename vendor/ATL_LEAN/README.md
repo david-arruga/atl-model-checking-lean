@@ -10,10 +10,9 @@ The main semantic results are `ATLCompilation.compile_correct` and
 [ATLCompilation.lean](Lean/ATLCompilation.lean). The executable representation
 is developed in [ATLExecutable.lean](Lean/ATLExecutable.lean).
 
-This is a Lake path dependency. No private repository, access token or original
-Git history is needed to use it. Public Lean/mathlib dependencies retain their
-exact committed revisions. The enclosing package checks these sources against
-its source manifest before and after the proof check.
+Lake loads the 72 compiler modules from this directory. The three files
+in `Lean/Verification/` are separate inspection entry points. The enclosing
+package checks the source manifest before and after verification.
 
 The bundled Lean sources and build configuration are licensed under
 [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution.

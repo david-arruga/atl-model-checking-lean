@@ -82,9 +82,8 @@ initial degrees. Edge occurrences retain their multiplicities.
 
 The `Origin*` and `Indexed*` layers establish the reference construction and
 its properties. The `Concrete*` layers retain concrete masks, move tuples and
-prepared tables in the actual implementation, with correspondence proofs back
-to that reference. These layers have different roles; their coexistence is
-not a collection of interchangeable duplicate implementations.
+prepared tables during execution. The correspondence proofs relate each stored
+object to its reference representation.
 
 For a focused route, read
 [`ConcreteVertices`](../Lean/Path2/ConcreteVertices.lean),

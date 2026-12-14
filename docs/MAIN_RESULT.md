@@ -3,8 +3,7 @@
 This document states the input assumptions, semantic guarantees and
 source-operation bounds of `ConcreteInputDecision.runTimed`. The
 [reading guide](READING_GUIDE.md) explains the construction and proof route;
-[VERIFY.md](VERIFY.md) identifies the checked source revisions and reproduction
-commands.
+[VERIFY.md](VERIFY.md) gives the build and inspection commands.
 
 ## Main statement
 
@@ -143,7 +142,7 @@ counts are separate claims, even when both simplify to the same O-bound.
 
 | Summary | Existing evidence | Interpretation |
 | --- | --- | --- |
-| Program compilation costs at most 1 + 4N | `InputCompiler.compileTimed_linear` in [InputCompiler](../Lean/Path2/InputCompiler.lean) | The compiler actually called by the complete input entry. |
+| Program compilation costs at most 1 + 4N | `InputCompiler.compileTimed_linear` in [InputCompiler](../Lean/Path2/InputCompiler.lean) | Compilation stage of the full decision procedure. |
 | At most 4N signed program states | `MaskProgram.prepareTimed_states` in [MaskProgram](../Lean/Path2/MaskProgram.lean) | Counts obligation identifiers in the returned compiled Program. |
 | V ≤ 92NT + 2 | `ConcreteCapped.compiled_vertexCount_bound` in [ConcreteCapped](../Lean/Path2/ConcreteCapped.lean) | Size of the constructed indexed game. |
 | M ≤ 440NT + 4 | `ConcreteEdges.compiled_prepareTimed_length` in [ConcreteEdges](../Lean/Path2/ConcreteEdges.lean) | Stored edge occurrences, retaining multiplicities. |
@@ -166,9 +165,9 @@ time of the Lean build.
 | Shared acceptance game to origin game | `Path2.OriginGame.origin_shared_win_iff` | Two-way winning-region transport |
 | Büchi objective to weak objective | `Path2.OriginWeakGame.origin_objective_iff_weak` | Same legal plays; bounded nondecreasing priorities |
 | Constructed indexed game to ACG acceptance | `Path2.ConstructedWeakGame.initial_win_iff_accepts` | Indexed graph has the required acceptance meaning |
-| Actual graph and stored data | `Path2.ConcreteEdges.prepareTimed_correspondence`; `Path2.ConcreteSolverData.prepared_pred_mass` | Concrete edges and predecessor multiplicities |
+| Indexed graph and stored data | `Path2.ConcreteEdges.prepareTimed_correspondence`; `Path2.ConcreteSolverData.prepared_pred_mass` | Concrete edges and predecessor multiplicities |
 | Native solver to both winning regions | `Path2.ConcreteDecision.label_true_iff_wins`; `Path2.ConcreteDecision.label_false_iff_wins`; `Path2.ConcreteDecision.labelledTimed_all_assigned` | Every vertex receives the correct winner |
-| Native solver to checked solver | `Path2.ConcreteDecision.runTimed_refines` | Exact Boolean and counter agreement |
+| Concrete solver to reference solver | `Path2.ConcreteDecision.runTimed_refines` | Exact Boolean and counter agreement |
 | Typed input to correct decision and total counter | `Path2.ConcreteInputDecision.correct_cost`; `Path2.ConcreteInputDecision.unit_correct_cost` | Complete stage composition for the same result |
 
 The linear solver exploits the weak structure of the constructed game. This is
@@ -177,8 +176,7 @@ The ACG Büchi interpretation and the weak-game solving objective are connected
 by proved equivalences, which justify using the solver for ACG acceptance.
 
 The machine-readable [claim map](MAIN_RESULT_CLAIMS.json) records the supporting
-declarations, source paths and their selected axiom reports. It is a traceability
-audit of existing results, not a new proof or a full dependency-closure census.
+declarations, source paths and selected axiom dependencies for each claim.
 
 ## Cost-model boundary
 

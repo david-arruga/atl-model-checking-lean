@@ -40,7 +40,7 @@ structure Entry (X : Type) (a : Nat) where
   data : Array X
   size_ok : data.size = volume shape
 
-/-- Proof-only snapshot of a prepared descriptor; queries do not call it. -/
+/-- The row represented by a prepared descriptor, used in the correctness proof. -/
 def Entry.snapshot (e : Entry X a) : Row X a :=
   ⟨e.shape, e.data.toList, by simpa only [Array.length_toList] using e.size_ok⟩
 

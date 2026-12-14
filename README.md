@@ -176,8 +176,7 @@ lake exe cache get
 python3 -B scripts/verify.py
 ```
 
-These commands work in an extracted source archive without the original Git
-history or private credentials. Lean 4.33.1 and public dependencies are fixed
+Run the commands from the extracted archive. Lean 4.33.1 and public dependencies are fixed
 by the supplied toolchain and manifests. The compiler source is checked against
 the package's SHA-256 inventory before and after verification.
 
@@ -197,7 +196,7 @@ The helper builds `Path2` and checks all **1,356 selected axiom reports** agains
 | How do I reproduce the checks? | [Verification guide](docs/VERIFY.md) |
 
 `Lean/Path2/` contains 120 proof modules. The aggregate and inspection entries
-bring the project total to 122 Lean files. The 74 Lean files of the compiler
+bring the project total to 122 Lean files. The 75 Lean files of the compiler
 library are included separately in `vendor/ATL_LEAN/Lean/`.
 [Architecture](docs/ARCHITECTURE.md) explains this dependency boundary.
 
