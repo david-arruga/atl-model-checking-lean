@@ -14,7 +14,7 @@ files and build configurations. The package checker verifies their integrity,
 but hashes are not a substitute for checking the proofs with Lean.
 
 The bundled compiler includes the 74 Lean files of the compiler distribution
-with source tree `3bc4c98147cf6cc97dd083208597bde60ebb023f` and the same
+with source tree `6adac49217b817516cc649283f002f32278b4fe8` and the same
 build configuration. The source manifest records the individual file hashes.
 The compiler is a local Lake dependency; building the model checker requires
 neither an external compiler checkout nor access to its history.
