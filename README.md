@@ -36,9 +36,6 @@ and fixed primitive prices, under the explicit input representation below.
 [**Verification instructions**](docs/VERIFY.md) ·
 [**Documentation index**](docs/README.md)
 
-**Accompanying manuscript:** In preparation. The reading and verification guides
-linked above are available with the Lean sources in this repository.
-
 ## The model-checking problem
 
 A **concurrent game structure (CGS)** describes a system by its states, initial
