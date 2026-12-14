@@ -34,7 +34,8 @@ and fixed primitive prices, under the explicit input representation below.
 [**Reading guide**](docs/READING_GUIDE.md) ·
 [**Exact results and assumptions**](docs/MAIN_RESULT.md) ·
 [**Verification instructions**](docs/VERIFY.md) ·
-[**Documentation index**](docs/README.md)
+[**Documentation index**](docs/README.md) ·
+[**Migrating to 2.0.0**](PROVENANCE.md#version-200)
 
 ## The model-checking problem
 

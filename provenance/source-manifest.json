@@ -168,7 +168,7 @@
     "Lean/ATLWeakGames/WorkQueue.lean": "76ea08f51468dd49f39dca95c51e656c02a48f49a56c22f69a963bddbdfb46ed",
     "Lean/Verification/Results.lean": "05f888c27310ee892b2e2dc9893c5b834e964c22b01b5403e66fba02430dd633",
     "lake-manifest.json": "f2e04c1449ec93037b849158c8a1d1c56aa1ee94493fd993e42521a014b10790",
-    "lakefile.toml": "fd6aef9ae94151a760c9d66a8a999d36c7ddec617236a9bd39f92b0bfc3306a7",
+    "lakefile.toml": "80c363d00a4da4c903bdafd4f09436dce82b3a3ff55c2b435c25f307f4c41d56",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "vendor/ATL_LEAN/Lean/ACG.lean": "644e202c2172e94fc4a36e99188a430729e4098994552b81a6de7b57b107b40f",
     "vendor/ATL_LEAN/Lean/ACGExecutableTransition.lean": "3507f0f572bd8fb1fea6d9927dea0a8c3503222758f18e13a2e80ac6f256da21",
@@ -245,8 +245,8 @@
     "vendor/ATL_LEAN/Lean/Verification/Compilation.lean": "50aece6314ccd53b37999a57abb05501da1e6c3fc193d68d4196080e1bf1245f",
     "vendor/ATL_LEAN/Lean/Verification/FiniteDecision.lean": "54fc40f72049b98b396f7fb61297b8e3184dd3dd78a6e7268a5ebbc0dded2294",
     "vendor/ATL_LEAN/Lean/Verification/Library.lean": "7bc1313e15f39f63726f6abb7c4c3651b0ef9a1f4f522e12d364c4f44df4488a",
-    "vendor/ATL_LEAN/lake-manifest.json": "71559f1003b88a3d5bb00c5abda46c59b67132d664fbb702197472cd6bb172b3",
-    "vendor/ATL_LEAN/lakefile.toml": "f4f9f98737b623cb489ae8925975d689093ec69e6587f350d739c238a8ee54d7",
+    "vendor/ATL_LEAN/lake-manifest.json": "e281192c6bce085b668e2728eb055f85dd798de1f96968deea1345da7726e73d",
+    "vendor/ATL_LEAN/lakefile.toml": "83aa2935d00744dafb95848ebad376b732b527461a5496b9618617b86f4381ff",
     "vendor/ATL_LEAN/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "scripts/CheckDependencies.lean": "cdc1259e4476d640130f5b73f576c199229146d2de3f5e13d137c4c3006b0087"
   }
