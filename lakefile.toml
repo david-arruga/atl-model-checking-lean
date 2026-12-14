@@ -1,14 +1,15 @@
-name = "PATH2"
+name = "ATLWeakGames"
 version = "0.0.2"
 srcDir = "Lean"
-defaultTargets = ["Path2"]
+defaultTargets = ["ATLWeakGames"]
 
 [leanOptions]
 autoImplicit = false
+weak.linter.mathlibStandardSet = true
 
 [[require]]
 name = "ATL_LEAN"
 path = "vendor/ATL_LEAN"
 
 [[lean_lib]]
-name = "Path2"
+name = "ATLWeakGames"

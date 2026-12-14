@@ -26,7 +26,7 @@ def inside(root: Path, relative: str) -> Path:
 
 
 def check_sources(root: Path, record: dict) -> int:
-    if record['component'] != 'model-checker' or record['source_roots'] != ['Lean', 'vendor/ATL_LEAN/Lean']:
+    if record['component'] != 'model-checker' or record['source_roots'] != ['Lean', 'vendor/ATL_LEAN/Lean', 'scripts']:
         raise ValueError('Unexpected component or source roots for the model-checker package')
     expected = record['files']
     for relative, digest in expected.items():
@@ -109,11 +109,11 @@ def check_modules(root: Path, record: dict) -> None:
             if dependency not in modules and dependency.split('.')[0] not in {'Mathlib', 'Batteries', 'Lean', 'Init', 'Std', 'Aesop', 'Qq'}:
                 raise ValueError(f'Unresolved declared import: {name} -> {dependency}')
     config = tomllib.loads((root / 'lakefile.toml').read_text())
-    expected = {'Path2.' + p.stem for p in (root / 'Lean/Path2').glob('*.lean')}
-    aggregate = imports(root / 'Lean/Path2.lean')
+    expected = {'ATLWeakGames.' + p.stem for p in (root / 'Lean/ATLWeakGames').glob('*.lean')}
+    aggregate = imports(root / 'Lean/ATLWeakGames.lean')
     if (not expected or set(aggregate) != expected or len(aggregate) != len(expected)
-            or config['defaultTargets'] != ['Path2']
-            or [lib['name'] for lib in config['lean_lib']] != ['Path2']):
+            or config['defaultTargets'] != ['ATLWeakGames']
+            or [lib['name'] for lib in config['lean_lib']] != ['ATLWeakGames']):
         raise ValueError('Aggregate must import every model-checker proof module')
 
 

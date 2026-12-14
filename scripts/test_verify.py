@@ -1,9 +1,25 @@
 """Tests for axiom reports and Lean source scanning."""
 import unittest
-from verify import parse_axioms, scrub_lean
+from verify import compare_dependencies, parse_axioms, scrub_lean
 
 
 class EvidenceTests(unittest.TestCase):
+
+    def test_graph_detects_omitted_dependency(self):
+        omitted = compare_dependencies({"T": []}, {"T": ["Classical.choice"]})
+        self.assertEqual(omitted, ["T"])
+
+    def test_graph_rejects_unreported_axiom(self):
+        with self.assertRaisesRegex(ValueError, "Unapproved graph"):
+            compare_dependencies({"T": []}, {"T": ["Project.assumeCorrect"]})
+
+    def test_missing_graph_result(self):
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            compare_dependencies({"T": []}, {})
+
+    def test_incomplete_graph(self):
+        with self.assertRaisesRegex(ValueError, "omits reported"):
+            compare_dependencies({"T": ["propext"]}, {"T": []})
 
     def test_empty_axioms(self):
         self.assertEqual(parse_axioms("'T' does not depend on any axioms", ["T"]), {"T": []})

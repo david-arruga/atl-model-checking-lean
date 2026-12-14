@@ -67,15 +67,15 @@ table is separately materialized in linear time.
 Under the input contract above, write
 
 ```lean
-result := Path2.ConcreteInputDecision.runTimed C c raw h cells f
+result := ATLWeakGames.ConcreteInputDecision.runTimed C c raw h cells f
 ```
 
 Then `result.1 = true` iff C satisfies `inputMeaning` of f at `C.s0`, and
 `result.1 = false` iff it does not. The same `result.2` satisfies the explicit
 bound below. These are the existing declarations
-`Path2.ConcreteInputDecision.correct_cost`,
-`Path2.ConcreteInputDecision.unit_correct_cost` and
-`Path2.ConcreteInputDecision.runTimed_false_iff_not_models`.
+`ATLWeakGames.ConcreteInputDecision.correct_cost`,
+`ATLWeakGames.ConcreteInputDecision.unit_correct_cost` and
+`ATLWeakGames.ConcreteInputDecision.runTimed_false_iff_not_models`.
 
 No compiled Program, prepared model, graph, cap, rank table, predecessor graph,
 strategy or winner is supplied to this entry. Formula/model/label preparation
@@ -142,13 +142,13 @@ counts are separate claims, even when both simplify to the same O-bound.
 
 | Summary | Existing evidence | Interpretation |
 | --- | --- | --- |
-| Program compilation costs at most 1 + 4N | `InputCompiler.compileTimed_linear` in [InputCompiler](../Lean/Path2/InputCompiler.lean) | Compilation stage of the full decision procedure. |
-| At most 4N signed program states | `MaskProgram.prepareTimed_states` in [MaskProgram](../Lean/Path2/MaskProgram.lean) | Counts obligation identifiers in the returned compiled Program. |
-| V ≤ 92NT + 2 | `ConcreteCapped.compiled_vertexCount_bound` in [ConcreteCapped](../Lean/Path2/ConcreteCapped.lean) | Size of the constructed indexed game. |
-| M ≤ 440NT + 4 | `ConcreteEdges.compiled_prepareTimed_length` in [ConcreteEdges](../Lean/Path2/ConcreteEdges.lean) | Stored edge occurrences, retaining multiplicities. |
-| B ≤ 2N + 6 | `ConcreteCapped.compiled_cap_bound`, the `ConcreteDecision.bucketCount` definition and its use in `compiled_runTimed_bound` in [ConcreteDecision](../Lean/Path2/ConcreteDecision.lean) | The number of generated buckets is bounded from the computed cap. |
-| Unit solver and answer counter ≤ 31 + 53V + 27M + 25B | `OriginDecision.runTimed_unit_cost` in [OriginDecision](../Lean/Path2/OriginDecision.lean); `ConcreteDecision.runTimed_refines` in [ConcreteDecision](../Lean/Path2/ConcreteDecision.lean) | Exact result/counter refinement transports the reference bound; predecessor mass counts the stored edge occurrences. |
-| Complete counter ≤ K(a,c)(1 + L + NT) | `ConcreteInputDecision.runTimed_uniform`, alongside `correct_cost`, in [ConcreteInputDecision](../Lean/Path2/ConcreteInputDecision.lean) | Includes preparation, construction and solving for the same returned answer. |
+| Program compilation costs at most 1 + 4N | `InputCompiler.compileTimed_linear` in [InputCompiler](../Lean/ATLWeakGames/InputCompiler.lean) | Compilation stage of the full decision procedure. |
+| At most 4N signed program states | `MaskProgram.prepareTimed_states` in [MaskProgram](../Lean/ATLWeakGames/MaskProgram.lean) | Counts obligation identifiers in the returned compiled Program. |
+| V ≤ 92NT + 2 | `ConcreteCapped.compiled_vertexCount_bound` in [ConcreteCapped](../Lean/ATLWeakGames/ConcreteCapped.lean) | Size of the constructed indexed game. |
+| M ≤ 440NT + 4 | `ConcreteEdges.compiled_prepareTimed_length` in [ConcreteEdges](../Lean/ATLWeakGames/ConcreteEdges.lean) | Stored edge occurrences, retaining multiplicities. |
+| B ≤ 2N + 6 | `ConcreteCapped.compiled_cap_bound`, the `ConcreteDecision.bucketCount` definition and its use in `compiled_runTimed_bound` in [ConcreteDecision](../Lean/ATLWeakGames/ConcreteDecision.lean) | The number of generated buckets is bounded from the computed cap. |
+| Unit solver and answer counter ≤ 31 + 53V + 27M + 25B | `OriginDecision.runTimed_unit_cost` in [OriginDecision](../Lean/ATLWeakGames/OriginDecision.lean); `ConcreteDecision.runTimed_refines` in [ConcreteDecision](../Lean/ATLWeakGames/ConcreteDecision.lean) | Exact result/counter refinement transports the reference bound; predecessor mass counts the stored edge occurrences. |
+| Complete counter ≤ K(a,c)(1 + L + NT) | `ConcreteInputDecision.runTimed_uniform`, alongside `correct_cost`, in [ConcreteInputDecision](../Lean/ATLWeakGames/ConcreteInputDecision.lean) | Includes preparation, construction and solving for the same returned answer. |
 
 For fixed a and prices c, the last row gives O(L + NT). The solver row alone
 starts from prepared game data; the last row is what justifies including all
@@ -160,15 +160,15 @@ time of the Lean build.
 
 | Link | Selected Lean evidence | Role |
 | --- | --- | --- |
-| Original formula to ACG meaning | `Path2.MaskProgram.prepareTimed_accepts_iff` | Correct compilation at every state; arbitrary state type |
-| Concrete masks to the semantic Program | `Path2.MaskProgram.compiled_erasure`; `Path2.MaskInput.mapped_meaning` | Representation agreement used in proofs |
-| Shared acceptance game to origin game | `Path2.OriginGame.origin_shared_win_iff` | Two-way winning-region transport |
-| Büchi objective to weak objective | `Path2.OriginWeakGame.origin_objective_iff_weak` | Same legal plays; bounded nondecreasing priorities |
-| Constructed indexed game to ACG acceptance | `Path2.ConstructedWeakGame.initial_win_iff_accepts` | Indexed graph has the required acceptance meaning |
-| Indexed graph and stored data | `Path2.ConcreteEdges.prepareTimed_correspondence`; `Path2.ConcreteSolverData.prepared_pred_mass` | Concrete edges and predecessor multiplicities |
-| Native solver to both winning regions | `Path2.ConcreteDecision.label_true_iff_wins`; `Path2.ConcreteDecision.label_false_iff_wins`; `Path2.ConcreteDecision.labelledTimed_all_assigned` | Every vertex receives the correct winner |
-| Concrete solver to reference solver | `Path2.ConcreteDecision.runTimed_refines` | Exact Boolean and counter agreement |
-| Typed input to correct decision and total counter | `Path2.ConcreteInputDecision.correct_cost`; `Path2.ConcreteInputDecision.unit_correct_cost` | Complete stage composition for the same result |
+| Original formula to ACG meaning | `ATLWeakGames.MaskProgram.prepareTimed_accepts_iff` | Correct compilation at every state; arbitrary state type |
+| Concrete masks to the semantic Program | `ATLWeakGames.MaskProgram.compiled_erasure`; `ATLWeakGames.MaskInput.mapped_meaning` | Representation agreement used in proofs |
+| Shared acceptance game to origin game | `ATLWeakGames.OriginGame.origin_shared_win_iff` | Two-way winning-region transport |
+| Büchi objective to weak objective | `ATLWeakGames.OriginWeakGame.origin_objective_iff_weak` | Same legal plays; bounded nondecreasing priorities |
+| Constructed indexed game to ACG acceptance | `ATLWeakGames.ConstructedWeakGame.initial_win_iff_accepts` | Indexed graph has the required acceptance meaning |
+| Indexed graph and stored data | `ATLWeakGames.ConcreteEdges.prepareTimed_correspondence`; `ATLWeakGames.ConcreteSolverData.prepared_pred_mass` | Concrete edges and predecessor multiplicities |
+| Native solver to both winning regions | `ATLWeakGames.ConcreteDecision.label_true_iff_wins`; `ATLWeakGames.ConcreteDecision.label_false_iff_wins`; `ATLWeakGames.ConcreteDecision.labelledTimed_all_assigned` | Every vertex receives the correct winner |
+| Concrete solver to reference solver | `ATLWeakGames.ConcreteDecision.runTimed_refines` | Exact Boolean and counter agreement |
+| Typed input to correct decision and total counter | `ATLWeakGames.ConcreteInputDecision.correct_cost`; `ATLWeakGames.ConcreteInputDecision.unit_correct_cost` | Complete stage composition for the same result |
 
 The linear solver exploits the weak structure of the constructed game. This is
 not a claim that arbitrary Büchi or parity games can be solved in linear time.

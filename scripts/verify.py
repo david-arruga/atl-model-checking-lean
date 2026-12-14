@@ -12,7 +12,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from check_package import check_package
+from check_package import check_package, imports
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -108,6 +108,45 @@ def static_checks() -> dict[str, object]:
             "scope": "Source scan, report inventory and dependency declarations only."}
 
 
+def compare_dependencies(reported: dict[str, list[str]],
+                         direct: dict[str, list[str]]) -> list[str]:
+    """Check the graph independently and record incomplete imported reports."""
+    if not reported or reported.keys() != direct.keys():
+        raise ValueError("Dependency graph coverage mismatch")
+    incomplete = []
+    for name, deps in direct.items():
+        unexpected = set(deps) - ALLOWED
+        if unexpected:
+            raise ValueError(f"Unapproved graph dependencies of {name}: {sorted(unexpected)}")
+        if not set(reported[name]).issubset(deps):
+            raise ValueError(f"Dependency graph omits reported axioms of {name}")
+        if set(reported[name]) != set(deps):
+            incomplete.append(name)
+    return sorted(incomplete)
+
+
+def audit_dependencies(root: Path, out: Path, entries: list[Path],
+                       reported: dict[str, list[str]], report: dict) -> None:
+    inventory = out / "selected-names.json"
+    inventory.write_text(json.dumps(sorted(reported)), encoding="utf-8")
+    modules = sorted({m for path in entries for m in imports(path)})
+    command = ["lake", "env", "lean", "--run", "scripts/CheckDependencies.lean",
+               str(inventory.resolve()), *modules]
+    proc = subprocess.run(command, cwd=root, capture_output=True, text=True, encoding="utf-8")
+    (out / "dependencies.json").write_text(proc.stdout, encoding="utf-8")
+    (out / "dependencies.stderr").write_text(proc.stderr, encoding="utf-8")
+    report["dependency_command"] = command
+    if proc.returncode:
+        raise RuntimeError(f"Dependency traversal failed: {proc.stderr or proc.stdout}")
+    direct = json.loads(proc.stdout)
+    incomplete = compare_dependencies(reported, direct)
+    report["graph_axioms"] = direct
+    report["incomplete_imported_reports"] = incomplete
+    print(f"Dependency graph: {len(direct)} checked, {len(incomplete)} incomplete imported reports")
+    for name in incomplete:
+        print(f"Graph adds {name}: {sorted(set(direct[name]) - set(reported[name]))}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--static-only", action="store_true")
@@ -149,13 +188,15 @@ def main() -> int:
         version = run(["lean", "--version"], "lean-version").stdout
         if not re.search(r"\bversion 4\.33\.1\b", version):
             raise ValueError("Actual Lean version is not the pinned 4.33.1")
-        run(["lake", "build", "Path2"], "build")
+        run(["lake", "build", "ATLWeakGames"], "build")
         # Check the bundled source and actual public package revisions.
         report["checked_package"] = check_package(ROOT, check_used_dependencies=True)
         inspected = run(["lake", "env", "lean", "Lean/Verification/Results.lean"], "axioms").stdout
         expected = json.loads((ROOT / "docs/EXPECTED_AXIOMS.json").read_text())
         report["axiom_reports"] = parse_axioms(inspected, expected)
         print(f"Selected axiom reports accepted: {len(report['axiom_reports'])}", flush=True)
+        audit_dependencies(ROOT, out, [ROOT / "Lean/Verification/Results.lean"],
+                           report["axiom_reports"], report)
         report["status"] = "LEAN_CHECKED_SELECTED_LAYER"
         report["lean_checked"] = True
         save(); print(report["status"]); return 0
