@@ -44,6 +44,8 @@ def check_sources(root: Path, record: dict) -> int:
 def check_dependencies(root: Path, record: dict, used: bool = False) -> int:
     lock = json.loads((root / 'lake-manifest.json').read_text())
     config = tomllib.loads((root / 'lakefile.toml').read_text())
+    if config.get('name') != 'ATLWeakGames' or lock.get('name') != config['name']:
+        raise ValueError('Unexpected root Lake package name')
     if lock['packagesDir'] != '.lake/packages':
         raise ValueError('Unexpected public package directory')
     packages = lock['packages']
@@ -60,6 +62,9 @@ def check_dependencies(root: Path, record: dict, used: bool = False) -> int:
         raise ValueError('Unexpected compiler requirement')
     inside(root, 'vendor/ATL_LEAN')
     vendor = json.loads((root / 'vendor/ATL_LEAN/lake-manifest.json').read_text())
+    vendor_config = tomllib.loads((root / 'vendor/ATL_LEAN/lakefile.toml').read_text())
+    if vendor_config.get('name') != local[0]['name'] or vendor.get('name') != local[0]['name']:
+        raise ValueError('Unexpected bundled Lake package name')
     pins = {p['name']: {'url': p.get('url'), 'rev': p.get('rev')} for p in vendor['packages']}
     if pins != public:
         raise ValueError('Compiler and root public dependency pins disagree')
