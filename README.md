@@ -104,11 +104,11 @@ to the supporting definitions and proofs.
 
 | Result | Scope | Entry point |
 | --- | --- | --- |
-| ATL-to-ACG compilation preserves and reflects satisfaction | The inherited CGS semantics allows infinite state spaces, with finite agents and finite nonempty local move sets | [Compilation with concrete coalition masks](Lean/Path2/MaskProgram.lean) |
-| Finite model checking returns the correct answer | Typed formulas, explicit joint-transition rows and dense Boolean labels, with their representation certificates | [`ConcreteInputDecision.correct_cost`](Lean/Path2/ConcreteInputDecision.lean) |
-| The complete source counter is bounded by O(L + NT) | Fixed agent count and declared primitive prices; N is formula node count, T transition-cell count and L dense label-cell count | [`ConcreteInputDecision.runTimed_uniform`](Lean/Path2/ConcreteInputDecision.lean) |
+| ATL-to-ACG compilation preserves and reflects satisfaction | The inherited CGS semantics allows infinite state spaces, with finite agents and finite nonempty local move sets | [Compilation with concrete coalition masks](Lean/ATLWeakGames/MaskProgram.lean) |
+| Finite model checking returns the correct answer | Typed formulas, explicit joint-transition rows and dense Boolean labels, with their representation certificates | [`ConcreteInputDecision.correct_cost`](Lean/ATLWeakGames/ConcreteInputDecision.lean) |
+| The complete source counter is bounded by O(L + NT) | Fixed agent count and declared primitive prices; N is formula node count, T transition-cell count and L dense label-cell count | [`ConcreteInputDecision.runTimed_uniform`](Lean/ATLWeakGames/ConcreteInputDecision.lean) |
 
-The decision entry is `Path2.ConcreteInputDecision.runTimed`. It compiles the
+The decision entry is `ATLWeakGames.ConcreteInputDecision.runTimed`. It compiles the
 formula, prepares the model and labels, constructs the game and solver data,
 solves the game, and queries its initial vertex. No precomputed graph, winning
 region or strategy is supplied. The representation certificates relate the
@@ -177,7 +177,7 @@ Run the commands from the extracted archive. Lean 4.33.1 and public dependencies
 by the supplied toolchain and manifests. The compiler source is checked against
 the package's SHA-256 inventory before and after verification.
 
-The helper builds `Path2` and checks all **1,356 selected axiom reports** against
+The helper builds `ATLWeakGames` and checks all **1,356 selected axiom reports** against
 `propext`, `Classical.choice` and `Quot.sound`.
 [VERIFY.md](docs/VERIFY.md) explains the expected output and its scope.
 
@@ -192,7 +192,7 @@ The helper builds `Path2` and checks all **1,356 selected axiom reports** agains
 | What does every module do? | [Complete module map](docs/MODULE_MAP.md) |
 | How do I reproduce the checks? | [Verification guide](docs/VERIFY.md) |
 
-`Lean/Path2/` contains 120 proof modules. The aggregate and inspection entries
+`Lean/ATLWeakGames/` contains 120 proof modules. The aggregate and inspection entries
 bring the project total to 122 Lean files. The 75 Lean files of the compiler
 library are included separately in `vendor/ATL_LEAN/Lean/`.
 [Architecture](docs/ARCHITECTURE.md) explains this dependency boundary.

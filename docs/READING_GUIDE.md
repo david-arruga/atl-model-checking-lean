@@ -30,7 +30,7 @@ is a model-checking question; it does not decide whether some satisfying CGS
 exists.
 
 To understand the mathematics, follow the sections below. To inspect the final
-API first, open [`ConcreteInputDecision.lean`](../Lean/Path2/ConcreteInputDecision.lean),
+API first, open [`ConcreteInputDecision.lean`](../Lean/ATLWeakGames/ConcreteInputDecision.lean),
 locate `correct_cost`, and use the table in Section 7 to follow its supporting
 layers. The [module map](MODULE_MAP.md) lists all modules and their direct imports.
 
@@ -42,11 +42,11 @@ are identified at the
 `ATLCompilation.compile_correct` and `compile_accepts_iff` establish the two
 directions between ATL satisfaction and compiled-automaton acceptance.
 
-[`InputCompiler.lean`](../Lean/Path2/InputCompiler.lean) supplies the counted
+[`InputCompiler.lean`](../Lean/ATLWeakGames/InputCompiler.lean) supplies the counted
 normalization and Program construction used here. A Program is an indexed
 symbolic representation: its states and transition schemas express formula
 obligations without enumerating every possible input valuation.
-[`MaskProgram.lean`](../Lean/Path2/MaskProgram.lean) connects concrete coalition
+[`MaskProgram.lean`](../Lean/ATLWeakGames/MaskProgram.lean) connects concrete coalition
 masks to the semantic Program. In particular, `prepareTimed_accepts_iff`
 relates its ACG interpretation to the original formula meaning.
 
@@ -56,15 +56,15 @@ below. The complete assumptions are listed in [MAIN_RESULT.md](MAIN_RESULT.md).
 
 ## 2. Acceptance as a weak-game objective
 
-[`OriginArena.lean`](../Lean/Path2/OriginArena.lean) defines the game positions
+[`OriginArena.lean`](../Lean/ATLWeakGames/OriginArena.lean) defines the game positions
 and legal local steps. Positions retain the origin information needed by the
-construction. [`OriginGame.lean`](../Lean/Path2/OriginGame.lean) relates this
+construction. [`OriginGame.lean`](../Lean/ATLWeakGames/OriginGame.lean) relates this
 game to the shared acceptance game; `origin_shared_win_iff` transports the
 Accept winning condition in both directions. These semantic correspondences
 explain why the new arena still answers the ACG acceptance question.
 
-[`ProgramRank.lean`](../Lean/Path2/ProgramRank.lean) and
-[`OriginWeakGame.lean`](../Lean/Path2/OriginWeakGame.lean) provide the additional
+[`ProgramRank.lean`](../Lean/ATLWeakGames/ProgramRank.lean) and
+[`OriginWeakGame.lean`](../Lean/ATLWeakGames/OriginWeakGame.lean) provide the additional
 structure used by the solver. Priorities are bounded and nondecreasing along
 legal edges, so a play's priority eventually stabilizes.
 `origin_objective_iff_weak` proves that the Büchi objective is equivalent to
@@ -86,36 +86,36 @@ prepared tables during execution. The correspondence proofs relate each stored
 object to its reference representation.
 
 For a focused route, read
-[`ConcreteVertices`](../Lean/Path2/ConcreteVertices.lean),
-[`ConcreteDirectories`](../Lean/Path2/ConcreteDirectories.lean),
-[`ConcreteEdges`](../Lean/Path2/ConcreteEdges.lean),
-[`ConcreteMetadata`](../Lean/Path2/ConcreteMetadata.lean), and
-[`ConcreteSolverData`](../Lean/Path2/ConcreteSolverData.lean).
+[`ConcreteVertices`](../Lean/ATLWeakGames/ConcreteVertices.lean),
+[`ConcreteDirectories`](../Lean/ATLWeakGames/ConcreteDirectories.lean),
+[`ConcreteEdges`](../Lean/ATLWeakGames/ConcreteEdges.lean),
+[`ConcreteMetadata`](../Lean/ATLWeakGames/ConcreteMetadata.lean), and
+[`ConcreteSolverData`](../Lean/ATLWeakGames/ConcreteSolverData.lean).
 For the semantic bridge on the indexed graph, read
-[`ConstructedWeakGame`](../Lean/Path2/ConstructedWeakGame.lean), especially
+[`ConstructedWeakGame`](../Lean/ATLWeakGames/ConstructedWeakGame.lean), especially
 `initial_win_iff_accepts`. The module map supplies the intermediate dependencies.
 
 ## 4. Solving and justifying progress
 
-[`WorkQueue`](../Lean/Path2/WorkQueue.lean) and
-[`CounterPropagation`](../Lean/Path2/CounterPropagation.lean) implement queue
+[`WorkQueue`](../Lean/ATLWeakGames/WorkQueue.lean) and
+[`CounterPropagation`](../Lean/ATLWeakGames/CounterPropagation.lean) implement queue
 propagation with residual counters. The attractor layers prove what the
 computed marked sets mean. Relative attractors account for the active portion
 of the game after previously solved regions have been removed.
 
 The solver schedules priorities in descending order and retains the queue and
-counters across phases. [`PropagationAmortized`](../Lean/Path2/PropagationAmortized.lean)
+counters across phases. [`PropagationAmortized`](../Lean/ATLWeakGames/PropagationAmortized.lean)
 provides a work potential whose decrease controls aggregate processing.
-[`PrioritySchedule`](../Lean/Path2/PrioritySchedule.lean) and
-[`LabelledAttractor`](../Lean/Path2/LabelledAttractor.lean) connect that accounting
+[`PrioritySchedule`](../Lean/ATLWeakGames/PrioritySchedule.lean) and
+[`LabelledAttractor`](../Lean/ATLWeakGames/LabelledAttractor.lean) connect that accounting
 to the generated schedule and stored player labels.
 
 Correct winning labels also require a progress argument.
-[`RelativeAttractorRanks`](../Lean/Path2/RelativeAttractorRanks.lean),
-[`RelativeProgress`](../Lean/Path2/RelativeProgress.lean), and
-[`LabelledWinning`](../Lean/Path2/LabelledWinning.lean) establish the finite-rank
+[`RelativeAttractorRanks`](../Lean/ATLWeakGames/RelativeAttractorRanks.lean),
+[`RelativeProgress`](../Lean/ATLWeakGames/RelativeProgress.lean), and
+[`LabelledWinning`](../Lean/ATLWeakGames/LabelledWinning.lean) establish the finite-rank
 and strategy arguments used to classify both players' regions. In
-[`ConcreteDecision`](../Lean/Path2/ConcreteDecision.lean),
+[`ConcreteDecision`](../Lean/ATLWeakGames/ConcreteDecision.lean),
 `labelledTimed_all_assigned`, `label_true_iff_wins` and `label_false_iff_wins`
 give the final table's meaning. Winning strategies and proof ranks are logical
 witnesses; the executable decision does not produce a strategy object.
@@ -123,11 +123,11 @@ witnesses; the executable decision does not produce a strategy object.
 ## 5. The complete input-to-answer entry
 
 Earlier interfaces accept a prepared model or operations with declared costs.
-The final [`ConcreteInputDecision`](../Lean/Path2/ConcreteInputDecision.lean)
+The final [`ConcreteInputDecision`](../Lean/ATLWeakGames/ConcreteInputDecision.lean)
 entry includes formula, model and label preparation internally. It calls
-[`InputCompiler`](../Lean/Path2/InputCompiler.lean),
-[`ConcreteModel`](../Lean/Path2/ConcreteModel.lean), and
-[`DenseInputTable`](../Lean/Path2/DenseInputTable.lean) once each, then reuses
+[`InputCompiler`](../Lean/ATLWeakGames/InputCompiler.lean),
+[`ConcreteModel`](../Lean/ATLWeakGames/ConcreteModel.lean), and
+[`DenseInputTable`](../Lean/ATLWeakGames/DenseInputTable.lean) once each, then reuses
 their returned data in construction and solving.
 
 The inputs are typed formula syntax with coalition masks, state-ordered explicit
@@ -164,19 +164,19 @@ they do not establish physical running time, allocation behaviour or bit cost.
 
 ## 7. A short theorem route
 
-All declarations in this table have the prefix `Path2.`. The linked source
+All declarations in this table have the prefix `ATLWeakGames.`. The linked source
 contains the authoritative statement and hypotheses.
 
 | Link in the argument | Declaration | Source |
 | --- | --- | --- |
-| Formula to ACG meaning | `MaskProgram.prepareTimed_accepts_iff` | [MaskProgram](../Lean/Path2/MaskProgram.lean) |
-| Origin game to shared acceptance game | `OriginGame.origin_shared_win_iff` | [OriginGame](../Lean/Path2/OriginGame.lean) |
-| Büchi to weak objective | `OriginWeakGame.origin_objective_iff_weak` | [OriginWeakGame](../Lean/Path2/OriginWeakGame.lean) |
-| Indexed initial vertex to acceptance | `ConstructedWeakGame.initial_win_iff_accepts` | [ConstructedWeakGame](../Lean/Path2/ConstructedWeakGame.lean) |
-| Stored edges to the reference construction | `ConcreteEdges.prepareTimed_correspondence` | [ConcreteEdges](../Lean/Path2/ConcreteEdges.lean) |
-| Concrete solver to its checked reference | `ConcreteDecision.runTimed_refines` | [ConcreteDecision](../Lean/Path2/ConcreteDecision.lean) |
-| Complete input to correct answer and cost | `ConcreteInputDecision.correct_cost` | [ConcreteInputDecision](../Lean/Path2/ConcreteInputDecision.lean) |
-| Unit-price bound for the same result | `ConcreteInputDecision.unit_correct_cost` | [ConcreteInputDecision](../Lean/Path2/ConcreteInputDecision.lean) |
+| Formula to ACG meaning | `MaskProgram.prepareTimed_accepts_iff` | [MaskProgram](../Lean/ATLWeakGames/MaskProgram.lean) |
+| Origin game to shared acceptance game | `OriginGame.origin_shared_win_iff` | [OriginGame](../Lean/ATLWeakGames/OriginGame.lean) |
+| Büchi to weak objective | `OriginWeakGame.origin_objective_iff_weak` | [OriginWeakGame](../Lean/ATLWeakGames/OriginWeakGame.lean) |
+| Indexed initial vertex to acceptance | `ConstructedWeakGame.initial_win_iff_accepts` | [ConstructedWeakGame](../Lean/ATLWeakGames/ConstructedWeakGame.lean) |
+| Stored edges to the reference construction | `ConcreteEdges.prepareTimed_correspondence` | [ConcreteEdges](../Lean/ATLWeakGames/ConcreteEdges.lean) |
+| Concrete solver to its checked reference | `ConcreteDecision.runTimed_refines` | [ConcreteDecision](../Lean/ATLWeakGames/ConcreteDecision.lean) |
+| Complete input to correct answer and cost | `ConcreteInputDecision.correct_cost` | [ConcreteInputDecision](../Lean/ATLWeakGames/ConcreteInputDecision.lean) |
+| Unit-price bound for the same result | `ConcreteInputDecision.unit_correct_cost` | [ConcreteInputDecision](../Lean/ATLWeakGames/ConcreteInputDecision.lean) |
 
 The [machine-readable claim map](MAIN_RESULT_CLAIMS.json) provides a larger
 selection of supporting declarations. The [verification guide](VERIFY.md)

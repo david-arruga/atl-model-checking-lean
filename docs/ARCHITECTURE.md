@@ -3,7 +3,7 @@
 [Home](../README.md) · [Reading guide](READING_GUIDE.md) ·
 [Module map](MODULE_MAP.md) · [Verification](VERIFY.md)
 
-`Path2.ConcreteInputDecision.runTimed` is the complete finite decision entry.
+`ATLWeakGames.ConcreteInputDecision.runTimed` is the complete finite decision entry.
 Its implementation prepares three inputs once, reuses their returned data,
 constructs the weak game and solver data, then reads the winning label at the
 initial vertex. This diagram describes data flow, not Lean's full import graph.
@@ -28,12 +28,12 @@ They do not supply a game, winner or satisfying strategy.
 
 | Area | Role | Representative entry |
 | --- | --- | --- |
-| Semantics, ranks and acceptance | Connect the origin arena to ACG acceptance and the weak objective | [OriginWeakGame](../Lean/Path2/OriginWeakGame.lean) |
-| Reference indexed construction | Enumerate and index positions, edges, metadata and solver data with correspondence proofs | [ConstructedWeakGame](../Lean/Path2/ConstructedWeakGame.lean) |
-| Attractors and solving | Queue invariants, persistent phases, progress, both winning regions and aggregate work | [LabelledWinning](../Lean/Path2/LabelledWinning.lean) |
-| Earlier input interfaces | Compose the compiler and supplied-model interfaces | [InputDecision](../Lean/Path2/InputDecision.lean) |
-| Explicit model representation | Radices, joint moves, transition directories, coalition caches and adapters | [CoalitionViewDirectory](../Lean/Path2/CoalitionViewDirectory.lean) |
-| Concrete construction and final composition | Retain actual masks/tables, refine the reference construction and close the input-to-answer counter | [ConcreteInputDecision](../Lean/Path2/ConcreteInputDecision.lean) |
+| Semantics, ranks and acceptance | Connect the origin arena to ACG acceptance and the weak objective | [OriginWeakGame](../Lean/ATLWeakGames/OriginWeakGame.lean) |
+| Reference indexed construction | Enumerate and index positions, edges, metadata and solver data with correspondence proofs | [ConstructedWeakGame](../Lean/ATLWeakGames/ConstructedWeakGame.lean) |
+| Attractors and solving | Queue invariants, persistent phases, progress, both winning regions and aggregate work | [LabelledWinning](../Lean/ATLWeakGames/LabelledWinning.lean) |
+| Earlier input interfaces | Compose the compiler and supplied-model interfaces | [InputDecision](../Lean/ATLWeakGames/InputDecision.lean) |
+| Explicit model representation | Radices, joint moves, transition directories, coalition caches and adapters | [CoalitionViewDirectory](../Lean/ATLWeakGames/CoalitionViewDirectory.lean) |
+| Concrete construction and final composition | Retain actual masks/tables, refine the reference construction and close the input-to-answer counter | [ConcreteInputDecision](../Lean/ATLWeakGames/ConcreteInputDecision.lean) |
 
 The [module map](MODULE_MAP.md) groups all 120 modules under these areas and
 lists imports read from their source files. Areas organize reading; they are
@@ -66,7 +66,7 @@ execution uses the constructor and solver described above. The
 [module map](MODULE_MAP.md) lists the exact direct imports.
 [VERIFY.md](VERIFY.md) records dependency access and reproduction requirements.
 
-`Lean/Path2.lean` is the build entry. `Lean/Verification/Results.lean` is an inspection
+`Lean/ATLWeakGames.lean` is the build entry. `Lean/Verification/Results.lean` is an inspection
 entry, and the helper in `scripts/verify.py` checks the selected reports and
 dependency pins. `scripts/check_package.py` checks source integrity, dependencies, navigation
 and module coverage. See [VERIFY.md](VERIFY.md) for the distinction between

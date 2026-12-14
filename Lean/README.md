@@ -1,12 +1,12 @@
 # Lean sources
 
-The source directory is `Lean/`, and the logical library target is `Path2`.
+The source directory is `Lean/`, and the logical library target is `ATLWeakGames`.
 
 | Entry | Purpose |
 | --- | --- |
-| [Path2.lean](Path2.lean) | Aggregate import of all 120 proof modules |
-| [Path2/ConcreteInputDecision.lean](Path2/ConcreteInputDecision.lean) | Complete typed-input decision and its correctness/cost results |
-| [Path2/MaskProgram.lean](Path2/MaskProgram.lean) | Concrete-mask compilation and ACG acceptance meaning |
+| [ATLWeakGames.lean](ATLWeakGames.lean) | Aggregate import of all 120 proof modules |
+| [ATLWeakGames/ConcreteInputDecision.lean](ATLWeakGames/ConcreteInputDecision.lean) | Complete typed-input decision and its correctness/cost results |
+| [ATLWeakGames/MaskProgram.lean](ATLWeakGames/MaskProgram.lean) | Concrete-mask compilation and ACG acceptance meaning |
 | [Verification/Results.lean](Verification/Results.lean) | Signatures and 1,356 selected axiom-dependency reports |
 
 Use the [architecture overview](../docs/ARCHITECTURE.md) for the roles of the

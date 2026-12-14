@@ -28,8 +28,8 @@
       "claim": "Arbitrary-state CGS compiler correctness with finite agents and finite positive local actions",
       "evidence": [
         {
-          "declaration": "Path2.MaskProgram.prepareTimed_program",
-          "path": "Lean/Path2/MaskProgram.lean",
+          "declaration": "ATLWeakGames.MaskProgram.prepareTimed_program",
+          "path": "Lean/ATLWeakGames/MaskProgram.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -37,8 +37,8 @@
           ]
         },
         {
-          "declaration": "Path2.MaskProgram.prepareTimed_accepts_iff",
-          "path": "Lean/Path2/MaskProgram.lean",
+          "declaration": "ATLWeakGames.MaskProgram.prepareTimed_accepts_iff",
+          "path": "Lean/ATLWeakGames/MaskProgram.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -46,8 +46,8 @@
           ]
         },
         {
-          "declaration": "Path2.MaskProgram.prepareTimed_states",
-          "path": "Lean/Path2/MaskProgram.lean",
+          "declaration": "ATLWeakGames.MaskProgram.prepareTimed_states",
+          "path": "Lean/ATLWeakGames/MaskProgram.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -55,8 +55,8 @@
           ]
         },
         {
-          "declaration": "Path2.InputCompiler.compileTimed_value",
-          "path": "Lean/Path2/InputCompiler.lean",
+          "declaration": "ATLWeakGames.InputCompiler.compileTimed_value",
+          "path": "Lean/ATLWeakGames/InputCompiler.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -64,8 +64,8 @@
           ]
         },
         {
-          "declaration": "Path2.InputCompiler.compileTimed_linear",
-          "path": "Lean/Path2/InputCompiler.lean",
+          "declaration": "ATLWeakGames.InputCompiler.compileTimed_linear",
+          "path": "Lean/ATLWeakGames/InputCompiler.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -79,8 +79,8 @@
       "claim": "Concrete-mask Program and semantic formula agree; erasure is a proof representation",
       "evidence": [
         {
-          "declaration": "Path2.MaskProgram.compiled_erasure",
-          "path": "Lean/Path2/MaskProgram.lean",
+          "declaration": "ATLWeakGames.MaskProgram.compiled_erasure",
+          "path": "Lean/ATLWeakGames/MaskProgram.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -88,15 +88,15 @@
           ]
         },
         {
-          "declaration": "Path2.MaskInput.mapped_meaning",
-          "path": "Lean/Path2/MaskInput.lean",
+          "declaration": "ATLWeakGames.MaskInput.mapped_meaning",
+          "path": "Lean/ATLWeakGames/MaskInput.lean",
           "selected_axioms": [
             "propext"
           ]
         },
         {
-          "declaration": "Path2.MaskInput.mapped_size",
-          "path": "Lean/Path2/MaskInput.lean",
+          "declaration": "ATLWeakGames.MaskInput.mapped_size",
+          "path": "Lean/ATLWeakGames/MaskInput.lean",
           "selected_axioms": [
             "propext"
           ]
@@ -108,8 +108,8 @@
       "claim": "Acceptance, origin Buchi, weak objective and indexed game winning agree under the finite decision contract",
       "evidence": [
         {
-          "declaration": "Path2.OriginGame.origin_shared_win_iff",
-          "path": "Lean/Path2/OriginGame.lean",
+          "declaration": "ATLWeakGames.OriginGame.origin_shared_win_iff",
+          "path": "Lean/ATLWeakGames/OriginGame.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -117,8 +117,8 @@
           ]
         },
         {
-          "declaration": "Path2.OriginWeakGame.origin_objective_iff_weak",
-          "path": "Lean/Path2/OriginWeakGame.lean",
+          "declaration": "ATLWeakGames.OriginWeakGame.origin_objective_iff_weak",
+          "path": "Lean/ATLWeakGames/OriginWeakGame.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -126,8 +126,8 @@
           ]
         },
         {
-          "declaration": "Path2.SharedIndexedGame.shared_initial_win_iff_accepts",
-          "path": "Lean/Path2/SharedIndexedGame.lean",
+          "declaration": "ATLWeakGames.SharedIndexedGame.shared_initial_win_iff_accepts",
+          "path": "Lean/ATLWeakGames/SharedIndexedGame.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -135,8 +135,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConstructedWeakGame.initial_win_iff_accepts",
-          "path": "Lean/Path2/ConstructedWeakGame.lean",
+          "declaration": "ATLWeakGames.ConstructedWeakGame.initial_win_iff_accepts",
+          "path": "Lean/ATLWeakGames/ConstructedWeakGame.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -144,8 +144,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConstructedWeakGame.compiled_initial_win_iff_models",
-          "path": "Lean/Path2/ConstructedWeakGame.lean",
+          "declaration": "ATLWeakGames.ConstructedWeakGame.compiled_initial_win_iff_models",
+          "path": "Lean/ATLWeakGames/ConstructedWeakGame.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -159,8 +159,8 @@
       "claim": "Actual graph correspondence, endpoint bounds, totality through capped bundle, cap/size bounds and predecessor occurrence mass",
       "evidence": [
         {
-          "declaration": "Path2.ConcreteVertices.verticesTimed_nodup",
-          "path": "Lean/Path2/ConcreteVertices.lean",
+          "declaration": "ATLWeakGames.ConcreteVertices.verticesTimed_nodup",
+          "path": "Lean/ATLWeakGames/ConcreteVertices.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -168,8 +168,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteEdges.prepareTimed_correspondence",
-          "path": "Lean/Path2/ConcreteEdges.lean",
+          "declaration": "ATLWeakGames.ConcreteEdges.prepareTimed_correspondence",
+          "path": "Lean/ATLWeakGames/ConcreteEdges.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -177,8 +177,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteEdges.prepareTimed_endpoints",
-          "path": "Lean/Path2/ConcreteEdges.lean",
+          "declaration": "ATLWeakGames.ConcreteEdges.prepareTimed_endpoints",
+          "path": "Lean/ATLWeakGames/ConcreteEdges.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -186,8 +186,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteEdges.compiled_prepareTimed_length",
-          "path": "Lean/Path2/ConcreteEdges.lean",
+          "declaration": "ATLWeakGames.ConcreteEdges.compiled_prepareTimed_length",
+          "path": "Lean/ATLWeakGames/ConcreteEdges.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -195,8 +195,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteMetadata.prepareTimed_nondecreasing",
-          "path": "Lean/Path2/ConcreteMetadata.lean",
+          "declaration": "ATLWeakGames.ConcreteMetadata.prepareTimed_nondecreasing",
+          "path": "Lean/ATLWeakGames/ConcreteMetadata.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -204,8 +204,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteCapped.compiled_cap_bound",
-          "path": "Lean/Path2/ConcreteCapped.lean",
+          "declaration": "ATLWeakGames.ConcreteCapped.compiled_cap_bound",
+          "path": "Lean/ATLWeakGames/ConcreteCapped.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -213,8 +213,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteCapped.compiled_vertexCount_bound",
-          "path": "Lean/Path2/ConcreteCapped.lean",
+          "declaration": "ATLWeakGames.ConcreteCapped.compiled_vertexCount_bound",
+          "path": "Lean/ATLWeakGames/ConcreteCapped.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -222,8 +222,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteSolverData.prepared_pred_mass",
-          "path": "Lean/Path2/ConcreteSolverData.lean",
+          "declaration": "ATLWeakGames.ConcreteSolverData.prepared_pred_mass",
+          "path": "Lean/ATLWeakGames/ConcreteSolverData.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -237,8 +237,8 @@
       "claim": "Every native vertex is assigned its exact winning player; native/reference Boolean and counter agree",
       "evidence": [
         {
-          "declaration": "Path2.ConcreteDecision.labelledTimed_all_assigned",
-          "path": "Lean/Path2/ConcreteDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteDecision.labelledTimed_all_assigned",
+          "path": "Lean/ATLWeakGames/ConcreteDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -246,8 +246,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteDecision.label_true_iff_wins",
-          "path": "Lean/Path2/ConcreteDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteDecision.label_true_iff_wins",
+          "path": "Lean/ATLWeakGames/ConcreteDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -255,8 +255,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteDecision.label_false_iff_wins",
-          "path": "Lean/Path2/ConcreteDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteDecision.label_false_iff_wins",
+          "path": "Lean/ATLWeakGames/ConcreteDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -264,8 +264,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteDecision.runTimed_refines",
-          "path": "Lean/Path2/ConcreteDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteDecision.runTimed_refines",
+          "path": "Lean/ATLWeakGames/ConcreteDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -279,8 +279,8 @@
       "claim": "Both Boolean answers characterize original ATL input meaning with representation/label agreement",
       "evidence": [
         {
-          "declaration": "Path2.ConcreteInputDecision.runTimed_true_iff_models",
-          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteInputDecision.runTimed_true_iff_models",
+          "path": "Lean/ATLWeakGames/ConcreteInputDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -288,8 +288,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteInputDecision.runTimed_false_iff_not_models",
-          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteInputDecision.runTimed_false_iff_not_models",
+          "path": "Lean/ATLWeakGames/ConcreteInputDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -297,8 +297,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteInputDecision.correct_cost",
-          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteInputDecision.correct_cost",
+          "path": "Lean/ATLWeakGames/ConcreteInputDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -312,8 +312,8 @@
       "claim": "Actual stage composition, supplied cell sizes, uniform fixed-parameter source bound and unit same-result bound",
       "evidence": [
         {
-          "declaration": "Path2.ConcreteInputDecision.runTimed_cost",
-          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteInputDecision.runTimed_cost",
+          "path": "Lean/ATLWeakGames/ConcreteInputDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -321,8 +321,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteInputDecision.runTimed_cost_separated",
-          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteInputDecision.runTimed_cost_separated",
+          "path": "Lean/ATLWeakGames/ConcreteInputDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -330,8 +330,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteInputDecision.volume_eq_input_mass",
-          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteInputDecision.volume_eq_input_mass",
+          "path": "Lean/ATLWeakGames/ConcreteInputDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -339,8 +339,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteInputDecision.runTimed_input_linear",
-          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteInputDecision.runTimed_input_linear",
+          "path": "Lean/ATLWeakGames/ConcreteInputDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -348,8 +348,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteInputDecision.runTimed_uniform",
-          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteInputDecision.runTimed_uniform",
+          "path": "Lean/ATLWeakGames/ConcreteInputDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -357,8 +357,8 @@
           ]
         },
         {
-          "declaration": "Path2.ConcreteInputDecision.unit_correct_cost",
-          "path": "Lean/Path2/ConcreteInputDecision.lean",
+          "declaration": "ATLWeakGames.ConcreteInputDecision.unit_correct_cost",
+          "path": "Lean/ATLWeakGames/ConcreteInputDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -372,20 +372,20 @@
       "claim": "Explicit polynomial/exponential coefficient identities in the unit convention",
       "evidence": [
         {
-          "declaration": "Path2.ConcreteInputPrices.unit_labelCoefficient",
-          "path": "Lean/Path2/ConcreteInputPrices.lean",
+          "declaration": "ATLWeakGames.ConcreteInputPrices.unit_labelCoefficient",
+          "path": "Lean/ATLWeakGames/ConcreteInputPrices.lean",
           "selected_axioms": []
         },
         {
-          "declaration": "Path2.ConcreteInputPrices.unit_constant",
-          "path": "Lean/Path2/ConcreteInputPrices.lean",
+          "declaration": "ATLWeakGames.ConcreteInputPrices.unit_constant",
+          "path": "Lean/ATLWeakGames/ConcreteInputPrices.lean",
           "selected_axioms": [
             "propext"
           ]
         },
         {
-          "declaration": "Path2.ConcreteInputPrices.unit_coefficient",
-          "path": "Lean/Path2/ConcreteInputPrices.lean",
+          "declaration": "ATLWeakGames.ConcreteInputPrices.unit_coefficient",
+          "path": "Lean/ATLWeakGames/ConcreteInputPrices.lean",
           "selected_axioms": [
             "propext"
           ]

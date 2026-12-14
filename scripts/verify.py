@@ -149,7 +149,7 @@ def main() -> int:
         version = run(["lean", "--version"], "lean-version").stdout
         if not re.search(r"\bversion 4\.33\.1\b", version):
             raise ValueError("Actual Lean version is not the pinned 4.33.1")
-        run(["lake", "build", "Path2"], "build")
+        run(["lake", "build", "ATLWeakGames"], "build")
         # Check the bundled source and actual public package revisions.
         report["checked_package"] = check_package(ROOT, check_used_dependencies=True)
         inspected = run(["lake", "env", "lean", "Lean/Verification/Results.lean"], "axioms").stdout
