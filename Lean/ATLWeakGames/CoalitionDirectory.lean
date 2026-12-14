@@ -62,12 +62,8 @@ structure Table (m : Prices) (raw : TransitionDirectory.Raw X a n) where
 
 theorem Table.size_eq {m : Prices} {raw : TransitionDirectory.Raw X a n}
     (t : Table m raw) : t.data.size = n := by
-  calc
-    t.data.size = t.data.toList.length := by rw [Array.length_toList]
-    _ = (t.data.toList.map Entry.shape).length := by rw [List.length_map]
-    _ = (raw.rows.map TransitionDirectory.Row.shape).length := congrArg List.length t.data_ok
-    _ = raw.rows.length := by rw [List.length_map]
-    _ = n := raw.length_ok
+  have h := congrArg List.length t.data_ok
+  simpa only [List.length_map, Array.length_toList, raw.length_ok] using h
 
 def prepareTimed (m : Prices) (c : IndexedProgram.ArrayPrices)
     (raw : TransitionDirectory.Raw X a n) : Table m raw × Nat :=

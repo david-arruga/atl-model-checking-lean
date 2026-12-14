@@ -14,8 +14,8 @@ def loop (c : Prices) {a : Nat} (r : Radices a) :
     (k : Nat) → k ≤ volume r → List (Profile r) × Nat
   | 0, _ => ([], 1)
   | k + 1, h =>
-      let p := decodeTimed c r ⟨k, by omega⟩
-      let t := loop c r k (by omega)
+      let p := decodeTimed c r ⟨k, h⟩
+      let t := loop c r k (Nat.le_of_succ_le h)
       (p.1 :: t.1, p.2 + t.2 + 3)
 
 theorem loop_length (c : Prices) {a : Nat} (r : Radices a)
