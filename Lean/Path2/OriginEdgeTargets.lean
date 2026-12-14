@@ -62,7 +62,7 @@ theorem canonical_terminals (E : Listing C) (letter : Fin n → P → Bool) :
     let vs := OriginCanonical.vertices C p E letter
     vs[vs.length - 2]? = some .top ∧ vs[vs.length - 2 + 1]? = some .bot := by
   simp only [OriginCanonical.vertices, List.length_append, List.length_cons, List.length_nil,
-    Nat.add_zero, Nat.add_sub_cancel]
+    Nat.add_sub_cancel]
   exact append_two_at _ _ _
 
 def terminalsTimed {E : Listing C} {letter : Fin n → P → Bool}

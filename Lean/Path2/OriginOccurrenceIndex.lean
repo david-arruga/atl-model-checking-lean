@@ -41,7 +41,7 @@ theorem numberFromTimed_getElem {X : Type} (base : Nat) (xs : List X) (i : Nat) 
   | cons x xs ih =>
       cases i with
       | zero => simp [numberFromTimed]
-      | succ i => simp [numberFromTimed, ih, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+      | succ i => simp [numberFromTimed, ih, Nat.add_comm, Nat.add_left_comm]
 
 def address {n : Nat} (base : Nat) (i : Fin n) : Nat := base + i.val
 
@@ -116,12 +116,13 @@ theorem compiled_numberedVerticesTimed_bound (c : PreparedOrigin.Prices)
     (Nat.add_le_add_left (Nat.mul_le_mul_left (PreparedOrigin.stateBlockBudget c + 326) hq) 5)
   omega
 
+omit [Fintype S] in
 theorem one_le_moveVolume (E : Listing C) : 1 ≤ moveVolume C E := by
   have hm := E.states_complete C.s0
   have hl : 1 ≤ E.states.length := by
     cases h : E.states with
     | nil => simp [h] at hm
-    | cons s ss => simp [h]
+    | cons s ss => simp
   exact hl.trans (states_length_le_moveVolume C E)
 
 /-- For fixed primitive prices, construction and numbering take linear work. Index lookup, row

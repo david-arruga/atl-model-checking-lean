@@ -119,7 +119,7 @@ theorem build_map (f : Syntax P C) (s : Store P C) :
         (congrArg (fun t : Store P D => (build (syntaxMap g h) t).root) hs).trans
           (congrArg (fun x => x.root) (ihh (build f s).store))
       apply built_data_ext <;>
-        simp only [syntaxMap, build, rebase, pushNode, addAuxiliary] <;>
+        simp only [syntaxMap, build, rebase, pushNode] <;>
         simp only [ihf, ht, hq, built_store, built_root] <;>
         rfl
   | disj f h ihf ihh =>
@@ -134,12 +134,12 @@ theorem build_map (f : Syntax P C) (s : Store P C) :
         (congrArg (fun t : Store P D => (build (syntaxMap g h) t).root) hs).trans
           (congrArg (fun x => x.root) (ihh (build f s).store))
       apply built_data_ext <;>
-        simp only [syntaxMap, build, rebase, pushNode, addAuxiliary] <;>
+        simp only [syntaxMap, build, rebase, pushNode] <;>
         simp only [ihf, ht, hq, built_store, built_root] <;>
         rfl
   | next b A f ihf =>
       apply built_data_ext <;>
-        simp_all [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node]
+        simp_all [syntaxMap, build, rebase, pushNode, built, store, node]
   | globally b A f ihf =>
       apply built_data_ext <;>
         simp_all [syntaxMap, build, rebase, pushNode, addAuxiliary, built, store, node]

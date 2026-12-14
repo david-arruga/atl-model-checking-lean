@@ -72,7 +72,7 @@ theorem rowTimed_mem {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : B
       rw [ih, visitTimed_mem, visitTimed_counts, RemainingCounters.decrement_read]
       by_cases he : k = i
       · have hv : j = i.val := congrArg Fin.val he
-        simp only [he, hv, if_pos rfl, List.mem_cons, List.count_cons_self,
+        simp only [he, hv, List.mem_cons, List.count_cons_self,
           true_or, true_and]
         have hm : i.val ∈ xs ↔ 0 < xs.count i.val := List.count_pos_iff.symm
         rw [hm]
@@ -85,7 +85,7 @@ theorem rowTimed_mem {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : B
             (or_congr (Iff.rfl : (i ∈ s.queue.items.toList) ↔ i ∈ s.queue.items.toList) har)
       · have hv : j ≠ i.val := fun hval => he (Fin.ext hval)
         simp only [if_neg he, Ne.symm he, false_and, or_false]
-        simp [List.count_cons, List.mem_cons, hv, Ne.symm hv]
+        simp [List.mem_cons, hv, Ne.symm hv]
 
 theorem stepTimed_none {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (pred : IndexedAdjacency.Rows n) (hp : Bounded pred) (s : State n)

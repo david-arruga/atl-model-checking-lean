@@ -64,7 +64,7 @@ def arena (b : CappedOrigin.Bundle C p E letter) : Arena (Index C p b) where
   V_rej i := (OriginMetadata.read C p b.values i).owner = false
   partition := by
     intro i
-    cases h : (OriginMetadata.read C p b.values i).owner <;> simp [h]
+    cases h : (OriginMetadata.read C p b.values i).owner <;> simp
   E i j := j.val ∈ IndexedAdjacency.read b.values.graph.rows i
   total := b.total_ok
 

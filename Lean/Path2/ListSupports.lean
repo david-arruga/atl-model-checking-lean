@@ -55,7 +55,7 @@ theorem memberTimed_correct [DecidableEq β] (eq : α → α → Bool × Nat)
     (e : α → β) (he : ∀ x y, (eq x y).1 = true ↔ e x = e y)
     (x : α) (xs : List α) :
     (memberTimed eq x xs).1 = true ↔ e x ∈ erase e xs := by
-  induction xs <;> simp_all [memberTimed, erase, he]
+  induction xs <;> simp_all [memberTimed, erase]
 
 theorem memberTimed_bound (eq : α → α → Bool × Nat) (b : Nat)
     (hb : ∀ x y, (eq x y).2 ≤ b) (x : α) (xs : List α) :

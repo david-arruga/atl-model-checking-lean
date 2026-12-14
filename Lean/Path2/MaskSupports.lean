@@ -97,7 +97,7 @@ theorem candidateTimed_emit_shape (p : Program P (Mask a)) (read : P → Bool ×
     let xs := (candidateTimed p read (emit MaskAdapters.flip negRef self n)).1
     xs.length ≤ 2 ∧ ∀ H ∈ xs, H.length ≤ 2 := by
   cases n with
-  | truth b => cases b <;> simp [emit, candidateTimed] <;> omega
+  | truth b => cases b <;> simp [emit, candidateTimed]
   | lit b x =>
       cases h : literalValue b (read x).1 <;> simp [emit, candidateTimed, h]
   | conj f g => simp [emit, candidateTimed, crossTimed_value]
@@ -118,9 +118,9 @@ theorem candidateTimed_emit_bound (p : Program P (Mask a)) (read : P → Bool ×
       omega
   | conj f g =>
       simp [emit, candidateTimed, crossTimed, flatMapTimed, traverseTimed,
-        appendTimed, MaskEmission.resolveTimed_cost] <;> omega
+        appendTimed, MaskEmission.resolveTimed_cost]; omega
   | disj f g =>
-      simp [emit, candidateTimed, appendTimed, MaskEmission.resolveTimed_cost] <;> omega
+      simp [emit, candidateTimed, appendTimed, MaskEmission.resolveTimed_cost]; omega
   | next b m f =>
       cases b <;> simp [emit, candidateTimed, MaskEmission.resolveTimed_cost] <;> omega
   | globally b m f =>

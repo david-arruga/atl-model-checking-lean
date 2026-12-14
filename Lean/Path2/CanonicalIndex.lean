@@ -102,11 +102,13 @@ theorem compiled_numberedVerticesTimed_linear (c : CanonicalConstruction.Prices)
 /-- The allocation identifier and sign determine the slot directly. -/
 def programSlot (q : ProgramState p) : Nat := 2 * q.1.val + if q.2 then 1 else 0
 
+omit [Fintype Agt] [DecidableEq Agt] in
 theorem programSlot_lt (q : ProgramState p) : programSlot p q < 2 * p.store.next := by
   have h := q.1.isLt
   rcases q with ⟨i, b⟩
   cases b <;> simp only [programSlot, Bool.false_eq_true, if_false, if_true] <;> omega
 
+omit [Fintype Agt] [DecidableEq Agt] in
 theorem programSlot_injective : Function.Injective (programSlot p) := by
   rintro ⟨i, a⟩ ⟨j, b⟩ h
   have hi : i.val < p.store.next := i.isLt

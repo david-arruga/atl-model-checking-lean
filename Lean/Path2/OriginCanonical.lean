@@ -42,6 +42,7 @@ theorem atoms_length_le (q : ProgramState p) (H : Finset (OriginArena.ExecAtom p
     (atoms p q H).length ≤ 5 :=
   (unique_length_le _).trans (OriginSize.supportAtoms_length_le p q H)
 
+omit [Fintype S] [DecidableEq S] in
 theorem mem_supportBlock (E : Listing C) (q : ProgramState p) (s : S)
     (H : Finset (OriginArena.ExecAtom p)) (v : Vertex C p) :
     v ∈ supportBlock C p E q s H ↔
@@ -115,6 +116,7 @@ theorem stateBlock_tag (E : Listing C) (letter : S → P → Bool)
   · obtain ⟨H, _, hH⟩ := List.mem_flatMap.mp hv
     exact (supportBlock_tags C p E q s H v hH).1
 
+omit [Fintype S] [DecidableEq S] in
 theorem choiceVertices_nodup (E : Listing C) (q : ProgramState p) (s : S)
     (H : Finset (OriginArena.ExecAtom p)) (a : OriginArena.ExecAtom p) :
     (OriginEnumeration.choiceVertices C p E q s H a).Nodup := by
@@ -156,6 +158,7 @@ theorem stateBlock_nodup (E : Listing C) (letter : S → P → Bool)
       (fun H _ => supportBlock_nodup C p E q s H)
       (fun H _ v hv => (supportBlock_tags C p E q s H v hv).2)
 
+omit [Fintype Agt] [DecidableEq Agt] in
 theorem programStateList_nodup : (programStateList p).Nodup := by
   apply nodup_flatMap_of_tag _ _ (fun q => some q.1)
   · exact List.nodup_finRange _

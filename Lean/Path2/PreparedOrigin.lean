@@ -64,10 +64,10 @@ theorem schemaAtomsTimed_emit_bound {P CC R Q : Type} (k : Nat) (resolve : R →
     (flip : CC → CC) (neg : R → R) (self : R) (n : Node P CC R) :
     (schemaAtomsTimed k resolve (emit flip neg self n)).2 ≤ 40 + 5 * k := by
   cases n with
-  | truth b => simp [emit, schemaAtomsTimed] <;> omega
-  | lit b p => simp [emit, schemaAtomsTimed] <;> omega
-  | conj f g => simp [emit, schemaAtomsTimed, appendTimed_cost] <;> omega
-  | disj f g => simp [emit, schemaAtomsTimed, appendTimed_cost] <;> omega
+  | truth b => simp [emit, schemaAtomsTimed]; omega
+  | lit b p => simp [emit, schemaAtomsTimed]; omega
+  | conj f g => simp [emit, schemaAtomsTimed, appendTimed_cost]; omega
+  | disj f g => simp [emit, schemaAtomsTimed, appendTimed_cost]; omega
   | next b A f => cases b <;> simp [emit, schemaAtomsTimed] <;> omega
   | globally b A f => cases b <;> simp [emit, schemaAtomsTimed, appendTimed_cost] <;> omega
   | «until» b A f g =>
@@ -97,10 +97,12 @@ def atomsTimed (c : Prices) (t : Table p) (q : ProgramState p) :
   let a := schemaAtomsTimed c.support.resolve (resolveRef p) s.1
   (a.1, s.2 + a.2 + 1)
 
+omit [Fintype Agt] [DecidableEq Agt] in
 theorem atomsTimed_value (c : Prices) (t : Table p) (q : ProgramState p) :
     (atomsTimed p c t q).1 = schemaAtomList (resolveRef p) (programSchema flipCoal p q) := by
   simp only [atomsTimed, schemaAtomsTimed_value, schemaTimed_value]
 
+omit [Fintype Agt] [DecidableEq Agt] in
 theorem atomsTimed_bound (c : Prices) (t : Table p) (q : ProgramState p) :
     (atomsTimed p c t q).2 ≤ atomsBudget c := by
   have h := schemaAtomsTimed_emit_bound c.support.resolve (resolveRef p)
@@ -124,6 +126,7 @@ def choiceTimed (c : Prices) (E : Listing C) (q : ProgramState p) (s : S)
       let r := mapTimed 1 (fun nu => Vertex.diaChoice q s H target A nu) (E.moves (flipCoal A) s)
       (r.1, r.2 + c.moves + c.support.flip + 2)
 
+omit [Fintype S] [DecidableEq S] in
 theorem choiceTimed_value (c : Prices) (E : Listing C) (q : ProgramState p) (s : S)
     (H : Finset (OriginArena.ExecAtom p)) (a : OriginArena.ExecAtom p) :
     (choiceTimed C p c E q s H a).1 = OriginEnumeration.choiceVertices C p E q s H a := by
@@ -347,6 +350,7 @@ def successorPrepared (c : Prices) (E : Listing C) (t : Table p)
         (fun a => .atom q s H a) ++ [.top]
   | v => OriginEnumeration.successorList C p E letter v
 
+omit [Fintype S] [DecidableEq S] in
 theorem successorPrepared_value (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) (v : Vertex C p) :
     successorPrepared C p c E t letter v = OriginEnumeration.successorList C p E letter v := by

@@ -90,7 +90,7 @@ theorem rowTimed_degree {n : Nat} (c : Prices) (owner : Fin n → Bool) (player 
         simp only [if_pos he, hv, List.count_cons_self]
         omega
       · have hv : j ≠ i.val := fun hval => he (Fin.ext hval)
-        simp [he, hv, Ne.symm hv, List.count_cons]
+        simp [he, hv]
 
 theorem rowTimed_done {n : Nat} (c : Prices) (owner : Fin n → Bool) (player : Bool)
     (s : State n) (xs : List Nat) (h : ∀ j ∈ xs, j < n) :
@@ -292,7 +292,7 @@ theorem runTimed_cost_remaining {n : Nat} (c : Prices) (owner : Fin n → Bool) 
           have hpop : (WorkQueue.popTimed c.queue s.queue).1.1 = none := by
             simpa only [stepTimed_tag] using h
           have hq := WorkQueue.popTimed_cost c.queue s.queue
-          simp only [runTimed, h, stepTimed, hpop]
+          simp only [runTimed, stepTimed, hpop]
           omega
       | some j =>
           let t := (stepTimed c owner player pred hp s).1.2

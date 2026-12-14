@@ -30,7 +30,7 @@ theorem remaining_cons (xs processed : List Nat) (j : Nat) (hj : j ∉ processed
         simp only [remaining, List.mem_cons, true_or, if_true, if_neg hj, List.count_cons_self]
         omega
       · by_cases hx : x ∈ processed <;>
-          simp [remaining, List.count_cons, he, Ne.symm he, hx] at * <;> omega
+          simp [remaining, he, hx] at * <;> omega
 
 theorem remaining_zero_iff (xs processed : List Nat) :
     remaining xs processed = 0 ↔ ∀ j ∈ xs, j ∈ processed := by

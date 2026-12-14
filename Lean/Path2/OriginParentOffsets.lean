@@ -28,6 +28,7 @@ def parentVertex : Vertex C p → Option (Vertex C p)
   | .diaChoice q s H target A _ => some (.atom q s H (.diamond target A))
   | .state _ _ | .top | .bot => none
 
+omit [Fintype S] [DecidableEq S] in
 theorem choices_follow (E : Listing C) (q : ProgramState p) (s : S)
     (H : Finset (OriginArena.ExecAtom p)) (a : OriginArena.ExecAtom p)
     (ctx : Context (Vertex C p)) (ha : ctx.atom = some (.atom q s H a)) :
@@ -100,8 +101,9 @@ theorem vertices_follow (E : Listing C) (letter : S → P → Bool)
         (fun q _ d _ => ⟨stateBlock_follows C p E letter q s d, trivial⟩) c trivial)
     ctx trivial
   apply (follows_append (kind C p) (parentVertex C p) ctx _ [.top, .bot]).mpr
-  exact ⟨hf.1, by simp [Follows, kind, parentVertex, parent, enter, empty]⟩
+  exact ⟨hf.1, by simp [Follows, kind, parentVertex, parent]⟩
 
+omit [Fintype S] in
 theorem parentVertex_edge (letter : S → P → Bool) (v w : Vertex C p)
     (hw : Valid C p letter w) (h : parentVertex C p w = some v) : Edge C p letter v w := by
   cases w with

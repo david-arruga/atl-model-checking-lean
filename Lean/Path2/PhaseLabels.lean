@@ -42,7 +42,7 @@ theorem assigned_set {n : Nat} (t : Table n) (i j : Fin n) (player : Bool) :
 
 theorem read_none_iff {n : Nat} (t : Table n) (i : Fin n) :
     read t i = none ↔ ¬ ∃ p, read t i = some p := by
-  cases h : read t i <;> simp [h]
+  cases h : read t i <;> simp
 
 theorem emptyTimed_cost (c : IndexedAdjacency.Prices) (n : Nat) :
     (emptyTimed c n).2 = 2 + c.initCell * n := rfl

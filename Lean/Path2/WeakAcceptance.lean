@@ -20,6 +20,7 @@ def initialOrigin (p : Program P (CoalitionCode Agt)) (letter : S → P → Bool
     OVertex C p letter :=
   ⟨OriginArena.Vertex.state (initialState p) C.s0, trivial⟩
 
+omit [Fintype S] [DecidableEq S] in
 theorem erase_initialOrigin (p : Program P (CoalitionCode Agt))
     (letter : S → P → Bool) :
     eraseValid C p letter (initialOrigin C p letter) = initialVertex C p := rfl

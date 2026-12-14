@@ -48,7 +48,7 @@ theorem listWeight_flatMap_const_le {X Y : Type} (w : Y → Nat) (xs : List X)
   have hs : (xs.map (fun _ => bound)).sum = xs.length * bound := by
     induction xs with
     | nil => simp
-    | cons x xs ih => simp [ih, Nat.add_mul, Nat.add_comm]
+    | cons x xs ih => simp [Nat.add_mul, Nat.add_comm]
   exact (listWeight_flatMap_le w xs f (fun _ => bound) h).trans_eq hs
 
 theorem flatMap_length_le {X Y : Type} (xs : List X) (f : X → List Y) (bound : Nat)
@@ -61,7 +61,7 @@ theorem flatMap_length_le {X Y : Type} (xs : List X) (f : X → List Y) (bound :
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
 
 theorem supportAtoms_length_le (q : ProgramState p) (H : Finset (OriginArena.ExecAtom p)) :
     (supportAtoms p q H).length ≤ 5 :=
@@ -129,7 +129,7 @@ theorem vertices_weight_bound (E : Listing C) (letter : S → P → Bool)
     listWeight w (vertices C p E letter) =
         listWeight w (E.states.flatMap (fun s => (programStateList p).flatMap
           (fun q => stateBlock C p E letter q s))) + (w .top + w .bot) := by
-            simp [vertices, listWeight_append, listWeight]
+            simp [vertices, listWeight]
     _ ≤ (programStateList p).length * (k * moveVolume C E) + 2 := Nat.add_le_add h hsinks
     _ = k * (programStateList p).length * moveVolume C E + 2 := by ac_rfl
 
@@ -144,6 +144,7 @@ theorem vertices_length_le (E : Listing C) (letter : S → P → Bool) :
 def rowMass (E : Listing C) (letter : S → P → Bool) (xs : List (Vertex C p)) : Nat :=
   listWeight (fun v => (successorList C p E letter v).length) xs
 
+omit [DecidableEq S] in
 theorem rowMass_cons (E : Listing C) (letter : S → P → Bool)
     (v : Vertex C p) (xs : List (Vertex C p)) :
     rowMass C p E letter (v :: xs) =
@@ -162,7 +163,7 @@ theorem atomBlock_mass_le (E : Listing C) (letter : S → P → Bool)
           (E.moves A s).length + 1 +
             (E.moves A s).length * ((E.moves (flipCoal A) s).length + 1) := by
         simp [rowMass, listWeight, atomBlock, choiceVertices, successorList,
-          List.map_map, Function.comp_def, Nat.mul_comm]
+          List.map_map, Function.comp_def]
       have hp := listing_moves_pair_eq_joint C E A s
       have hm := moves_length_le_joint C E A s
       rw [Nat.mul_add, Nat.mul_one] at he
@@ -206,6 +207,7 @@ theorem stateBlock_mass_le (E : Listing C) (letter : S → P → Bool)
   simp only [successorList, List.length_append, List.length_map, List.length_cons, List.length_nil]
   omega
 
+omit [DecidableEq S] in
 theorem edges_length_eq_mass (E : Listing C) (letter : S → P → Bool) :
     (edges C p E letter).length = rowMass C p E letter (vertices C p E letter) := by
   simp [edges, rowMass, listWeight, List.length_flatMap]

@@ -27,7 +27,7 @@ def sharedArena (letter : S → P → Bool) : Arena (SharedVertex C p) where
   V_rej := fun v => ACGFiniteArena.ownerAcc C p v = false
   partition := by
     intro v
-    cases h : ACGFiniteArena.ownerAcc C p v <;> simp [h]
+    cases h : ACGFiniteArena.ownerAcc C p v <;> simp
   E := fun v w => w ∈ ACGFiniteArena.successors C p letter v
   total := ACGFiniteArena.successors_nonempty C p letter
 
@@ -42,7 +42,7 @@ def originArena (letter : S → P → Bool) : Arena (OVertex C p letter) where
   V_rej := fun v => OriginArena.ownerAcc C p v.val = false
   partition := by
     intro v
-    cases h : OriginArena.ownerAcc C p v.val <;> simp [h]
+    cases h : OriginArena.ownerAcc C p v.val <;> simp
   E := fun v w => OriginArena.Edge C p letter v.val w.val
   total := by
     intro v
@@ -82,6 +82,7 @@ theorem eraseValid_edge (letter : S → P → Bool)
       (eraseValid C p letter v) (eraseValid C p letter w) :=
   Projection.edge_erase C p letter h
 
+omit [Fintype S] [DecidableEq S] in
 theorem eraseValid_buchi (letter : S → P → Bool)
     (v : OVertex C p letter) :
     originBuchi C p letter v ↔ sharedBuchi C p (eraseValid C p letter v) :=
@@ -150,6 +151,7 @@ theorem erase_play_valid
   intro n
   exact eraseValid_edge C p letter (hvalid n)
 
+omit [Fintype S] [DecidableEq S] in
 theorem erase_play_buchi_iff
     (letter : S → P → Bool) (rho : GamePlay (OVertex C p letter)) :
     buchiCondition (originBuchi C p letter) rho ↔
@@ -192,7 +194,6 @@ theorem shared_win_implies_origin_win
   have hb : buchiCondition (sharedBuchi C p) erho :=
     hsigma.2 erho ⟨hzero, hcons⟩
   exact (erase_play_buchi_iff C p letter rho).mpr hb
-
 
 /-- Each successor set in the shared arena is represented by a finite set, so the arena is
 finitely branching. -/
@@ -325,7 +326,7 @@ theorem projectHistoryStrategy_valid
 theorem projected_memory_relation
     (letter : S → P → Bool)
     (sigma : MemorylessStrategy (OVertex C p letter))
-    (hsigma : validMemorylessStrategy
+    (_hsigma : validMemorylessStrategy
       (originArena C p letter) (originArena C p letter).V_acc sigma)
     (start : OVertex C p letter)
     (rho : GamePlay (SharedVertex C p))
