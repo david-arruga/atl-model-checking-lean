@@ -88,7 +88,9 @@ theorem mergeReadTimed_cost {a : Nat} (d : Fin a → Nat) (m : Mask a)
     (q : Profile (CoalitionProfile.shape (radices d) (MaskAdapters.flip m))) (i : Fin a) :
     (mergeReadTimed d m p q i).2 = 10 + 6 * i.val := by
   by_cases h : (MaskAdapters.readTimed m i).1 = true
-  all_goals simp [mergeReadTimed, h, selectedTimed_cost, MaskAdapters.readTimed_cost] <;> omega
+  all_goals
+    simp [mergeReadTimed, h, selectedTimed_cost, MaskAdapters.readTimed_cost]
+    omega
 
 /-- Packs the returned coordinate values; no semantic merge is executed. -/
 def combineTimed {a : Nat} (d : Fin a → Nat) (m : Mask a)

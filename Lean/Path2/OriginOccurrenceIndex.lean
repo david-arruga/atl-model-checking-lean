@@ -41,7 +41,7 @@ theorem numberFromTimed_getElem {X : Type} (base : Nat) (xs : List X) (i : Nat) 
   | cons x xs ih =>
       cases i with
       | zero => simp [numberFromTimed]
-      | succ i => simp [numberFromTimed, ih, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+      | succ i => simp [numberFromTimed, ih, Nat.add_comm, Nat.add_left_comm]
 
 def address {n : Nat} (base : Nat) (i : Fin n) : Nat := base + i.val
 
@@ -69,7 +69,7 @@ theorem numberFromTimed_at {X : Type} (base : Nat) (xs : List X) (i : Fin xs.len
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt]
 
 def numberedVerticesTimed (c : PreparedOrigin.Prices) (E : Listing C)
     (letter : S → P → Bool) : List (Nat × Vertex C p) × Nat :=
@@ -89,6 +89,8 @@ theorem numberedVerticesTimed_at (c : PreparedOrigin.Prices) (E : Listing C)
       (OriginEnumeration.vertices C p E letter)[i]?.map (fun v => (i, v)) := by
   simp only [numberedVerticesTimed, numberFromTimed_getElem, PreparedOrigin.verticesTimed_value,
     Nat.zero_add]
+
+variable [DecidableEq S]
 
 theorem numberedVerticesTimed_bound (c : PreparedOrigin.Prices) (E : Listing C)
     (letter : S → P → Bool) :
@@ -121,7 +123,7 @@ theorem one_le_moveVolume (E : Listing C) : 1 ≤ moveVolume C E := by
   have hl : 1 ≤ E.states.length := by
     cases h : E.states with
     | nil => simp [h] at hm
-    | cons s ss => simp [h]
+    | cons s ss => simp
   exact hl.trans (states_length_le_moveVolume C E)
 
 /-- For fixed primitive prices, construction and numbering take linear work. Index lookup, row

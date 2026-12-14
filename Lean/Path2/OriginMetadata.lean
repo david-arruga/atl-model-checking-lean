@@ -33,6 +33,7 @@ def record (t : IndexedRank.Table decodeCoal p) (cap : Nat) (v : Vertex C p) : D
     | .lose => 2 * cap + 3
   ⟨ownerAcc C p v, colour⟩
 
+omit [Fintype Agt] [DecidableEq Agt] in
 theorem record_spec (t : IndexedRank.Table decodeCoal p) (cap : Nat) (v : Vertex C p) :
     record C p t cap v = spec C p cap v := by
   cases v <;> simp only [record, spec, tag, IndexedRank.query_spec,
@@ -156,7 +157,7 @@ theorem prepareTimed_cost (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.P
       (OriginAdjacency.prepareTimed C p c a E letter).2 + 7 + rankUnit m * p.store.next +
         mapUnit m copyCell * (OriginCanonical.vertices C p E letter).length := by
   simp only [prepareTimed, assembleTimed_cost, IndexedRank.prepareTimed_cost,
-    OriginAdjacency.prepareTimed_vertices, OriginAdjacency.prepareTimed_vertexCount,
+    OriginAdjacency.prepareTimed_vertexCount,
     rankUnit, mapUnit]
   ring
 

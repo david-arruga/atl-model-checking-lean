@@ -83,11 +83,11 @@ theorem rowTimed_multiplicity {n : Nat} (p : Prices) (src : Fin n)
       · subst src
         by_cases hj : k = j
         · have hv : v = j.val := congrArg Fin.val hj
-          simp [hj, hv, List.count_cons, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+          simp [hj, hv, Nat.add_assoc, Nat.add_comm]
         · have hv : v ≠ j.val := fun he => hj (Fin.ext he)
-          simp [hj, hv, Ne.symm hv, List.count_cons]
+          simp [hj, hv]
       · have hs' : src.val ≠ i.val := fun he => hs (Fin.ext he)
-        by_cases hj : k = j <;> simp [hs, hs', Ne.symm hs', hj, List.count_cons]
+        by_cases hj : k = j <;> simp [hs, hs', hj]
 
 theorem rowTimed_bounded {n : Nat} (p : Prices) (src : Fin n)
     (xs : List Nat) (h : ∀ j ∈ xs, j < n) (d : Rows n) (hd : Bounded d) :

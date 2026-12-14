@@ -12,7 +12,7 @@ open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume OriginArena
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt]
 
 abbrev Index (E : Listing C) (letter : S → P → Bool) :=
   Fin (OriginCanonical.vertices C p E letter).length
@@ -43,6 +43,8 @@ theorem decode_bijective (E : Listing C) (letter : S → P → Bool) :
     Function.Bijective (decode C p E letter) :=
   ⟨decode_injective C p E letter, decode_surjective C p E letter⟩
 
+variable [DecidableEq S]
+
 /-- Every target of a semantic edge has a unique index. This property specifies the destination
 without computing an inverse. -/
 theorem edge_destination_unique (E : Listing C) (letter : S → P → Bool)
@@ -63,6 +65,7 @@ def numberedVerticesTimed (c : CanonicalConstruction.Prices) (E : Listing C)
   let r := OriginOccurrenceIndex.numberFromTimed 0 v.1
   (r.1, v.2 + r.2 + 1)
 
+omit [DecidableEq S] in
 theorem numberedVerticesTimed_erase (c : CanonicalConstruction.Prices) (E : Listing C)
     (letter : S → P → Bool) :
     (numberedVerticesTimed C p c E letter).1.map Prod.snd = OriginCanonical.vertices C p E letter := by
@@ -98,6 +101,8 @@ theorem compiled_numberedVerticesTimed_linear (c : CanonicalConstruction.Prices)
   have ht := Nat.mul_le_mul_right (moveVolume C E) (Nat.mul_le_mul_left 5 hN)
   simp only [Nat.mul_one] at hp ht
   nlinarith
+
+omit [Fintype Agt] [DecidableEq Agt]
 
 /-- The allocation identifier and sign determine the slot directly. -/
 def programSlot (q : ProgramState p) : Nat := 2 * q.1.val + if q.2 then 1 else 0

@@ -45,10 +45,10 @@ theorem emitTimed_value (self : Ref) (n : Node P (Mask a) Ref) :
 theorem emitTimed_bound (self : Ref) (n : Node P (Mask a) Ref) :
     (emitTimed self n).2 ≤ 13 + 5 * a := by
   cases n with
-  | truth b => simp [emitTimed] <;> omega
-  | lit b p => simp [emitTimed] <;> omega
-  | conj f g => simp [emitTimed] <;> omega
-  | disj f g => simp [emitTimed] <;> omega
+  | truth b => simp [emitTimed]; omega
+  | lit b p => simp [emitTimed]; omega
+  | conj f g => simp [emitTimed]; omega
+  | disj f g => simp [emitTimed]; omega
   | next b m f => cases b <;> simp [emitTimed, MaskAdapters.flipTimed_cost] <;> omega
   | globally b m f => cases b <;> simp [emitTimed, MaskAdapters.flipTimed_cost] <;> omega
   | «until» b m f g => cases b <;> simp [emitTimed, MaskAdapters.flipTimed_cost] <;> omega

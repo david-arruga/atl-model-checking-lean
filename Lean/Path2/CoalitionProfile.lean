@@ -143,7 +143,7 @@ abbrev Selected {a : Nat} (d : Fin a → Nat) (A : CoalitionCode (Fin a)) :=
 def extend {a : Nat} (d : Fin a → Nat) (A : CoalitionCode (Fin a))
     (p : Selected d A) (i : Fin a) : Fin (if A i then d i else 1) :=
   if h : A i = true then
-    ⟨(p ⟨i, h⟩).val, by simpa [h] using (p ⟨i, h⟩).isLt⟩
+    ⟨(p ⟨i, h⟩).val, by simp [h]⟩
   else ⟨0, by simp [h]⟩
 
 def restrict {a : Nat} (d : Fin a → Nat) (A : CoalitionCode (Fin a))

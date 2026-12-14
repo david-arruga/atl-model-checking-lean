@@ -13,7 +13,7 @@ open OriginArena LocalUnique
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt]
 
 def supports (q : ProgramState p) (letter : P → Bool) :=
   unique (programSupportList p q letter)
@@ -33,11 +33,13 @@ def vertices (E : Listing C) (letter : S → P → Bool) : List (Vertex C p) :=
   E.states.flatMap (fun s => (programStateList p).flatMap
     (fun q => stateBlock C p E letter q s)) ++ [.top, .bot]
 
+omit [DecidableEq Agt] in
 theorem supports_length_le (q : ProgramState p) (letter : P → Bool) :
     (supports p q letter).length ≤ 2 :=
   (unique_length_le _).trans
     (ACGFiniteEnumerationSize.programSupportList_length_le_two p q letter)
 
+omit [DecidableEq Agt] in
 theorem atoms_length_le (q : ProgramState p) (H : Finset (OriginArena.ExecAtom p)) :
     (atoms p q H).length ≤ 5 :=
   (unique_length_le _).trans (OriginSize.supportAtoms_length_le p q H)
@@ -156,6 +158,7 @@ theorem stateBlock_nodup (E : Listing C) (letter : S → P → Bool)
       (fun H _ => supportBlock_nodup C p E q s H)
       (fun H _ v hv => (supportBlock_tags C p E q s H v hv).2)
 
+omit [Fintype Agt] [DecidableEq Agt] in
 theorem programStateList_nodup : (programStateList p).Nodup := by
   apply nodup_flatMap_of_tag _ _ (fun q => some q.1)
   · exact List.nodup_finRange _
@@ -188,6 +191,8 @@ theorem vertices_nodup (E : Listing C) (letter : S → P → Bool) :
   have ht := stateBlock_tag C p E letter q s v hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
   rcases hw with rfl | rfl <;> subst v <;> cases ht
+
+variable [DecidableEq S]
 
 /-- The canonical vertex list is closed under semantic successors. Uniqueness of each occurrence
 follows separately from `vertices_nodup`. -/

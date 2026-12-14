@@ -107,7 +107,7 @@ theorem support_atom_label_descent {P Agt : Type}
       rcases hd with hlt | ⟨_, _, hstrat⟩
       · exact Or.inl hlt
       · have hfalse : False := by
-          simpa [strategic] using hstrat
+          simp [strategic] at hstrat
         exact False.elim hfalse
   | box target A =>
       simp only [Atom.decode, mapAtom, atomTarget] at hd

@@ -12,7 +12,7 @@ open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume OriginArena OriginSi
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt]
 
 theorem supportBlock_mass (E : Listing C) (letter : S → P → Bool)
     (q : ProgramState p) (s : S) (H : Finset (OriginArena.ExecAtom p)) :
@@ -46,6 +46,8 @@ theorem stateBlock_mass (E : Listing C) (letter : S → P → Bool)
   simp only [OriginEnumeration.successorList, List.length_append, List.length_map,
     List.length_cons, List.length_nil]
   omega
+
+variable [DecidableEq S]
 
 theorem vertices_mass (E : Listing C) (letter : S → P → Bool) :
     rowMass C p E letter (OriginCanonical.vertices C p E letter) ≤

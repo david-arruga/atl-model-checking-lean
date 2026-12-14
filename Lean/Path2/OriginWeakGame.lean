@@ -15,7 +15,7 @@ open OriginArena OriginGame ProgramRank
 variable {P Agt S : Type}
 variable (C : CGS P Agt S)
 variable (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt] [DecidableEq S]
 
 def originPriority (letter : S → P → Bool) (cap : Nat)
     (v : OVertex C p letter) : Nat :=
@@ -26,6 +26,7 @@ def weakGame (letter : S → P → Bool) (cap : Nat) :
   arena := originArena C p letter
   win := fun rho => EventuallyEven (fun n => originPriority C p letter cap (rho n))
 
+omit [DecidableEq S] in
 theorem origin_priority_bound (letter : S → P → Bool) (cap : Nat)
     (v : OVertex C p letter) :
     originPriority C p letter cap v ≤ 2 * cap + 3 :=
@@ -161,6 +162,7 @@ theorem compiled_origin_buchi_rej_iff_weak_rej
   origin_buchi_rej_iff_weak_rej C (compileInput f) letter
     (inputNodeCount f + 1) (compiled_program_rank_bound f) v
 
+omit [DecidableEq S] in
 theorem compiled_priority_bound
     (f : Input P (CoalitionCode Agt)) (letter : S → P → Bool)
     (v : OVertex C (compileInput f) letter) :
@@ -177,6 +179,8 @@ theorem compiled_priority_nondecreasing
       originPriority C (compileInput f) letter (inputNodeCount f + 1) w :=
   origin_priority_nondecreasing C (compileInput f) letter (inputNodeCount f + 1)
     (compiled_program_rank_bound f) he
+
+variable [Fintype S]
 
 /-- The shared Büchi game and the origin-tagged weak game have corresponding winning
 positions. -/

@@ -12,7 +12,7 @@ open ATLExecutable ACGFiniteEnumeration ACGFiniteMoveVolume OriginArena ParentOf
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt]
 
 def kind : Vertex C p → Kind
   | .state _ _ => .root
@@ -100,7 +100,9 @@ theorem vertices_follow (E : Listing C) (letter : S → P → Bool)
         (fun q _ d _ => ⟨stateBlock_follows C p E letter q s d, trivial⟩) c trivial)
     ctx trivial
   apply (follows_append (kind C p) (parentVertex C p) ctx _ [.top, .bot]).mpr
-  exact ⟨hf.1, by simp [Follows, kind, parentVertex, parent, enter, empty]⟩
+  exact ⟨hf.1, by simp [Follows, kind, parentVertex, parent]⟩
+
+variable [DecidableEq S]
 
 theorem parentVertex_edge (letter : S → P → Bool) (v w : Vertex C p)
     (hw : Valid C p letter w) (h : parentVertex C p w = some v) : Edge C p letter v w := by

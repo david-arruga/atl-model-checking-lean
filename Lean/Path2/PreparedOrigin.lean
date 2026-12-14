@@ -64,10 +64,10 @@ theorem schemaAtomsTimed_emit_bound {P CC R Q : Type} (k : Nat) (resolve : R →
     (flip : CC → CC) (neg : R → R) (self : R) (n : Node P CC R) :
     (schemaAtomsTimed k resolve (emit flip neg self n)).2 ≤ 40 + 5 * k := by
   cases n with
-  | truth b => simp [emit, schemaAtomsTimed] <;> omega
-  | lit b p => simp [emit, schemaAtomsTimed] <;> omega
-  | conj f g => simp [emit, schemaAtomsTimed, appendTimed_cost] <;> omega
-  | disj f g => simp [emit, schemaAtomsTimed, appendTimed_cost] <;> omega
+  | truth b => simp [emit, schemaAtomsTimed]; omega
+  | lit b p => simp [emit, schemaAtomsTimed]; omega
+  | conj f g => simp [emit, schemaAtomsTimed, appendTimed_cost]; omega
+  | disj f g => simp [emit, schemaAtomsTimed, appendTimed_cost]; omega
   | next b A f => cases b <;> simp [emit, schemaAtomsTimed] <;> omega
   | globally b A f => cases b <;> simp [emit, schemaAtomsTimed, appendTimed_cost] <;> omega
   | «until» b A f g =>
@@ -89,8 +89,6 @@ def stateBlockBudget (c : Prices) : Nat :=
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
-
 def atomsTimed (c : Prices) (t : Table p) (q : ProgramState p) :
     List (OriginArena.ExecAtom p) × Nat :=
   let s := schemaTimed c.arrays c.support.flip flipCoal t q
@@ -113,6 +111,8 @@ theorem atomsTimed_length (c : Prices) (t : Table p) (q : ProgramState p) :
     (atomsTimed p c t q).1.length ≤ 5 := by
   rw [atomsTimed_value]
   exact programState_usedAtoms_le_five p q
+
+variable [Fintype Agt] [DecidableEq Agt]
 
 def choiceTimed (c : Prices) (E : Listing C) (q : ProgramState p) (s : S)
     (H : Finset (OriginArena.ExecAtom p)) : OriginArena.ExecAtom p → List (Vertex C p) × Nat
@@ -270,6 +270,8 @@ def familiesTimed (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) (qs : List (ProgramState p)) : List (Vertex C p) × Nat :=
   flatMapTimed (stateFamilyTimed C p c E t letter qs) E.states
 
+variable [DecidableEq S]
+
 theorem familiesTimed_length (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) (qs : List (ProgramState p)) :
     (familiesTimed C p c E t letter qs).1.length ≤ 23 * qs.length * moveVolume C E := by
@@ -296,6 +298,7 @@ def verticesTimed (c : Prices) (E : Listing C) (letter : S → P → Bool) : Lis
   let v := appendTimed r.1 [.top, .bot]
   (v.1, t.2 + qs.2 + r.2 + v.2 + 4)
 
+omit [DecidableEq S] in
 theorem verticesTimed_value (c : Prices) (E : Listing C) (letter : S → P → Bool) :
     (verticesTimed C p c E letter).1 = OriginEnumeration.vertices C p E letter := by
   simp only [verticesTimed, appendTimed_value, familiesTimed, stateFamilyTimed,
@@ -330,6 +333,7 @@ theorem compiled_verticesTimed_bound (c : Prices) (f : Input P (CoalitionCode Ag
     (Nat.add_le_add_left (Nat.mul_le_mul_left (stateBlockBudget c + 211) hq) 5)
   omega
 
+omit [DecidableEq S] in
 theorem mem_verticesTimed_iff_valid (c : Prices) (E : Listing C) (letter : S → P → Bool)
     (v : Vertex C p) : v ∈ (verticesTimed C p c E letter).1 ↔ Valid C p letter v := by
   rw [verticesTimed_value]
@@ -347,6 +351,7 @@ def successorPrepared (c : Prices) (E : Listing C) (t : Table p)
         (fun a => .atom q s H a) ++ [.top]
   | v => OriginEnumeration.successorList C p E letter v
 
+omit [DecidableEq S] in
 theorem successorPrepared_value (c : Prices) (E : Listing C) (t : Table p)
     (letter : S → P → Bool) (v : Vertex C p) :
     successorPrepared C p c E t letter v = OriginEnumeration.successorList C p E letter v := by

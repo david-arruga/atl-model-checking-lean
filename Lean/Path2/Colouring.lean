@@ -56,9 +56,9 @@ theorem priority_even_iff_mark {Q : Type} (rank : Q → Nat) (flag : Q → Bool)
   cases t with
   | live q =>
       cases hflag : flag q <;>
-        simp [priority, liftedMark, rejectionBit, hflag, Nat.add_mod, Nat.mul_mod]
-  | win => simp [priority, liftedMark, Nat.add_mod, Nat.mul_mod]
-  | lose => simp [priority, liftedMark, Nat.add_mod, Nat.mul_mod]
+        simp [priority, liftedMark, rejectionBit, hflag, Nat.add_mod]
+  | win => simp [priority, liftedMark]
+  | lose => simp [priority, liftedMark, Nat.add_mod]
 
 theorem priority_nondecreasing {Q : Type} (rank : Q → Nat) (flag : Q → Bool)
     (cap : Nat) (hbound : ∀ q, rank q ≤ cap) (t u : OriginTag Q)

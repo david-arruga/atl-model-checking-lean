@@ -14,13 +14,14 @@ open ACGFiniteEnumeration ACGFiniteUsedAtoms OriginArena
 
 variable {P Agt S : Type}
 variable (C : CGS P Agt S) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt] [Fintype S] [DecidableEq S]
+variable [Fintype Agt] [DecidableEq Agt]
 
 def supportAtoms (q : ProgramState p) (H : Finset (OriginArena.ExecAtom p)) :
     List (OriginArena.ExecAtom p) :=
   (schemaAtomList (resolveRef p) (programSchema flipCoal p q)).filter
     (fun a => decide (a ∈ H))
 
+omit [DecidableEq Agt] in
 theorem mem_supportAtoms (q : ProgramState p) (letter : P → Bool)
     (H : Finset (OriginArena.ExecAtom p))
     (hH : H ∈ programSupports flipCoal p q letter) (a : OriginArena.ExecAtom p) :
@@ -149,6 +150,8 @@ theorem valid_vertices_finite (E : Listing C) (letter : S → P → Bool) :
   intro x y h
   apply Subtype.ext
   exact congrArg (fun z : {v : Vertex C p // v ∈ vs} => z.val) h
+
+variable [DecidableEq S]
 
 /-- Distinct joint moves can produce repeated successor states in a row. Edge membership ignores
 these repetitions. -/

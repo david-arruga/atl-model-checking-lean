@@ -16,7 +16,6 @@ structure Prices where
 
 variable {P Agt : Type} {n : Nat}
 variable (C : CGS P Agt (Fin n)) (p : Program P (CoalitionCode Agt))
-variable [Fintype Agt] [DecidableEq Agt]
 
 def slot (q : ProgramState p) (s : Fin n) : Fin (n * (2 * p.store.next)) :=
   ⟨CanonicalIndex.blockSlot p s q, CanonicalIndex.blockSlot_lt p s q⟩
@@ -38,6 +37,8 @@ theorem vertexKey_reflects : PositionDirectory.Reflects (vertexKey C p) := by
   have hst := CanonicalIndex.blockSlot_injective p s t q r he
   rcases hst with ⟨rfl, rfl⟩
   rfl
+
+variable [Fintype Agt] [DecidableEq Agt]
 
 theorem states_length (E : Listing C) : E.states.length = n := by
   have hset : E.states.toFinset = (Finset.univ : Finset (Fin n)) := by
