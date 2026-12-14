@@ -64,10 +64,10 @@ table is separately materialized in linear time.
 
 ### Finite decision and total source counter
 
-Under the input contract above, write
+Under the input contract above, let `result` denote the pair returned by
 
 ```lean
-result := ATLWeakGames.ConcreteInputDecision.runTimed C c raw h cells f
+ATLWeakGames.ConcreteInputDecision.runTimed C c raw h cells f
 ```
 
 Then `result.1 = true` iff C satisfies `inputMeaning` of f at `C.s0`, and
