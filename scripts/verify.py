@@ -87,6 +87,39 @@ def check_lock() -> None:
     check_package(ROOT)
 
 
+def check_inspection(entry: str, expected: list[str]) -> None:
+    pattern = r"^\s*#(check|print\s+axioms)\s+@?([\w.]+)\s*$"
+    queries = [(" ".join(kind.split()), name)
+               for kind, name in re.findall(pattern, scrub_lean(entry), re.M)]
+    names = [name for kind, name in queries if kind == "check"]
+    if sorted(names) != sorted(expected) or len(set(names)) != len(names):
+        raise ValueError("Signature checks must cover the inventory exactly once")
+    if queries != [(kind, name) for name in names for kind in ("check", "print axioms")]:
+        raise ValueError("Each signature check must be followed by its own axiom query")
+
+
+def check_claims(claims: list[dict], modules: dict[str, str],
+                 graph: dict[str, list[str]]) -> int:
+    """Compare cited files and axioms with the compiled declarations."""
+    if not claims or len({c["id"] for c in claims}) != len(claims):
+        raise ValueError("Expected distinct claim identifiers in a nonempty map")
+    count = 0
+    for claim in claims:
+        if not claim["evidence"]:
+            raise ValueError(f"Missing evidence for {claim['id']}")
+        for item in claim["evidence"]:
+            name = item["declaration"]
+            if name not in graph or name not in modules:
+                raise ValueError(f"Unverified declaration in claim map: {name}")
+            path = "Lean/" + modules[name].replace(".", "/") + ".lean"
+            if item["path"] != path:
+                raise ValueError(f"Wrong source for {name}: expected {path}")
+            if sorted(item["selected_axioms"]) != sorted(graph[name]):
+                raise ValueError(f"Stale axiom list in claim map: {name}")
+            count += 1
+    return count
+
+
 def static_checks() -> dict[str, object]:
     check_lock()
     sources = sorted((ROOT / "Lean").rglob("*.lean"))
@@ -97,11 +130,8 @@ def static_checks() -> dict[str, object]:
         rejected = tokens & FORBIDDEN
         if rejected:
             raise ValueError(f"Forbidden source construct in {p.name}: {sorted(rejected)}")
-    entry = scrub_lean((ROOT / "Lean/Verification/Results.lean").read_text())
-    actual = re.findall(r"#print\s+axioms\s+([A-Za-z0-9_.]+)", entry)
     expected = json.loads((ROOT / "docs/EXPECTED_AXIOMS.json").read_text())
-    if sorted(actual) != sorted(expected) or len(set(actual)) != len(actual):
-        raise ValueError("Inspection entry does not cover exactly the requested reports")
+    check_inspection((ROOT / "Lean/Verification/Results.lean").read_text(), expected)
     return {"lean_source_count": len(sources), "selected_reports": len(expected),
             "source_hashes": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                               for p in sources},
@@ -133,13 +163,20 @@ def audit_dependencies(root: Path, out: Path, entries: list[Path],
     command = ["lake", "env", "lean", "--run", "scripts/CheckDependencies.lean",
                str(inventory.resolve()), *modules]
     proc = subprocess.run(command, cwd=root, capture_output=True, text=True, encoding="utf-8")
-    (out / "dependencies.json").write_text(proc.stdout, encoding="utf-8")
     (out / "dependencies.stderr").write_text(proc.stderr, encoding="utf-8")
     report["dependency_command"] = command
     if proc.returncode:
         raise RuntimeError(f"Dependency traversal failed: {proc.stderr or proc.stdout}")
-    direct = json.loads(proc.stdout)
+    evidence = json.loads(proc.stdout)
+    direct = evidence["axioms"]
+    origins = evidence["modules"]
+    (out / "dependencies.json").write_text(json.dumps(direct, sort_keys=True) + "\n")
+    (out / "declaring-modules.json").write_text(json.dumps(origins, sort_keys=True) + "\n")
     incomplete = compare_dependencies(reported, direct)
+    if origins.keys() != direct.keys():
+        raise ValueError("Declaring module coverage mismatch")
+    claims = json.loads((root / "docs/MAIN_RESULT_CLAIMS.json").read_text())["claims"]
+    report["claim_references"] = check_claims(claims, origins, direct)
     report["graph_axioms"] = direct
     report["incomplete_imported_reports"] = incomplete
     print(f"Dependency graph: {len(direct)} checked, {len(incomplete)} incomplete imported reports")
@@ -200,7 +237,7 @@ def main() -> int:
         report["status"] = "LEAN_CHECKED_SELECTED_LAYER"
         report["lean_checked"] = True
         save(); print(report["status"]); return 0
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
         report["status"] = "FAILED"
         report["error"] = str(exc)
         save(); print(str(exc), file=sys.stderr); return 1

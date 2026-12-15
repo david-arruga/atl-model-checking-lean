@@ -248,6 +248,8 @@
     "vendor/ATL_LEAN/lake-manifest.json": "e281192c6bce085b668e2728eb055f85dd798de1f96968deea1345da7726e73d",
     "vendor/ATL_LEAN/lakefile.toml": "f4a00043690bf703353b7f0c128d0297778f66f2a24789a773c579c78c39de3c",
     "vendor/ATL_LEAN/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-    "scripts/CheckDependencies.lean": "cdc1259e4476d640130f5b73f576c199229146d2de3f5e13d137c4c3006b0087"
+    "scripts/CheckDependencies.lean": "66d7e6e39481bf0f8f546b2f688b410aa1b322f6ba649453fa6fd52035c5be74",
+    "docs/MAIN_RESULT_CLAIMS.json": "6316c5db1a15340e085a5f5c02c25a0e0410955617f4c7d0ed0279dd6014ed2c",
+    "docs/EXPECTED_AXIOMS.json": "8caacc4bdd203c18e6c6b4c215a0c81482ffe893816f13e6c5c6b8abd4975259"
   }
 }

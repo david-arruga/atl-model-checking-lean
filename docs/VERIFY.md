@@ -55,7 +55,14 @@ reads references in types, bodies and constructors, and traces each reachable
 axiom back to the selected declarations. Cycles are visited without assigning
 a partial list to a declaration. Both checks use the same allowlist.
 
-The evidence directory includes `selected-names.json` and `dependencies.json`.
+The inspection entry pairs each `#check` with its corresponding `#print axioms`.
+The verifier also checks every reference in the [claim map](MAIN_RESULT_CLAIMS.json)
+against the declaring module and transitive axiom set obtained from Lean. This
+checks the citations. Reviewing the mathematical interpretation of a statement
+still requires reading it.
+
+The evidence directory includes `selected-names.json`, `declaring-modules.json`
+and `dependencies.json`.
 The structured report preserves the printed results separately from
 `graph_axioms`. An incomplete printed list is recorded under
 `incomplete_imported_reports`. A missing declaration, a reported dependency
