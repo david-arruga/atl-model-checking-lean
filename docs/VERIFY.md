@@ -5,7 +5,7 @@
 ## Requirements
 
 Install Git, [elan](https://lean-lang.org/install/) and Python 3.11 or later.
-Run all commands from the extracted package root, beside `lakefile.toml`.
+Run all commands from the repository or extracted archive root, beside `lakefile.toml`.
 `lean-toolchain` selects Lean 4.33.1. `lake-manifest.json` fixes the public
 dependencies. Preserve these files when reproducing this version.
 
@@ -30,7 +30,17 @@ lake exe cache get
 python3 -B scripts/verify.py
 ```
 
-The build checks the mathematical sources and their imports.
+On success the final line is `LEAN_CHECKED_SELECTED_LAYER`. The script saves
+`RESULT.json` and the logs under `evidence/runs/<UTC timestamp>/` by default.
+To choose a directory, pass `--out DIRECTORY` to the verification script.
+The status `STATIC_ONLY_NOT_LEAN_CHECKED` covers source checks only.
+
+To inspect the main results after building, find
+[the final queries](../Lean/Verification/Results.lean#L4121-L4128) in the
+inspection entry and search `axioms.log` for `ConcreteInputDecision.correct_cost`.
+The corresponding [statement and proof](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L145-L151)
+use the [input contract](MAIN_RESULT.md#quantified-input-contract).
+
 [Results.lean](../Lean/Verification/Results.lean) lists the signatures and axiom
 queries in 26 sections. Each of the 1,356 [selected reports](EXPECTED_AXIOMS.json) must occur
 exactly once and use only `propext`, `Classical.choice` and `Quot.sound`.
@@ -55,7 +65,14 @@ reads references in types, bodies and constructors, and traces each reachable
 axiom back to the selected declarations. Cycles are visited without assigning
 a partial list to a declaration. Both checks use the same allowlist.
 
-The evidence directory includes `selected-names.json` and `dependencies.json`.
+The inspection entry pairs each `#check` with its corresponding `#print axioms`.
+The verifier also checks every reference in the [claim map](MAIN_RESULT_CLAIMS.json)
+against the declaring module and transitive axiom set obtained from Lean. This
+checks the citations. Reviewing the mathematical interpretation of a statement
+still requires reading it.
+
+The evidence directory includes `selected-names.json`, `declaring-modules.json`
+and `dependencies.json`.
 The structured report preserves the printed results separately from
 `graph_axioms`. An incomplete printed list is recorded under
 `incomplete_imported_reports`. A missing declaration, a reported dependency

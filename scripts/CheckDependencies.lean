@@ -76,4 +76,11 @@ def main (args : List String) : IO Unit := do
   let rows := names.toList.map fun name =>
     let used := reached.filter fun t => t.2.contains name.toName
     (name, toJson (used.map fun t => toString t.1))
-  IO.println (Json.mkObj rows).compress
+  let moduleNames := env.header.moduleNames
+  let origins ← names.toList.mapM fun name => do
+    let some idx := env.getModuleIdxFor? name.toName
+      | throw (IO.userError s!"missing module for {name}")
+    let some origin := moduleNames[idx.toNat]?
+      | throw (IO.userError s!"invalid module index for {name}")
+    return (name, toJson (toString origin))
+  IO.println (Json.mkObj [("axioms", Json.mkObj rows), ("modules", Json.mkObj origins)]).compress

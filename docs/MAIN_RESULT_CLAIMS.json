@@ -229,6 +229,15 @@
             "Quot.sound",
             "propext"
           ]
+        },
+        {
+          "declaration": "ATLWeakGames.ConcreteAdjacency.prepareTimed_total",
+          "path": "Lean/ATLWeakGames/ConcreteAdjacency.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
         }
       ]
     },
@@ -359,6 +368,24 @@
         {
           "declaration": "ATLWeakGames.ConcreteInputDecision.unit_correct_cost",
           "path": "Lean/ATLWeakGames/ConcreteInputDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "ATLWeakGames.OriginDecision.runTimed_unit_cost",
+          "path": "Lean/ATLWeakGames/OriginDecision.lean",
+          "selected_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "ATLWeakGames.ConcreteDecision.compiled_runTimed_bound",
+          "path": "Lean/ATLWeakGames/ConcreteDecision.lean",
           "selected_axioms": [
             "Classical.choice",
             "Quot.sound",

@@ -81,8 +81,8 @@ theorem scanTimed_read_absent {X : Type} {n : Nat} (c : Prices) (key : X → Opt
       change read (scanTimed c key (writeOption d (key x) base) (base + 1) xs).1 i = _
       rw [ht, read_writeOption, if_neg (h x (by simp))]
 
-/-- A nonempty key determines its source value. For duplicate-free inputs, no later item can
-overwrite an earlier position. -/
+/-- Only present keys must identify their source uniquely. Together with `xs.Nodup`,
+this prevents later writes from replacing the position of an earlier element. -/
 def Reflects {X : Type} {n : Nat} (key : X → Option (Fin n)) : Prop :=
   ∀ x y i, key x = some i → key y = some i → x = y
 

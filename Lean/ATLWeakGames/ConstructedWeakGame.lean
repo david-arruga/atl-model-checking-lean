@@ -151,8 +151,8 @@ theorem compiled_initial_win_iff_models (f : Input P (CoalitionCode Agt))
       models C C.s0 (inputMeaning decodeCoal f) :=
   (initial_win_iff_accepts C (compileInput f) b hletter).trans (boolean_input_accepts_iff f C)
 
-/-- The game constructed from the input has an initial winning position exactly when the
-formula holds at the initial CGS state. -/
+/-- With labels matching the CGS, Accept wins from the constructed initial vertex
+exactly when the decoded formula holds at the initial CGS state. -/
 theorem prepared_initial_win_iff_models (c : OriginEdgeTargets.Prices) (a : IndexedAdjacency.Prices)
     (m : IndexedProgram.ArrayPrices) (copyCell : Nat) (f : Input P (CoalitionCode Agt))
     (E : Listing C) (letter : Fin n → P → Bool)

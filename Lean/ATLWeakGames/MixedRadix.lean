@@ -147,7 +147,7 @@ theorem encode_injective {a : Nat} (r : Radices a) : Function.Injective (encode 
 theorem decode_injective {a : Nat} (r : Radices a) : Function.Injective (decode r) :=
   (profileEquiv r).symm.injective
 
-/-- A complete concrete listing; its generation cost is not certified here. -/
+/-- List profiles by increasing index. `MixedRadixEnumeration.enumerateTimed` descends. -/
 def enumerate {a : Nat} (r : Radices a) : List (Profile r) :=
   (List.finRange (volume r)).map (decode r)
 

@@ -103,7 +103,7 @@ theorem shapeTimed_cost {a : Nat} (r : Radices a) (m : Mask a) :
       change (shapeTimed r.2 m.2).2 + 4 = 1 + 4 * (a + 1)
       omega
 
-/-- Every concrete coordinate is positive; this is an input contract. -/
+/-- Every radix is positive. Individual action digits may be zero. -/
 def Positive : {a : Nat} → Radices a → Prop
   | 0, _ => True
   | a + 1, r => 1 ≤ r.1 ∧ Positive (a := a) r.2

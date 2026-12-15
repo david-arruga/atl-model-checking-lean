@@ -1,6 +1,52 @@
 """Tests for axiom reports and Lean source scanning."""
 import unittest
-from verify import compare_dependencies, parse_axioms, scrub_lean
+from verify import check_claims, check_inspection, compare_dependencies, parse_axioms, scrub_lean
+
+
+class TraceabilityTests(unittest.TestCase):
+    def test_paired_queries(self):
+        check_inspection("#check T\n/- nested /- #check U -/ -/\n#print  axioms T", ["T"])
+
+    def test_missing_signature(self):
+        with self.assertRaisesRegex(ValueError, "Signature checks"):
+            check_inspection("-- #check T\n#print axioms T", ["T"])
+
+    def test_swapped_reports(self):
+        with self.assertRaisesRegex(ValueError, "own axiom query"):
+            check_inspection("#check T\n#print axioms U\n#check U\n#print axioms T", ["T", "U"])
+
+
+class ClaimTests(unittest.TestCase):
+    def setUp(self):
+        self.item = {"declaration": "A.t", "path": "Lean/A/B.lean",
+                     "selected_axioms": ["propext", "Quot.sound"]}
+        self.claims = [{"id": "result", "evidence": [self.item]}]
+
+    def check_map(self):
+        return check_claims(self.claims, {"A.t": "A.B"}, {"A.t": ["Quot.sound", "propext"]})
+
+    def test_compiled_module_and_unordered_axioms(self):
+        self.assertEqual(self.check_map(), 1)
+
+    def test_wrong_module(self):
+        self.item["path"] = "Lean/A.lean"
+        with self.assertRaisesRegex(ValueError, "Wrong source"):
+            self.check_map()
+
+    def test_stale_axioms(self):
+        self.item["selected_axioms"] = ["propext"]
+        with self.assertRaisesRegex(ValueError, "Stale axiom"):
+            self.check_map()
+
+    def test_unknown_declaration(self):
+        self.item["declaration"] = "A.u"
+        with self.assertRaisesRegex(ValueError, "Unverified"):
+            self.check_map()
+
+    def test_missing_evidence(self):
+        self.claims[0]["evidence"] = []
+        with self.assertRaisesRegex(ValueError, "Missing evidence"):
+            self.check_map()
 
 
 class EvidenceTests(unittest.TestCase):
