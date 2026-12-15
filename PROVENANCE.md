@@ -53,9 +53,14 @@ the original revision.
 files and build configurations. The package checker verifies their integrity,
 but hashes are not a substitute for checking the proofs with Lean.
 
-The bundled compiler includes the 75 Lean files of the compiler distribution
-at [commit `d4cec6f`](https://github.com/david-arruga/atl-to-acg-lean/tree/d4cec6fb9cf0ec924fa125a518c27192d4a35412).
-The bundled package metadata uses the compiler name `ATL_LEAN` and version
-2.0.0. The Lean files, toolchain and dependency revisions match that commit.
-The source manifest records the individual file hashes.
-Lake builds this local dependency directly from the bundled sources.
+### Bundled compiler
+
+The [2.0.0 model checker](https://github.com/david-arruga/atl-model-checking-lean/releases/tag/v2.0.0)
+bundled the compiler sources at [`d4cec6f`](https://github.com/david-arruga/atl-to-acg-lean/tree/d4cec6fb9cf0ec924fa125a518c27192d4a35412).
+This revision bundles the 75 Lean files and Lake configuration of
+[`ATL_LEAN` 2.0.1](https://github.com/david-arruga/atl-to-acg-lean/tree/31ef1fffcc6720a97671358d5d2b95c6891c4a09).
+The compiler update changes comments and package metadata. All Lean expressions,
+imports, toolchain and public dependency revisions are unchanged.
+
+Lake builds the local copy. The [source manifest](provenance/source-manifest.json)
+records its file hashes.
