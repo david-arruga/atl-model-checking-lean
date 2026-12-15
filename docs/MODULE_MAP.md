@@ -3,10 +3,13 @@
 [Home](../README.md) · [Architecture](ARCHITECTURE.md) ·
 [Reading guide](READING_GUIDE.md) · [Verification](VERIFY.md)
 
-All 120 proof modules are listed below. The source root is `Lean/`, the library
-is `ATLWeakGames`, and `Lean/ATLWeakGames.lean` imports every module. The separate inspection
-entry `Lean/Verification/Results.lean` checks signatures and 1,356 selected reports.
-The six areas organize reading; the imports describe the direct dependencies.
+To inspect the decision theorem, open [`correct_cost`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L145-L151).
+For the proof in nine steps, follow the [theorem route](READING_GUIDE.md#7-a-short-theorem-route).
+For other entry points, compare the [input interfaces](ARCHITECTURE.md#choosing-an-entry-point).
+
+The [library entry](../Lean/ATLWeakGames.lean) imports all 120 modules below.
+The [inspection entry](../Lean/Verification/Results.lean) is separate. Each
+table lists direct imports. The six groups organize the mathematics.
 
 | Area | Modules |
 | --- | --- |
@@ -20,6 +23,8 @@ The six areas organize reading; the imports describe the direct dependencies.
 Import names outside `ATLWeakGames` belong to the bundled compiler library, Lean or mathlib.
 
 ## Semantics, ranks and acceptance
+
+From [`ProgramRank.support_atom_label_descent`](../Lean/ATLWeakGames/ProgramRank.lean#L85) to [`OriginWeakGame.origin_objective_iff_weak`](../Lean/ATLWeakGames/OriginWeakGame.lean#L54). [All areas](#module-map)
 
 | Module | Direct imports | Role |
 | --- | --- | --- |
@@ -37,6 +42,8 @@ Import names outside `ATLWeakGames` belong to the bundled compiler library, Lean
 | [`ATLWeakGames.OriginSize`](../Lean/ATLWeakGames/OriginSize.lean) | `ATLWeakGames.OriginEnumeration`, `ACGFiniteEnumerationSize`, `ACGFiniteMoveVolume` | Local block accounting and linear vertex/edge output-volume bounds |
 
 ## Reference indexed construction
+
+Start at [`ConstructedWeakGame.initial_win_iff_accepts`](../Lean/ATLWeakGames/ConstructedWeakGame.lean#L138) to see what the indexed construction must preserve. [All areas](#module-map)
 
 | Module | Direct imports | Role |
 | --- | --- | --- |
@@ -68,6 +75,8 @@ Import names outside `ATLWeakGames` belong to the bundled compiler library, Lean
 | [`ATLWeakGames.OriginSolverData`](../Lean/ATLWeakGames/OriginSolverData.lean) | `ATLWeakGames.IndexedSolverData`, `ATLWeakGames.ConstructedWeakGame` | Preparation from the constructed game's outgoing rows, inherited initial ATL theorem and composed linear counter |
 
 ## Attractors and solving
+
+Follow [`PropagationAmortized.runTimed_potential`](../Lean/ATLWeakGames/PropagationAmortized.lean#L47) for cost or [`LabelledWinning.phases_winning`](../Lean/ATLWeakGames/LabelledWinning.lean#L46) for correctness. [All areas](#module-map)
 
 | Module | Direct imports | Role |
 | --- | --- | --- |
@@ -109,6 +118,8 @@ Import names outside `ATLWeakGames` belong to the bundled compiler library, Lean
 
 ## Earlier input interfaces
 
+Compare [`InputDecision.correct_cost`](../Lean/ATLWeakGames/InputDecision.lean#L83) with [`LabelInputDecision.correct_cost`](../Lean/ATLWeakGames/LabelInputDecision.lean#L105) to isolate label preparation. [All areas](#module-map)
+
 | Module | Direct imports | Role |
 | --- | --- | --- |
 | [`ATLWeakGames.InputCompiler`](../Lean/ATLWeakGames/InputCompiler.lean) | `ATLExecutable` | Counted normalization and build returning the symbolic program; exact value/cost and linear compiler bound |
@@ -117,6 +128,8 @@ Import names outside `ATLWeakGames` belong to the bundled compiler library, Lean
 | [`ATLWeakGames.LabelInputDecision`](../Lean/ATLWeakGames/LabelInputDecision.lean) | `ATLWeakGames.DenseInputTable`, `ATLWeakGames.InputDecision` | Reuse the prepared Boolean label reader, install its query price, and prove both Boolean outcomes and same-result total counter |
 
 ## Explicit model representation
+
+[`TransitionDirectoryCGS.mass_eq_dense_sum`](../Lean/ATLWeakGames/TransitionDirectoryCGS.lean#L25) relates the input length to the number of joint actions. [All areas](#module-map)
 
 | Module | Direct imports | Role |
 | --- | --- | --- |
@@ -142,6 +155,8 @@ Import names outside `ATLWeakGames` belong to the bundled compiler library, Lean
 | [`ATLWeakGames.MaskInput`](../Lean/ATLWeakGames/MaskInput.lean) | `ATLWeakGames.CoalitionListViews`, `ATLWeakGames.InputDecision` | Counted concrete-mask formula conversion, preserved meaning/size and composition with the supplied-interface decision procedure |
 
 ## Concrete construction and final composition
+
+[`ConcreteInputDecision.runTimed_cost_separated`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L90) gives the separate costs. [`ConcreteInputDecision.correct_cost`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L145) ties the bound to the returned Boolean. [All areas](#module-map)
 
 | Module | Direct imports | Role |
 | --- | --- | --- |

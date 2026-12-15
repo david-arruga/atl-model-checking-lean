@@ -1,59 +1,63 @@
-# Finite model checking: main result and proof contract
+# Finite model checking in Lean
 
-This document states the input assumptions, semantic guarantees and
-source-operation bounds of `ConcreteInputDecision.runTimed`. The
-[reading guide](READING_GUIDE.md) explains the construction and proof route;
-[VERIFY.md](VERIFY.md) gives the build and inspection commands.
+[Home](../README.md) · [Reading guide](READING_GUIDE.md) · [Proof chain](#proof-chain-and-traceability) · [Verification](VERIFY.md)
 
 ## Main statement
 
-For a finite concurrent game structure represented by explicit joint-transition
-rows and a dense Boolean labeling table, and an ATL formula represented by typed
-syntax with concrete coalition masks, the procedure returns a Boolean equivalent
-to ATL satisfaction at the designated initial state. Its execution compiles the formula,
-prepares the model and label tables, constructs an indexed game, and solves that
-game. The returned source-operation counter includes all these stages and is
-bounded by **O(L + NT)** for fixed agent count and fixed source-operation prices.
-Here N is formula node count, T is the number of explicit joint-transition cells,
-and L is the number of dense Boolean label cells. Correctness and the explicit
-counter inequality for the same returned result are checked in Lean.
+The [decision procedure](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L51-L56)
+returns a pair of type `Bool × Nat`. This theorem from
+[`ConcreteInputDecision`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L145-L151)
+uses the [section variables](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L15-L18)
+listed below. The first conjunct gives the meaning of the Boolean. The second
+bounds the operation counter returned alongside it.
 
-This is the finite decision theorem. The separate compiler theorem preserves ATL
-meaning on arbitrary state types, including infinite state spaces, with finitely
-many agents and finite nonempty local action sets as in the inherited CGS type.
-It does not supply a terminating decision procedure for infinite models.
+```lean
+theorem correct_cost (f : Input (Fin k) (Mask a))
+    (hlabels : ∀ s x, cells.read s x = true ↔ C.labeling s x) :
+    let result := runTimed C c raw h cells f
+    (result.1 = true ↔ models C C.s0 (inputMeaning (fun mask => decodeCoal (maskCode mask)) f)) ∧
+      result.2 ≤ constant c a + labelCoefficient c * cells.cells.length +
+        coefficient c a * inputNodeCount f * TransitionDirectory.mass raw.rows :=
+  ⟨runTimed_true_iff_models C c raw h cells f hlabels, runTimed_input_linear C c raw h cells f⟩
+```
+
+For a fixed agent count and fixed operation prices, the counter is **O(L + NT)**.
+The [explicit inequality](#parameters-and-explicit-bound) accounts for formula,
+model and label preparation, game construction, solving and the final lookup.
 
 ## Quantified input contract
 
 | Parameter or premise | Meaning | Where it is expressed |
 | --- | --- | --- |
-| `C : CGS (Fin k) (Fin a) (Fin n)` | Finite indexed propositions, agents and states; designated initial state, positive finite local action counts and deterministic total transition function | Imported `CGS`; concrete entry signature |
-| `f : Input (Fin k) (Mask a)` | Typed ATL syntax; coalition masks have exactly a coordinates | Pinned `ATLExecutable.Input`; concrete entry signature |
-| `raw : TransitionDirectory.Raw (Fin n) a n` | State-ordered rows of local action counts and joint-profile successors, with valid lengths | `TransitionDirectory.Raw` and `Row` |
-| `h : TransitionDirectoryCGS.Represents C raw` | Row shapes and every encoded transition agree with C | `shape_eq` and `transition_eq` |
-| `cells : DenseInputTable.Raw Bool n k` | Row-major Boolean cell list of length n times k | `cells.length_ok` |
-| `hlabels` | Each Boolean cell is true exactly when C labels that state with that proposition | Premise of final correctness theorems |
-| `c : ConcreteInputPrices.Prices` | Declared source-operation prices; model preparation keeps its existing unit convention | Counter definitions and bounds |
+| `C : CGS (Fin k) (Fin a) (Fin n)` | Finite indexed propositions, agents and states, an initial state, positive finite local action counts and a total deterministic transition function | [`CGS`](../vendor/ATL_LEAN/Lean/CGS.lean#L21-L26) |
+| `f : Input (Fin k) (Mask a)` | Typed ATL syntax with one mask coordinate per agent | [`Input`](../vendor/ATL_LEAN/Lean/ATLExecutable.lean#L1313-L1321) and [`Mask`](../Lean/ATLWeakGames/CoalitionProfile.lean#L13-L14) |
+| `raw : TransitionDirectory.Raw (Fin n) a n` | State-ordered rows of local action counts and joint-profile successors, with valid lengths | [`Raw`](../Lean/ATLWeakGames/TransitionDirectory.lean#L103-L105) and [`Row`](../Lean/ATLWeakGames/TransitionDirectory.lean#L13-L16) |
+| `h : TransitionDirectoryCGS.Represents C raw` | Row shapes and every encoded transition agree with C | [`Represents`](../Lean/ATLWeakGames/TransitionDirectoryCGS.lean#L15-L20) |
+| `cells : DenseInputTable.Raw Bool n k` | Row-major Boolean cell list of length n times k | [`Raw.length_ok`](../Lean/ATLWeakGames/DenseInputTable.lean#L13-L15) |
+| `hlabels` | Each Boolean cell is true exactly when C labels that state with that proposition | [Premise of `correct_cost`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L145-L146) |
+| `c : ConcreteInputPrices.Prices` | Primitive prices with unit prices for model preparation | [`Prices`](../Lean/ATLWeakGames/ConcreteInputPrices.lean#L12-L29) |
 
-The mathematical CGS parameter and its initial state remain in the Lean API.
-The representation premises certify the meaning of the supplied data; they do
-not assume that the formula holds or supply a winning answer. Proof construction
+The CGS and its initial state remain in the Lean API. The transition certificate
+`h` is an argument to `runTimed`. The label agreement hypothesis `hlabels` is
+required by the correctness theorem.
+These premises specify how the data represent the system. Neither assumes
+satisfaction of the formula. Proof construction
 and validation of arbitrary external input files are not charged runtime stages.
-The API consumes typed data, rather than bytes or textual formulas.
+The API consumes typed data.
 
 The syntax includes truth, falsity, propositions, unrestricted negation,
-disjunction, and the strategic next, globally and until constructors. This is
-the implemented ATL syntax, not an ATL* model-checking claim.
+disjunction, and the strategic next, globally and until constructors. The decision theorem
+covers this ATL syntax.
 
 ## Two distinct semantic results
 
 ### Formula compilation
 
 For `f : Input P (Mask a)`, let p be the Program returned by
-`InputCompiler.compileTimed f`. Its value equals `compileInput f`. With concrete
+[`InputCompiler.compileTimed f`](../Lean/ATLWeakGames/InputCompiler.lean#L17). Its value equals `compileInput f`. With concrete
 mask decoding and complement, the ACG denoted by p accepts from state s exactly
 when the original input meaning holds at s. This semantic claim has no finite
-state-space premise. `MaskProgram.prepareTimed_accepts_iff` states it for the
+state-space premise. [`MaskProgram.prepareTimed_accepts_iff`](../Lean/ATLWeakGames/MaskProgram.lean#L78) states it for the
 same compiled Program inside the separately prepared indexed bundle.
 
 The compiler counter is at most **1 + 4N**. The signed Program has at most **4N**
@@ -66,26 +70,17 @@ table is separately materialized in linear time.
 
 Under the input contract above, let `result` denote the pair returned by
 
-```lean
-ATLWeakGames.ConcreteInputDecision.runTimed C c raw h cells f
-```
+`ATLWeakGames.ConcreteInputDecision.runTimed C c raw h cells f`.
 
-Then `result.1 = true` iff C satisfies `inputMeaning` of f at `C.s0`, and
-`result.1 = false` iff it does not. The same `result.2` satisfies the explicit
-bound below. These are the existing declarations
-`ATLWeakGames.ConcreteInputDecision.correct_cost`,
-`ATLWeakGames.ConcreteInputDecision.unit_correct_cost` and
-`ATLWeakGames.ConcreteInputDecision.runTimed_false_iff_not_models`.
+- [`ConcreteInputDecision.runTimed_true_iff_models`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L72) characterizes `true`.
+- [`ConcreteInputDecision.runTimed_false_iff_not_models`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L81) characterizes `false`.
+- [`ConcreteInputDecision.runTimed_cost`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L64) splits `result.2` into stage counters and fixed overhead.
 
-No compiled Program, prepared model, graph, cap, rank table, predecessor graph,
-strategy or winner is supplied to this entry. Formula/model/label preparation
-is performed inside it. The dense reader and concrete move/transition operations
-are installed internally; the supplied-interface entry is a separate
-API with its original assumptions.
+The entry constructs its own program, tables, graph, priority cap, predecessor
+arrays and winning labels. The [other input interfaces](ARCHITECTURE.md#choosing-an-entry-point)
+expose different assumptions about supplied data.
 
 ## Parameters and explicit bound
-
-The bounds use the following size parameters:
 
 | Symbol | Exact quantity |
 | --- | --- |
@@ -113,7 +108,7 @@ bounds the counter returned with the Boolean answer.
 To see where the agent count enters the bound, start with
 [`runTimed_cost_separated`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L90).
 Substitute [`modelCoefficient`](../Lean/ATLWeakGames/ConcreteInputPrices.lean#L29)
-and the [unit-price identities](../Lean/ATLWeakGames/ConcreteInputPrices.lean#L75-L101).
+and the [unit-price identities](../Lean/ATLWeakGames/ConcreteInputPrices.lean#L75-L102).
 The result keeps model preparation separate from the work proportional to NT.
 
 ```math
@@ -124,88 +119,78 @@ The result keeps model preparation separate from the work proportional to NT.
 \end{aligned}
 ```
 
-The factor 2^a multiplies T in model preparation. The first inequality absorbs
+The factor $2^a$ multiplies T in model preparation. The first inequality absorbs
 this term into the coefficient of NT using N ≥ 1. For general primitive prices,
 [`runTimed_uniform`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L132)
 proves `cost <= K(a,c)*(1+L+N*T)`, where K depends
 only on agents and prices. N and T are positive for these inputs, so this is the
-claimed O(L+NT) source bound. The checked statement is a uniform inequality;
-no additional `Asymptotics.IsBigO` declaration is being claimed.
+claimed O(L+NT) source bound. The uniform inequality is the formal statement in Lean.
 
-The graph bounds are `V <= 92*N*T+2`, `M <= 440*N*T+4` and `B <= 2*N+6`.
-The reference unit solver/answer bound is `31+53*V+27*M+25*B`; the concrete
-solver has exact value/counter refinement to that solver. Multiple priority
-phases share the queue and counters, so their aggregate bound does not multiply
-the graph size by the number of priority levels.
+### When the label term matters
 
-These constants are conservative source-counter bounds; they are not
-benchmarks or claims of optimal constants.
+For $n$ states and $k$ indexed propositions, $L=nk$. Every state admits at
+least one joint profile, so [the state count is bounded by the transition count](../Lean/ATLWeakGames/TransitionDirectoryCGS.lean#L44).
+If $k$ is fixed or grows at most linearly with $N$, then $L=O(NT)$ and
+the complete bound simplifies to $O(NT)$.
+
+For an atomic formula, one joint profile per state and $k=n$, we instead
+have $N=1$, $T=n$ and $L=n^2$. At unit prices,
+[preparing the label table](../Lean/ATLWeakGames/DenseInputTable.lean#L71-L74)
+alone costs $3+5n^2$. The full input contract allows this family.
 
 ### Size and cost evidence
 
-The [README summary](../README.md#complexity-at-a-glance) abbreviates these
-existing inequalities and representation results. Object sizes and operation
-counts are separate claims, even when both simplify to the same O-bound.
+The [README](../README.md#complexity-at-a-glance) summarizes the following
+bounds. Size counts objects. The operation counter measures the work of
+constructing and using them.
 
-| Summary | Existing evidence | Interpretation |
+| Quantity | Bound | Evidence |
 | --- | --- | --- |
-| Program compilation costs at most 1 + 4N | `InputCompiler.compileTimed_linear` in [InputCompiler](../Lean/ATLWeakGames/InputCompiler.lean) | Compilation stage of the full decision procedure. |
-| At most 4N signed program states | `MaskProgram.prepareTimed_states` in [MaskProgram](../Lean/ATLWeakGames/MaskProgram.lean) | Counts obligation identifiers in the returned compiled Program. |
-| V ≤ 92NT + 2 | `ConcreteCapped.compiled_vertexCount_bound` in [ConcreteCapped](../Lean/ATLWeakGames/ConcreteCapped.lean) | Size of the constructed indexed game. |
-| M ≤ 440NT + 4 | `ConcreteEdges.compiled_prepareTimed_length` in [ConcreteEdges](../Lean/ATLWeakGames/ConcreteEdges.lean) | Stored edge occurrences, retaining multiplicities. |
-| B ≤ 2N + 6 | `ConcreteCapped.compiled_cap_bound`, the `ConcreteDecision.bucketCount` definition and its use in `compiled_runTimed_bound` in [ConcreteDecision](../Lean/ATLWeakGames/ConcreteDecision.lean) | The number of generated buckets is bounded from the computed cap. |
-| Unit solver and answer counter ≤ 31 + 53V + 27M + 25B | `OriginDecision.runTimed_unit_cost` in [OriginDecision](../Lean/ATLWeakGames/OriginDecision.lean); `ConcreteDecision.runTimed_refines` in [ConcreteDecision](../Lean/ATLWeakGames/ConcreteDecision.lean) | Exact result/counter refinement transports the reference bound; predecessor mass counts the stored edge occurrences. |
-| Complete counter ≤ K(a,c)(1 + L + NT) | `ConcreteInputDecision.runTimed_uniform`, alongside `correct_cost`, in [ConcreteInputDecision](../Lean/ATLWeakGames/ConcreteInputDecision.lean) | Includes preparation, construction and solving for the same returned answer. |
+| Symbolic compilation | 1 + 4N operations | [`InputCompiler.compileTimed_linear`](../Lean/ATLWeakGames/InputCompiler.lean#L41) |
+| Signed program states | 4N | [`MaskProgram.prepareTimed_states`](../Lean/ATLWeakGames/MaskProgram.lean#L56) |
+| Vertices | V ≤ 92NT + 2 | [`ConcreteCapped.compiled_vertexCount_bound`](../Lean/ATLWeakGames/ConcreteCapped.lean#L97) |
+| Stored edge occurrences | M ≤ 440NT + 4 | [`ConcreteEdges.compiled_prepareTimed_length`](../Lean/ATLWeakGames/ConcreteEdges.lean#L291) |
+| Priority buckets | B ≤ 2N + 6 | [`ConcreteCapped.compiled_cap_bound`](../Lean/ATLWeakGames/ConcreteCapped.lean#L91) and [`bucketCount`](../Lean/ATLWeakGames/ConcreteDecision.lean#L18) |
+| Solver and initial lookup at unit prices | 31 + 53V + 27M + 25B operations | [`OriginDecision.runTimed_unit_cost`](../Lean/ATLWeakGames/OriginDecision.lean#L75) and [`ConcreteDecision.runTimed_refines`](../Lean/ATLWeakGames/ConcreteDecision.lean#L113) |
+| Complete counter | K(a,c)(1 + L + NT) | [`ConcreteInputDecision.runTimed_uniform`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L132) |
 
-For fixed a and prices c, the last row gives O(L + NT). The solver row alone
-starts from prepared game data; the last row is what justifies including all
-construction work. Re-running verification checks these formal statements. It
-does not infer an asymptotic law from example timings or prescribe the elapsed
-time of the Lean build.
+The solver starts from prepared data. The [composed solver bound](../Lean/ATLWeakGames/ConcreteDecision.lean#L186)
+uses the equality of predecessor mass and stored edge count. Phases share
+their queue and counters, so summing work over priorities incurs no extra
+factor of B on graph traversal. The numerical coefficients are upper bounds.
+They carry no claim of optimality.
 
 ## Proof chain and traceability
 
-| Link | Selected Lean evidence | Role |
-| --- | --- | --- |
-| Original formula to ACG meaning | `ATLWeakGames.MaskProgram.prepareTimed_accepts_iff` | Correct compilation at every state; arbitrary state type |
-| Concrete masks to the semantic Program | `ATLWeakGames.MaskProgram.compiled_erasure`; `ATLWeakGames.MaskInput.mapped_meaning` | Representation agreement used in proofs |
-| Shared acceptance game to origin game | `ATLWeakGames.OriginGame.origin_shared_win_iff` | Two-way winning-region transport |
-| Büchi objective to weak objective | `ATLWeakGames.OriginWeakGame.origin_objective_iff_weak` | Same legal plays; bounded nondecreasing priorities |
-| Constructed indexed game to ACG acceptance | `ATLWeakGames.ConstructedWeakGame.initial_win_iff_accepts` | Indexed graph has the required acceptance meaning |
-| Indexed graph and stored data | `ATLWeakGames.ConcreteEdges.prepareTimed_correspondence`; `ATLWeakGames.ConcreteSolverData.prepared_pred_mass` | Concrete edges and predecessor multiplicities |
-| Native solver to both winning regions | `ATLWeakGames.ConcreteDecision.label_true_iff_wins`; `ATLWeakGames.ConcreteDecision.label_false_iff_wins`; `ATLWeakGames.ConcreteDecision.labelledTimed_all_assigned` | Every vertex receives the correct winner |
-| Concrete solver to reference solver | `ATLWeakGames.ConcreteDecision.runTimed_refines` | Exact Boolean and counter agreement |
-| Typed input to correct decision and total counter | `ATLWeakGames.ConcreteInputDecision.correct_cost`; `ATLWeakGames.ConcreteInputDecision.unit_correct_cost` | Complete stage composition for the same result |
+The [claim map](MAIN_RESULT_CLAIMS.json) groups the formal evidence by subject.
+All declarations below have the prefix `ATLWeakGames.`.
 
-The linear solver exploits the weak structure of the constructed game. This is
-not a claim that arbitrary Büchi or parity games can be solved in linear time.
-The ACG Büchi interpretation and the weak-game solving objective are connected
-by proved equivalences, which justify using the solver for ACG acceptance.
+| Link | Lean evidence |
+| --- | --- |
+| Formula and concrete masks | [`MaskProgram.compiled_erasure`](../Lean/ATLWeakGames/MaskProgram.lean#L22), [`MaskInput.mapped_meaning`](../Lean/ATLWeakGames/MaskInput.lean#L64), [`MaskProgram.prepareTimed_accepts_iff`](../Lean/ATLWeakGames/MaskProgram.lean#L78) |
+| Shared and origin games | [`OriginGame.origin_shared_win_iff`](../Lean/ATLWeakGames/OriginGame.lean#L436) |
+| Büchi and weak objectives | [`OriginWeakGame.origin_objective_iff_weak`](../Lean/ATLWeakGames/OriginWeakGame.lean#L54) |
+| Indexed game and ACG acceptance | [`ConstructedWeakGame.initial_win_iff_accepts`](../Lean/ATLWeakGames/ConstructedWeakGame.lean#L138) |
+| Stored edges, totality and multiplicities | [`ConcreteEdges.prepareTimed_correspondence`](../Lean/ATLWeakGames/ConcreteEdges.lean#L235), [`ConcreteAdjacency.prepareTimed_total`](../Lean/ATLWeakGames/ConcreteAdjacency.lean#L107), [`ConcreteSolverData.prepared_pred_mass`](../Lean/ATLWeakGames/ConcreteSolverData.lean#L76) |
+| Both winning regions | [`ConcreteDecision.labelledTimed_all_assigned`](../Lean/ATLWeakGames/ConcreteDecision.lean#L63), [`ConcreteDecision.label_true_iff_wins`](../Lean/ATLWeakGames/ConcreteDecision.lean#L71), [`ConcreteDecision.label_false_iff_wins`](../Lean/ATLWeakGames/ConcreteDecision.lean#L81) |
+| Equality of solver results and counters | [`ConcreteDecision.runTimed_refines`](../Lean/ATLWeakGames/ConcreteDecision.lean#L113) |
+| Correct answer and total cost | [`ConcreteInputDecision.correct_cost`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L145), [`ConcreteInputDecision.unit_correct_cost`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L155) |
 
-The machine-readable [claim map](MAIN_RESULT_CLAIMS.json) records the supporting
-declarations, source paths and selected axiom dependencies for each claim.
+The linear solver relies on the proved weak structure of this acceptance game.
+The bound does not extend to arbitrary Büchi or parity games.
 
 ## Cost-model boundary
 
-The Lean theorems bound the instrumented counter returned alongside the result.
-They also prove that this result has the intended semantics. Source inspection
-and the component equations document how operations are charged. A refinement
-to a particular allocator, compiler backend, heap model or bit-operation machine
-is a distinct result and is not supplied by the counter theorem alone.
+The instrumented counter assigns prices to primitive operations such as
+array access and arithmetic. Model preparation uses its own unit convention.
+The bound applies to explicit joint transitions. With two actions per agent,
+one state already has $2^a$ joint profiles. A compact encoding can describe
+the same transitions in much less space.
 
-This is a **verified source-operation bound under the stated primitive-price
-model**. It does not bound CPU running time, bit complexity or total peak memory.
-Arrays, natural-number arithmetic and fixed-size record operations retain the
-explicit model used by the component counters.
-
-The asymptotic statement assumes a **fixed number of agents and an explicit
-joint-transition representation**. T counts joint-transition cells, not states;
-the constant depends on a. The bound does not transfer directly to a compact or
-factored transition representation. With two actions per agent, one state already
-has 2^a joint profiles. L is a dense label-cell count, rather than a sparse labeling size or
-the bit length of an input file. A comparison with O(|formula|*|model|) in another
-work must first align these representations and size measures; no optimality or
-novelty claim follows from the source-counter theorem alone.
+Comparisons with other complexity bounds require corresponding measures of
+formula size, transitions and labeling, and compatible assumptions about
+the number of agents. The theorem concerns the declared source operations.
+CPU time, bit complexity and peak memory require separate analyses.
 
 ## Verification scope
 

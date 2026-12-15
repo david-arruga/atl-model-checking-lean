@@ -3,10 +3,10 @@
 [Home](../README.md) · [Reading guide](READING_GUIDE.md) ·
 [Module map](MODULE_MAP.md) · [Verification](VERIFY.md)
 
-`ATLWeakGames.ConcreteInputDecision.runTimed` is the complete finite decision entry.
-Its implementation prepares three inputs once, reuses their returned data,
-constructs the weak game and solver data, then reads the winning label at the
-initial vertex. This diagram describes data flow, not Lean's full import graph.
+[`ConcreteInputDecision.runTimed`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L51-L56)
+prepares the formula, model and labels once. The diagram follows the computed
+values through a single call. The [module map](MODULE_MAP.md) lists the separate
+import dependencies.
 
 ```mermaid
 flowchart TD
@@ -20,58 +20,52 @@ flowchart TD
   S --> B["Boolean and source counter"]
 ```
 
-The mathematical CGS and the representation premises remain in the API. They
-relate the supplied tables to the system whose ATL semantics is being decided.
-They do not supply a game, winner or satisfying strategy.
+## Choosing an entry point
+
+| Starting data | Entry | Scope of the counter |
+| --- | --- | --- |
+| Typed formula with masks, explicit transition rows, dense labels | [`ConcreteInputDecision.runTimed`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L51-L56) | Includes preparation of all three inputs, game construction, solving and final lookup |
+| Typed formula with coalition codes, a supplied listing, dense labels | [`LabelInputDecision.runTimed`](../Lean/ATLWeakGames/LabelInputDecision.lean#L44) | Includes label preparation and uses the supplied model operations |
+| Typed formula with coalition codes, a supplied listing and a label reader | [`InputDecision.runTimed`](../Lean/ATLWeakGames/InputDecision.lean#L18) | Charges model operations and label queries at the declared prices |
+| Prepared game, metadata, predecessors and degrees | [`ConcreteDecision.runTimed`](../Lean/ATLWeakGames/ConcreteDecision.lean#L104-L110) | Solves the game and reads the initial answer |
+
+The [main result](MAIN_RESULT.md#quantified-input-contract) concerns the first
+row. The mathematical CGS and the representation proofs connect the data to
+the semantics. They supply neither a winning region nor a satisfying strategy.
 
 ## Source areas
 
-| Area | Role | Representative entry |
+| Area in the module map | Question | Start in Lean |
 | --- | --- | --- |
-| Semantics, ranks and acceptance | Connect the origin arena to ACG acceptance and the weak objective | [OriginWeakGame](../Lean/ATLWeakGames/OriginWeakGame.lean) |
-| Reference indexed construction | Enumerate and index positions, edges, metadata and solver data with correspondence proofs | [ConstructedWeakGame](../Lean/ATLWeakGames/ConstructedWeakGame.lean) |
-| Attractors and solving | Queue invariants, persistent phases, progress, both winning regions and aggregate work | [LabelledWinning](../Lean/ATLWeakGames/LabelledWinning.lean) |
-| Earlier input interfaces | Compose the compiler and supplied-model interfaces | [InputDecision](../Lean/ATLWeakGames/InputDecision.lean) |
-| Explicit model representation | Radices, joint moves, transition directories, coalition caches and adapters | [CoalitionViewDirectory](../Lean/ATLWeakGames/CoalitionViewDirectory.lean) |
-| Concrete construction and final composition | Retain actual masks/tables, refine the reference construction and close the input-to-answer counter | [ConcreteInputDecision](../Lean/ATLWeakGames/ConcreteInputDecision.lean) |
-
-The [module map](MODULE_MAP.md) groups all 120 modules under these areas and
-lists imports read from their source files. Areas organize reading; they are
-not a claim that imports only go between adjacent groups.
+| [Semantics, ranks and acceptance](MODULE_MAP.md#semantics-ranks-and-acceptance) | Why does the Büchi objective reduce to a weak objective? | [`OriginWeakGame.origin_objective_iff_weak`](../Lean/ATLWeakGames/OriginWeakGame.lean#L54) |
+| [Reference indexed construction](MODULE_MAP.md#reference-indexed-construction) | Why does the indexed game test acceptance? | [`ConstructedWeakGame.initial_win_iff_accepts`](../Lean/ATLWeakGames/ConstructedWeakGame.lean#L138) |
+| [Attractors and solving](MODULE_MAP.md#attractors-and-solving) | How do successive phases establish winning regions? | [`LabelledWinning.phases_winning`](../Lean/ATLWeakGames/LabelledWinning.lean#L46) |
+| [Earlier input interfaces](MODULE_MAP.md#earlier-input-interfaces) | What if the model listing is supplied? | [`LabelInputDecision.correct_cost`](../Lean/ATLWeakGames/LabelInputDecision.lean#L105) |
+| [Explicit model representation](MODULE_MAP.md#explicit-model-representation) | How are joint actions connected to transition rows? | [`TransitionDirectoryCGS.Represents`](../Lean/ATLWeakGames/TransitionDirectoryCGS.lean#L15-L20) |
+| [Concrete construction and final composition](MODULE_MAP.md#concrete-construction-and-final-composition) | Which theorem combines correctness and cost? | [`ConcreteInputDecision.correct_cost`](../Lean/ATLWeakGames/ConcreteInputDecision.lean#L145) |
 
 ## Why both reference and concrete constructions appear
 
-The reference layers define semantic positions, acceptance and invariants.
-The concrete layers implement the stored objects and operations used by the
-decision procedure. Correspondence theorems relate the two representations
-and, where stated, prove equality of their counters.
+The reference construction gives mathematical names to positions and legal
+moves. The concrete construction addresses them using arrays and integer
+indices. Three correspondences show how to read across these representations.
 
-The bounds for interfaces with supplied model operations depend on those
-operations' prices. The complete input bound also includes model preparation. [MAIN_RESULT.md](MAIN_RESULT.md) states that final contract and the
-[claim map](MAIN_RESULT_CLAIMS.json) identifies the supporting declarations.
+- [`ConcreteVertices.verticesTimed_erasure`](../Lean/ATLWeakGames/ConcreteVertices.lean#L222) recovers the ordered list of reference vertices.
+- [`ConcreteEdges.prepareTimed_correspondence`](../Lean/ATLWeakGames/ConcreteEdges.lean#L235) identifies the emitted edges with legal steps.
+- [`ConcreteDecision.runTimed_refines`](../Lean/ATLWeakGames/ConcreteDecision.lean#L113) proves equality of the Boolean and counter for the two solvers on corresponding prepared data.
+
+The last equality concerns the solver. Construction costs are bounded
+separately for the [concrete procedure](MAIN_RESULT.md#size-and-cost-evidence).
 
 ## Dependency and verification boundaries
 
-The bundled compiler dependency, `ATL_LEAN`, supplies the CGS/ATL/ACG definitions,
-compilation correctness and shared proof infrastructure. Its source is included in `vendor/ATL_LEAN`, identified by the source manifest,
-and loaded as a local Lake dependency. No external checkout of that library is required. The principal semantic interfaces are
-[`CGS.lean`](../vendor/ATL_LEAN/Lean/CGS.lean),
-[`ATL.lean`](../vendor/ATL_LEAN/Lean/ATL.lean) and
-[`ATLCompilation.lean`](../vendor/ATL_LEAN/Lean/ATLCompilation.lean).
+Lake uses the [bundled compiler](../PROVENANCE.md#bundled-compiler) under
+`vendor/ATL_LEAN`. Its 75 Lean files include the definitions of
+[concurrent game structures](../vendor/ATL_LEAN/Lean/CGS.lean#L21-L26),
+[ATL satisfaction](../vendor/ATL_LEAN/Lean/ATL.lean#L290-L310)
+and the [compiler theorem](../vendor/ATL_LEAN/Lean/ATLCompilation.lean#L3208-L3211).
 
-The constructions in this repository relate that compiled automaton to an
-indexed weak game, prepare the concrete input and graph data, and solve the
-game. Shared proof results support semantic correspondences; the final
-execution uses the constructor and solver described above. The
-[module map](MODULE_MAP.md) lists the exact direct imports.
-[VERIFY.md](VERIFY.md) records dependency access and reproduction requirements.
-
-`Lean/ATLWeakGames.lean` is the build entry. `Lean/Verification/Results.lean` is an inspection
-entry, and the helper in `scripts/verify.py` checks the selected reports and
-dependency pins. `scripts/check_package.py` checks source integrity, dependencies, navigation
-and module coverage. See [VERIFY.md](VERIFY.md) for the distinction between
-package checks and proof verification.
-
-The repository contains no certified external parser, Python implementation or
-measured backend-cost result. The source counter and proof-only strategy
-witnesses have the scope stated in the result contract.
+The [library entry](../Lean/ATLWeakGames.lean) imports all 120 proof modules.
+The [inspection entry](../Lean/Verification/Results.lean#L4121-L4128) asks
+Lean for signatures and axiom dependencies. The [verification guide](VERIFY.md)
+explains how the checks use these files and the [claim map](MAIN_RESULT_CLAIMS.json).
