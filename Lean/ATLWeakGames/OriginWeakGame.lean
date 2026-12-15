@@ -39,7 +39,7 @@ theorem origin_priority_nondecreasing (letter : S → P → Bool) (cap : Nat)
   priority_nondecreasing (programRank p) (programFlag p) cap hbound _ _
     (edge_ranked C p letter he)
 
-/-- Every legal play has an eventually constant priority. -/
+/-- With a cap bounding all program ranks, priorities stabilize on every legal play. -/
 theorem legal_play_priority_stabilizes (letter : S → P → Bool) (cap : Nat)
     (hbound : ∀ q : ProgramState p, programRank p q ≤ cap)
     (rho : GamePlay (OVertex C p letter))
@@ -59,8 +59,8 @@ theorem origin_objective_iff_weak (letter : S → P → Bool) (cap : Nat)
   exact playwise_recolouring_origin C p letter cap hbound
     (fun n => (rho n).val) hrho
 
-/-- The same positional strategy for Accept wins for one objective exactly when it wins for
-the other. -/
+/-- With a sufficient cap, a fixed positional strategy for Accept wins the Büchi game
+exactly when it wins the weak game from the same vertex. -/
 theorem winningStrategyAcc_iff (letter : S → P → Bool) (cap : Nat)
     (hbound : ∀ q : ProgramState p, programRank p q ≤ cap)
     (sigma : MemorylessStrategy (OVertex C p letter)) (v : OVertex C p letter) :
@@ -182,8 +182,8 @@ theorem compiled_priority_nondecreasing
 
 variable [Fintype S]
 
-/-- The shared Büchi game and the origin-tagged weak game have corresponding winning
-positions. -/
+/-- For a compiled input on a finite CGS, Accept wins the weak game at `v` exactly
+when Accept wins the shared Büchi game at the projection of `v`. -/
 theorem compiled_shared_buchi_win_iff_weak_win
     (f : Input P (CoalitionCode Agt)) (letter : S → P → Bool)
     (v : OVertex C (compileInput f) letter) :

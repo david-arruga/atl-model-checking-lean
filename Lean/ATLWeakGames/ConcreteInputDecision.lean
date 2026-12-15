@@ -68,7 +68,7 @@ theorem runTimed_cost (f : Input (Fin k) (Mask a)) :
         (DenseInputTable.prepareTimed c.inputLabels cells).1).2 + 4 := by
   simp only [runTimed, InputCompiler.compileTimed_value]
 
-/-- The answer is true exactly when the represented system satisfies the input formula. -/
+/-- With matching labels, `true` is equivalent to truth of the decoded input at `C.s0`. -/
 theorem runTimed_true_iff_models (f : Input (Fin k) (Mask a))
     (hlabels : ∀ s x, cells.read s x = true ↔ C.labeling s x) :
     (runTimed C c raw h cells f).1 = true ↔
@@ -77,7 +77,7 @@ theorem runTimed_true_iff_models (f : Input (Fin k) (Mask a))
   exact prepared_true_iff_models C c raw h cells f (ConcreteModel.prepareTimed raw).1
     (DenseInputTable.prepareTimed c.inputLabels cells).1 hlabels
 
-/-- A false answer characterizes failure of the original formula at the initial state. -/
+/-- With matching labels, `false` is equivalent to failure of the decoded input at `C.s0`. -/
 theorem runTimed_false_iff_not_models (f : Input (Fin k) (Mask a))
     (hlabels : ∀ s x, cells.read s x = true ↔ C.labeling s x) :
     (runTimed C c raw h cells f).1 = false ↔

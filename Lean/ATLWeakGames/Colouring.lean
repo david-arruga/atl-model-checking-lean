@@ -89,8 +89,8 @@ theorem priority_nondecreasing {Q : Type} (rank : Q → Nat) (flag : Q → Bool)
           · simpa only [priority, hrank, hflag] using
               (Nat.le_refl (2 * (cap - rank q) + rejectionBit (flag q)))
 
-/-- Increasing the rank cap shifts all priorities by the same even number and preserves their
-parity. -/
+/-- If `D` bounds all ranks and `D ≤ H`, raising the cap to `H` adds `2 * (H - D)`
+to every priority and preserves its parity. -/
 theorem priority_cap_shift {Q : Type} (rank : Q → Nat) (flag : Q → Bool)
     (D H : Nat) (hDH : D ≤ H) (hbound : ∀ q, rank q ≤ D)
     (t : OriginTag Q) :
@@ -103,8 +103,8 @@ theorem priority_cap_shift {Q : Type} (rank : Q → Nat) (flag : Q → Bool)
   | win => simp only [priority]; omega
   | lose => simp only [priority]; omega
 
-/-- The recolouring hypotheses include a bounded-past condition for plays starting at
-auxiliary vertices. Rank descent alone does not provide these witnesses. -/
+/-- After the initial window, every lifted mark must have an original witness
+within the previous `window` steps or at the current position. -/
 theorem playwise_recolouring
     {Q V : Type} (rank : Q → Nat) (flag : Q → Bool)
     (cap : Nat) (hbound : ∀ q, rank q ≤ cap)

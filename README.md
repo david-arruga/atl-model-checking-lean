@@ -61,7 +61,7 @@ given system: does C, s₀ satisfy φ? For finite systems, the procedure returns
 Boolean answer, with the proved guarantee
 
 $$
-\operatorname{decide}(\varphi,\mathcal C)=\mathrm{true}
+\mathrm{decide}(\varphi,\mathcal C)=\mathrm{true}
 \quad\Longleftrightarrow\quad
 \mathcal C,s_0\models\varphi.
 $$
@@ -147,7 +147,7 @@ priority buckets; a denotes the number of agents.
 The complete statement is a uniform inequality
 
 $$
-\operatorname{cost}\le K(a,c)\bigl(1+L+NT\bigr),
+\mathrm{cost}\le K(a,c)\bigl(1+L+NT\bigr),
 $$
 
 where c denotes the declared primitive prices and K is independent of formula

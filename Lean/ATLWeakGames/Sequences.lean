@@ -80,8 +80,8 @@ theorem eventuallyEven_iff_infinitelyOften_even (K : Nat) (c : Nat → Nat)
       exact heven
     exact ⟨p, start, hp, htail⟩
 
-/-- A past witness must be cofinal too. The initial auxiliary fragment is
-excluded by choosing an occurrence at least `window` steps beyond the query. -/
+/-- Choose a lifted occurrence at or beyond `n + window`. Its original witness
+then occurs at or beyond `n`, even if the play starts at an auxiliary vertex. -/
 theorem infinitelyOften_iff_of_bounded_past
     (original lifted : Nat → Prop) (window : Nat)
     (hforward : ∀ n, original n → lifted n)
